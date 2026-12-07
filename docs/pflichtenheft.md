@@ -115,11 +115,13 @@ Eine Frage kann mehrere Antworten verlangen („Welche beiden Vereine steigen ab
 
 | Entität | Felder |
 |---|---|
-| `BonusQuestion` | Saison, Text, Typ (`club` \| `player`), Anzahl Antworten, Tippfenster von/bis, Auswertung ab Spieltag, aktiv |
-| `BonusSolution` | Frage, Position, richtige Antwort (Vereins- oder Spielerreferenz) |
-| `BonusPrediction` | Mitglied, Frage, Position, Antwort, **Abgabezeitpunkt** |
+| `BonusQuestion` | Saison, Text, Typ (`club` \| `player`), Anzahl Antworten, **Ende der Frage** (Tippschluss), **wirksam ab Spieltag**, aktiv |
+| `BonusSolution` | Frage, richtige Antwort (Verein oder Spielername); mehrere je Frage möglich (Absteiger, punktgleiche Torschützenkönige) |
+| `BonusPrediction` | Mitglied, Frage, Position, Antwort (Verein oder Spielername als Text), **Abgabezeitpunkt** |
 | `BonusPointsTier` | Frage, **Stichtag**, Punkte je Treffer — mehrere Zeilen je Frage (siehe 5a) |
-| `Player` | Verein, Saison, Name — nur so weit, wie Bonusfragen es brauchen |
+
+Fragen, Lösungen und Tipps gehören zu einer Saison (und damit zu deren Liga). Es gibt keine
+Spielerstammdaten: die Antwort „Spieler" ist ein Namensfeld (siehe 5a, Spielerfragen).
 
 ### 4.3 Einsätze und Gewinne
 
@@ -294,6 +296,31 @@ Abgabezeitpunkt, nicht „zuletzt geändert".
 
 Beim Tippen ist sichtbar, was der Tipp aktuell wert ist und ab wann weniger
 (Badge an der Frage, zum Beispiel „15 Punkte je Treffer").
+
+### Zeitpunkte wahlweise als Spieltag
+
+Stichtage der Staffeln und das Ende der Frage lassen sich **entweder als Datum oder als Spieltag**
+angeben. Ein Spieltag steht für den Zeitpunkt des Tippschlusses seines ersten Spiels (erster Anstoß
+abzüglich Vorlauf der Saison) und wird aus dem Spielplan berechnet, verschobene Spiele wirken also
+mit. Beim Kopieren aus dem Vorjahr bleiben Spieltage erhalten, feste Daten wandern um ein Jahr.
+
+### Tippschluss, Sichtbarkeit, Verrechnung
+
+- **Ende der Frage** ist der Tippschluss. Danach sind neue Tipps und Änderungen für diese Frage unmöglich.
+  Tipps nach dem letzten Stichtag der Staffeln bringen 0 Punkte (siehe oben).
+- **Wirksam ab Spieltag:** Ab diesem Spieltag zählen die Punkte der Frage in Saison- und Bonus-Rangliste.
+  Der Wert ist im Backend jederzeit änderbar (zum Beispiel bei „erste Trainerentlassung").
+- **Sichtbarkeit:** In der Bonus-Rangliste sieht man die Antworten der anderen je Frage erst, wenn der
+  „wirksam ab Spieltag" erreicht ist (der Spieltag hat begonnen); die eigene Antwort immer.
+- **Mehrere Antworten:** jede Antwort wird einzeln gewertet; mehrere richtige Lösungen je Frage möglich.
+- **Lösung offen:** Bis die Lösung eingetragen ist, gibt es keine Punkte.
+
+### Kopieren und Spielerfragen
+
+- Backend-Aktion an der Saison: Bonusfragen mit Staffeln aus einer anderen Saison kopieren (ohne Lösungen und Tipps).
+- **Spielerfragen** (Torschützenkönig) sind ein Namensfeld mit Vorschlägen aus früheren Torschützen, freie Eingabe erlaubt.
+  Ausgewertet wird über die Torschützenliste der Datenquelle; nicht eindeutig zuordenbare Namen ordnet der Admin im
+  Backend zu. Es gibt keine Kaderpflege.
 
 ### Abnahmekriterien
 
@@ -570,7 +597,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 ### Phase 2 — Vollbetrieb
 
 - [ ] **P2.1 Einsätze und Gewinne** (4.3)
-- [ ] **P2.2 Bonusfragen** — Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
+- [ ] **P2.2 Bonusfragen** — Teilschritte: (a) Datenmodell + Backend, (b) Wertungskern, (c) Import Altbestand + Regression, (d) Tippabgabe, (e) Wertung in Saisonrangliste + Bonus-Rangliste, (f) Spielerfragen; Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
       Auswertung, Rangliste
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt; offen ist das Profil (Lieblingsverein, Statistik je Mitspieler, Abo-Einstellungen aus P2.3); Umfang vor dem Bau abstimmen
