@@ -537,7 +537,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
       Regelwerk; Spiele von Hand anlegbar und korrigierbar
 - [x] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
-- [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird;
+- [x] **P1.3 Datenimport** (siehe 8.2; als reproduzierbares Skript in `docs/import-lokal/` umgesetzt, nicht als Symfony-Command; Passwort-Start gehört zu P2.3) — früh, damit ab hier mit echten Daten entwickelt wird;
       setzt den Spielplan-Import aus P1.9 voraus (Vereine und Spiele kommen aus der Datenquelle)
 - [x] **P1.4 Regressionstest** (8.1) — Stufe 1 (Referenzergebnisse) Abweichung 0 über 17 Saisons; Stufe 2 (Quellergebnisse) nur dort abweichend, wo sich Ergebnisse unterscheiden; Ranglistenplätze folgen mit P1.6/P1.7; Bonusfragen mit 5a
 - [x] **P1.5 Tippabgabe** — Inhaltselement, an `tl_member` gebunden; Abgabeschluss serverseitig
@@ -550,7 +550,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen. Spalten Platz mit Vorplatz und Trend, Tipps, E (exakt), T (Tendenz inkl. Differenz), X (Spieltagsbonus), B (Bonusfragen, mit P2.2), Punkte, + (Punkte des letzten Spieltags); Stichtag je Spieltag wählbar; Summenzeile und Legende. Plätze gegen alle Altranglisten geprüft (das Altsystem blendet einzelne Mitglieder in einzelnen Saisons aus, davon ausgenommen). Hinrunde/Rückrunde, Bonus-Rangliste und ewige Rangliste folgen (P3.1, P3.2, P2.2); Meistersterne mit P1.13
 - [x] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet, (Tabelle gegen die Altsystem-Tabellen aller 12 Spieltage der Saison 2026/27 geprüft, Abweichung 0)
       Korrekturen berücksichtigt
-- [ ] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
+- [x] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
       Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)
 - [ ] **P1.10 Templates + Design-Umsetzung** (10)
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
