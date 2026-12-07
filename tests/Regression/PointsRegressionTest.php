@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Tests\Regression;
 
 use Cgoit\TippspielBundle\Ranking\MatchdayScorer;
+use Cgoit\TippspielBundle\Ranking\RankingAggregator;
 use Cgoit\TippspielBundle\Ranking\RankingBuilder;
 use Cgoit\TippspielBundle\Ranking\RankingStats;
 use Cgoit\TippspielBundle\Scoring\MatchdayBonusRules;
@@ -96,6 +97,46 @@ final class PointsRegressionTest extends TestCase
             foreach ($rows as $row) {
                 if ($row->place !== $places[$row->stats->memberId]) {
                     $diffs[] = \sprintf('%d/%d: Platz erwartet %d, berechnet %d', $matchday, $row->stats->memberId, $places[$row->stats->memberId], $row->place);
+                }
+            }
+        }
+
+        $this->assertSame([], $diffs, 'Abweichungen: '.implode('; ', \array_slice($diffs, 0, 10)));
+    }
+
+    #[DataProvider('seasons')]
+    public function testSeasonPlacesMatchReference(string $dir, int $season): void
+    {
+        [, $stats] = $this->calculate($dir, $season, 'home', 'away');
+        $expected = $questions = [];
+
+        foreach (self::csv($dir.'/expected.csv') as $row) {
+            if ((int) $row['season'] !== $season) {
+                continue;
+            }
+
+            $questions[(int) $row['matchday']][(int) $row['member']] = (int) $row['questions'];
+
+            // Platz 0: nicht in der Referenzrangliste (kein gewerteter Tipp oder, vereinzelt, vom Altsystem ausgeblendet)
+            if ('' !== $row['seasonPlace'] && '0' !== $row['seasonPlace']) {
+                $expected[(int) $row['matchday']][(int) $row['member']] = (int) $row['seasonPlace'];
+            }
+        }
+
+        ksort($stats);
+
+        $diffs = [];
+
+        foreach ($expected as $matchday => $places) {
+            $upTo = array_filter($stats, static fn (int $day): bool => $day <= $matchday, ARRAY_FILTER_USE_KEY);
+            $total = (new RankingAggregator())->sum(array_map('array_values', $upTo), $questions[$matchday] ?? []);
+
+            // Nur Mitglieder, die auch die Referenzrangliste führt; das Altsystem blendet einzelne Mitglieder in einzelnen Saisons aus
+            $rows = (new RankingBuilder())->build(array_values(array_filter($total, static fn (RankingStats $s): bool => $s->tips > 0 && isset($places[$s->memberId]))));
+
+            foreach ($rows as $row) {
+                if (($places[$row->stats->memberId] ?? 0) !== $row->place) {
+                    $diffs[] = \sprintf('%d/%d: Saisonplatz erwartet %d, berechnet %d', $matchday, $row->stats->memberId, $places[$row->stats->memberId] ?? 0, $row->place);
                 }
             }
         }

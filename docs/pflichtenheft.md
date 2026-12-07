@@ -547,7 +547,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
       Fremde Tipps erst nach Tippschluss, eigene immer. Die **eigene Zeile** ist hervorgehoben,
       **exakte Ergebnistipps** ebenfalls. Punkte gelten zum aktuellen Spielstand, bei laufenden
       Spielen als vorläufig gekennzeichnet (Live-Berechnung gemeinsam mit P1.7)
-- [ ] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen
+- [x] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen. Spalten Platz mit Vorplatz und Trend, Tipps, E (exakt), T (Tendenz inkl. Differenz), X (Spieltagsbonus), B (Bonusfragen, mit P2.2), Punkte, + (Punkte des letzten Spieltags); Stichtag je Spieltag wählbar; Summenzeile und Legende. Plätze gegen alle Altranglisten geprüft (das Altsystem blendet einzelne Mitglieder in einzelnen Saisons aus, davon ausgenommen). Hinrunde/Rückrunde, Bonus-Rangliste und ewige Rangliste folgen (P3.1, P3.2, P2.2); Meistersterne mit P1.13
 - [ ] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet,
       Korrekturen berücksichtigt
 - [ ] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
