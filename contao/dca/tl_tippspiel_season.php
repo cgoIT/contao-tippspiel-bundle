@@ -72,6 +72,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'default' => '{season_legend},title,leagueShortcut,active,yearStart,yearEnd,matchdays,fixturesPerMatchday;'
             .'{scoring_legend},scoringMode;'
             .'{bonus_legend:hide},bonusActive;'
+            .'{champion_legend:hide},champions;'
             .'{rules_legend:hide},tableWinPoints,tableDrawPoints,closingLeadMinutes',
     ],
     // Je Berechnungsart erscheinen nur die Felder, die sie auch verwendet
@@ -138,6 +139,14 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_season']['accuracies'],
             'eval' => ['tl_class' => 'w25'],
             'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => PredictionAccuracy::Tendency->value],
+        ],
+        // Meister der Saison; mehrere möglich (Punktgleichheit)
+        'champions' => [
+            'inputType' => 'select',
+            'foreignKey' => 'tl_member.username',
+            'relation' => ['type' => 'hasMany', 'load' => 'lazy'],
+            'eval' => ['multiple' => true, 'chosen' => true, 'tl_class' => 'clr'],
+            'sql' => 'blob NULL',
         ],
         'tableWinPoints' => $int(3),
         'tableDrawPoints' => $int(1),

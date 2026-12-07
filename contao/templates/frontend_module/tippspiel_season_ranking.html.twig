@@ -44,7 +44,7 @@
                             </small>
                         {% endif %}
                     </td>
-                    <th scope="row">{{ row.name }}</th>
+                    <th scope="row">{{ row.name }}{% for star in stars[row.member]|default([]) %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
                     <td>{{ row.tips }}</td>
                     <td>{{ row.exact }}</td>
                     <td>{{ row.other }}</td>

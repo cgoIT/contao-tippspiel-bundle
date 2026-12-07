@@ -63,3 +63,5 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['importFixtures'] = ['Import schedule
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusActive'] = ['Matchday bonus active', 'Extra points when enough predictions of a matchday are hits.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['rules_legend'] = 'More rules';
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['adjustments'] = ['Points adjustments', 'Points adjustments of the league table'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['champions'] = ['Champions', 'Who won the season, several on a tie. If empty, the suggestion from the current ranking is shown and only stored when you save. One star per season: golden for the latest finished season, otherwise silver (inactive seasons only).'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['champion_legend'] = 'Champions';

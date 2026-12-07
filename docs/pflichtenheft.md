@@ -556,12 +556,15 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
 - [ ] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb
-- [ ] **P1.13 Meistersterne** — Der Admin legt am Saisonende den oder die Meister fest (Backend an der
+- [x] **P1.13 Meistersterne** — Der Admin legt am Saisonende den oder die Meister fest (Backend an der
       Saison, Mitglieder mehrfach wählbar; Vorschlag aus der Abschlussrangliste nach 5.7, ein gemeinsamer
       Platz 1 ergibt mehrere Meister). Je gewonnener Saison ein Stern am Namen: **golden für die zuletzt
       abgeschlossene Saison, silbern für alle früheren**. Anzeige in der **ewigen Rangliste** und in der
       **Tipperübersicht** (P1.14). Altbestand (Meister vergangener Saisons) wird übernommen.
       Abgeschlossene Saisons werden nachträglich nicht neu bewertet (Altergebnisse gelten unverändert).
+      Umgesetzt: Feld „Meister" an der Saison (Vorschlag aus der Rangliste, solange leer), `ChampionService`,
+      Sterne in Spieltags- und Saisonrangliste; ewige Rangliste (P3.1) und Tipperübersicht (P1.14) nutzen den Service.
+      Laufende (aktive) Saisons zählen nicht.
 - [ ] **P1.14 Tipperübersicht** — Liste aller Tipper mit Meistersternen (und weiteren Eckdaten wie
       Mitglied seit, Saisons, Titel); Umfang vor dem Bau abstimmen
 

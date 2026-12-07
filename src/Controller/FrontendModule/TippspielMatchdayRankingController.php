@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Controller\FrontendModule;
 
+use Cgoit\TippspielBundle\Champion\ChampionService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Cgoit\TippspielBundle\Ranking\MatchdayRankingService;
 use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
@@ -31,6 +32,7 @@ class TippspielMatchdayRankingController extends AbstractFrontendModuleControlle
     public function __construct(
         private readonly PredictionService $predictions,
         private readonly MatchdayRankingService $ranking,
+        private readonly ChampionService $champions,
     ) {
     }
 
@@ -61,6 +63,7 @@ class TippspielMatchdayRankingController extends AbstractFrontendModuleControlle
         $template->set('next', false !== $index && isset($matchdays[$index + 1]) ? $matchdays[$index + 1] : null);
         $template->set('fixtures', $data['fixtures']);
         $template->set('rows', $data['rows']);
+        $template->set('stars', $this->champions->stars());
         $template->set('base_url', strtok($request->getUri(), '?'));
 
         return $template->getResponse();

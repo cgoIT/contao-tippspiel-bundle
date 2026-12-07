@@ -37,7 +37,7 @@
                 {% for row in rows %}
                     <tr{% if row.own %} class="own" aria-current="true"{% endif %}>
                         <td>{{ row.place ?? '–' }}</td>
-                        <th scope="row">{{ row.name }}</th>
+                        <th scope="row">{{ row.name }}{% for star in stars[row.member]|default([]) %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
                         {% for f in fixtures %}
                             {% set cell = row.cells[f.id] %}
                             <td>

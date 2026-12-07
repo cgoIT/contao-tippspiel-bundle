@@ -66,4 +66,5 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'no_tip' => 'kein Tipp abgegeben',
     'closed' => 'Tippschluss',
     'submit' => 'Tipps speichern',
+    'champion' => 'Meister',
 ];

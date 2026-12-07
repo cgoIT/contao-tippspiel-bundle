@@ -63,3 +63,5 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['importFixtures'] = ['Spielplan impor
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusActive'] = ['Spieltagsbonus aktiv', 'Zusatzpunkte, wenn genug Tipps eines Spieltags Treffer sind.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['rules_legend'] = 'Weitere Regeln';
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['adjustments'] = ['Punktkorrekturen', 'Punktkorrekturen der Ligatabelle'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['champions'] = ['Meister', 'Wer die Saison gewonnen hat, bei Punktgleichheit mehrere. Ist das Feld leer, steht der Vorschlag aus der aktuellen Rangliste darin und wird erst mit Speichern übernommen. Je Saison gibt es einen Stern: golden für die zuletzt abgeschlossene Saison, sonst silbern (nur bei inaktiver Saison).'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['champion_legend'] = 'Meistersterne';
