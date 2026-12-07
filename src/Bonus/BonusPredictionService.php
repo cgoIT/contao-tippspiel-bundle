@@ -176,7 +176,7 @@ class BonusPredictionService
             $visible = null !== $ends && $ends <= $now;
             $entries = [];
 
-            foreach ($this->db->fetchAllAssociative('SELECT member, club, player FROM tl_tippspiel_bonus_prediction WHERE question = ? ORDER BY position', [$id]) as $a) {
+            foreach ($this->db->fetchAllAssociative('SELECT member, club, player, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question = ? ORDER BY position', [$id]) as $a) {
                 $member = (int) $a['member'];
 
                 if (!$visible && $member !== $viewerId) {
@@ -186,12 +186,13 @@ class BonusPredictionService
                 $entries[$member]['member'] = $member;
                 $entries[$member]['name'] = (string) ($names[$member] ?? '#'.$member);
                 $entries[$member]['answers'][] = (int) $a['club'] > 0 ? ($clubs[(int) $a['club']] ?? '#'.$a['club']) : (string) $a['player'];
+                $entries[$member]['at'] = max($entries[$member]['at'] ?? 0, (int) $a['submittedAt']);
                 $entries[$member]['points'] = $visible ? ($perQuestion[$id][$member] ?? 0) : null;
             }
 
-            usort($entries, static fn (array $a, array $b): int => strcasecmp($a['name'], $b['name']));
+            usort($entries, static fn (array $a, array $b): int => $a['at'] <=> $b['at'] ?: strcasecmp($a['name'], $b['name']));
 
-            $questions[] = ['id' => $id, 'title' => $q['title'], 'visible' => $visible, 'entries' => $entries];
+            $questions[] = ['id' => $id, 'title' => $q['title'], 'ends' => $ends, 'visible' => $visible, 'entries' => $entries];
         }
 
         foreach ($perQuestion as $byMember) {

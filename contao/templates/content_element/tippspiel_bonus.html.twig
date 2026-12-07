@@ -40,30 +40,5 @@
             <datalist id="tippspiel-players">{% for p in players %}<option value="{{ p }}">{% endfor %}</datalist>
             <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
         </form>
-
-        {% for q in overview.questions %}
-            <section class="tippspiel-bonus-answers">
-                <h3>{{ q.title }}</h3>
-                {% if not q.visible %}<p>{{ 'tippspiel.bonus_hidden'|trans }}</p>{% endif %}
-                <table>
-                    <tbody>
-                    {% for e in q.entries %}
-                        <tr><th scope="row">{{ e.name }}</th><td>{{ e.answers|join(', ') }}</td>{% if e.points is not null %}<td>{{ e.points }}</td>{% endif %}</tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            </section>
-        {% endfor %}
-
-        {% if overview.ranking %}
-            <h3>{{ 'tippspiel.bonus_ranking'|trans }}</h3>
-            <table class="tippspiel-bonus-ranking">
-                <tbody>
-                {% for r in overview.ranking %}
-                    <tr><th scope="row">{{ r.name }}</th><td>{{ r.points }}</td></tr>
-                {% endfor %}
-                </tbody>
-            </table>
-        {% endif %}
     {% endif %}
 {% endblock %}

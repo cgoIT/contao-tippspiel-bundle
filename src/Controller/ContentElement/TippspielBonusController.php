@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 
 /**
- * Bonusfragen: Tippabgabe bis zum Ende der Frage, danach die Antworten der Mitspieler und die Bonus-Rangliste.
+ * Bonustipps: Tippabgabe für die Bonusfragen bis zum Ende der Frage.
  */
 #[AsContentElement(category: 'tippspiel')]
 class TippspielBonusController extends AbstractContentElementController
@@ -66,7 +66,6 @@ class TippspielBonusController extends AbstractContentElementController
         $template->set('questions', $this->bonus->questions($seasonId, (int) $user->id));
         $template->set('players', $this->scorers->suggestions());
         $template->set('clubs', $this->bonus->clubs($seasonId));
-        $template->set('overview', $this->bonus->overview($seasonId, (int) $user->id));
         $template->set('changed', $flash[0] ?? null);
         $template->set('rejected', $flash[1] ?? []);
 

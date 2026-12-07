@@ -1,0 +1,59 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        {% if ranking %}
+            <h3>{{ 'tippspiel.bonus_ranking'|trans }}</h3>
+            <table class="tippspiel-bonus-ranking">
+                <tbody>
+                {% for r in ranking %}
+                    <tr{% if r.member == own_id %} class="own"{% endif %}><th scope="row">{{ r.name }}</th><td>{{ r.points }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+
+        <nav class="tippspiel-bonus-nav" aria-label="{{ 'tippspiel.bonus_question_nav'|trans }}">
+            <ul>
+            {% for q in questions %}
+                <li>{% if q.id == selected %}<strong>{{ q.title }}</strong>{% else %}<a href="{{ base_url }}?frage={{ q.id }}">{{ q.title }}</a>{% endif %}</li>
+            {% endfor %}
+            </ul>
+        </nav>
+
+        {% for q in questions %}{% if q.id == selected %}
+            <section class="tippspiel-bonus-answers">
+                <h3>{{ q.title }}</h3>
+                {% if q.ends %}
+                    <p>{{ (q.visible ? 'tippspiel.bonus_ended' : 'tippspiel.bonus_ends')|trans([q.ends|date('d.m.y'), q.ends|date('H:i')]) }}</p>
+                {% endif %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ 'tippspiel.bonus_tipper'|trans }}</th>
+                            <th scope="col">{{ 'tippspiel.bonus_answer'|trans }}</th>
+                            <th scope="col">{{ 'tippspiel.bonus_submitted'|trans }}</th>
+                            <th scope="col">{{ 'tippspiel.bonus_points'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for e in q.entries %}
+                        <tr{% if e.member == own_id %} class="own"{% endif %}>
+                            <th scope="row">{{ e.name }}</th>
+                            <td>{{ e.answers|join(', ') }}</td>
+                            <td>{{ e.at|date('d.m.y H:i') }}</td>
+                            <td>{{ e.points is not null ? e.points : '–' }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endif %}{% endfor %}
+    {% endif %}
+{% endblock %}
