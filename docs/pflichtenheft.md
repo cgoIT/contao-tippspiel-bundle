@@ -41,7 +41,7 @@ Bewusst **nicht** Teil der Erweiterung:
 - [ ] Chat
 - [ ] Shoutbox
 - [ ] Support- bzw. Ticketsystem (dafür gibt es Mail)
-- [ ] Interne Kurzmitteilungen (Notification Center oder Mail)
+- [ ] Internes Nachrichtensystem (Postfach zwischen Mitgliedern). Kontakt zum Betreiber läuft über das Kontaktformular (Abschnitt 5d), Nachrichten des Admins an Tipper über 5c a)
 - [ ] News (Contao-Standard)
 - [ ] Eigener Mobil-Zweig — die Oberfläche ist responsiv
 - [ ] Besucherzähler und Protokolle zum Seitenaufruf
@@ -416,6 +416,24 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
 - [ ] Versandlogik (wer bekommt wann was) frameworkfrei und ohne Datenbank testbar
 - [ ] Pflichttests für „aktiver Tipper": Vorsaison getippt, nicht deaktiviert → aktiv; Vorsaison getippt, deaktiviert → nicht aktiv; Neuling ohne Tipp → nicht aktiv, mit Tipp oder Markierung → aktiv
 - [ ] Mailversand lässt sich im Entwicklungsbetrieb ohne Zustellung prüfen (Mail-Catcher)
+
+---
+
+## 5d. Kontakt zum Betreiber
+
+Tipper müssen den Betreiber erreichen können. Das ist **Contao-Standard und nicht Teil des Bundles**:
+
+- [ ] Kontaktformular der Installation über den Contao-Formulargenerator, eingebunden auf einer
+      eigenen Seite „Kontakt" und in der Navigation für angemeldete Mitglieder
+- [ ] Angemeldete Mitglieder: Name und E-Mail-Adresse sind vorbelegt; Spamschutz (Honeypot)
+- [ ] Zustellung per Mail an den Betreiber (bei vorhandenem Notification Center als dessen
+      Benachrichtigung, sonst über die Formularoption „E-Mail versenden")
+- [ ] Die Erweiterung liefert dafür keinen eigenen Code; das Pflichtenheft hält nur fest,
+      dass die Installation es bereitstellt
+
+Ein internes Nachrichtensystem (Postfach, Threads, Ungelesen-Zähler) ist bewusst nicht vorgesehen;
+der Aufwand steht in keinem Verhältnis zum Nutzen. Falls es später gewünscht ist, ist es ein
+eigener Phase-3-Punkt.
 
 ---
 
