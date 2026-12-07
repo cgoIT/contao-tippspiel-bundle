@@ -518,7 +518,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
 - [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird;
       setzt den Spielplan-Import aus P1.9 voraus (Vereine und Spiele kommen aus der Datenquelle)
-- [ ] **P1.4 Regressionstest** (8.1)
+- [x] **P1.4 Regressionstest** (8.1) — Stufe 1 (Referenzergebnisse) Abweichung 0 über 17 Saisons; Stufe 2 (Quellergebnisse) nur dort abweichend, wo sich Ergebnisse unterscheiden; Ranglistenplätze folgen mit P1.6/P1.7; Bonusfragen mit 5a
 - [ ] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
       erzwungen (Anstoß abzüglich Vorlauf)
 - [ ] **P1.6 Spieltagsrangliste** — Punkte je Spiel, Summe, Platz; fremde Tipps erst nach Tippschluss
