@@ -46,7 +46,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
         ],
         'label' => [
             'fields' => ['matchday', 'kickoff', 'homeClub', 'awayClub', 'finalHome', 'finalAway'],
-            'format' => '%s '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp;·'%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp; %s '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp; %s – %s '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp; [%s:%s]',
+            'format' => '%s &nbsp;·&nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]',
         ],
         'operations' => ['edit', 'children', 'copy', 'delete', 'show'],
     ],
