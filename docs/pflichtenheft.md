@@ -310,8 +310,9 @@ mit. Beim Kopieren aus dem Vorjahr bleiben Spieltage erhalten, feste Daten wande
   Tipps nach dem letzten Stichtag der Staffeln bringen 0 Punkte (siehe oben).
 - **Wirksam ab Spieltag:** Ab diesem Spieltag zählen die Punkte der Frage in Saison- und Bonus-Rangliste.
   Der Wert ist im Backend jederzeit änderbar (zum Beispiel bei „erste Trainerentlassung").
-- **Sichtbarkeit:** In der Bonus-Rangliste sieht man die Antworten der anderen je Frage erst, wenn der
-  „wirksam ab Spieltag" erreicht ist (der Spieltag hat begonnen); die eigene Antwort immer.
+- **Sichtbarkeit:** In der Bonus-Rangliste sieht man die Antworten der anderen je Frage erst mit dem
+  **Ende der Frage** (wie im Altsystem); die eigene Antwort immer. „Wirksam ab Spieltag" steuert nur die Wertung; bei
+  verschobenen Fragen (zum Beispiel „erste Trainerentlassung") werden Ende und Spieltag gemeinsam angepasst.
 - **Mehrere Antworten:** jede Antwort wird einzeln gewertet; mehrere richtige Lösungen je Frage möglich.
 - **Lösung offen:** Bis die Lösung eingetragen ist, gibt es keine Punkte.
 
@@ -598,7 +599,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 - [ ] **P2.1 Einsätze und Gewinne** (4.3)
 - [ ] **P2.2 Bonusfragen** — Teilschritte: (a) Datenmodell + Backend, (b) Wertungskern, (c) Import Altbestand + Regression, (d) Tippabgabe, (e) Wertung in Saisonrangliste + Bonus-Rangliste, (f) Spielerfragen; Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
-      Auswertung, Rangliste. Erledigt: (a), (b), (c) mit Regression (277 von 279 Saisonsummen gleich; 2 bewusste Abweichungen durch Erfassungsfehler im Altbestand), Bonuspunkte in der Saisonrangliste (je Frage ab Verrechnungsspieltag), (d) Tippabgabe, Antworten der Mitspieler (sichtbar ab Verrechnungsspieltag) und Bonus-Rangliste als Inhaltselement, Backend-Aktion „Fragen der Vorsaison übernehmen“. Offen: (f) Spielerfragen (Namensvorschläge, Auswertung nach Torschützenliste)
+      Auswertung, Rangliste. Erledigt: (a), (b), (c) mit Regression (277 von 279 Saisonsummen gleich; 2 bewusste Abweichungen durch Erfassungsfehler im Altbestand), Bonuspunkte in der Saisonrangliste (je Frage ab Verrechnungsspieltag), (d) Tippabgabe, Antworten der Mitspieler (sichtbar ab Ende der Frage) und Bonus-Rangliste als Inhaltselement, Backend-Aktion „Fragen der Vorsaison übernehmen“. Offen: (f) Spielerfragen (Namensvorschläge, Auswertung nach Torschützenliste)
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt; offen ist das Profil (Lieblingsverein, Statistik je Mitspieler, Abo-Einstellungen aus P2.3); Umfang vor dem Bau abstimmen
 - [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison

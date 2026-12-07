@@ -17,7 +17,7 @@ use Symfony\Component\Clock\ClockInterface;
 
 /**
  * Tippabgabe und Einsicht für Bonusfragen (5a): Tippschluss ist das Ende der Frage; die Antworten der anderen
- * werden sichtbar, sobald der Verrechnungsspieltag der Frage begonnen hat.
+ * werden mit dem Ende der Frage sichtbar; der Verrechnungsspieltag steuert nur die Wertung.
  */
 class BonusPredictionService
 {
@@ -154,7 +154,7 @@ class BonusPredictionService
     }
 
     /**
-     * Antworten aller Mitglieder je Frage und die Bonus-Rangliste. Die Antworten anderer zeigt erst der begonnene Verrechnungsspieltag.
+     * Antworten aller Mitglieder je Frage und die Bonus-Rangliste. Die Antworten anderer zeigt erst das Ende der Frage.
      *
      * @return array{questions: list<array<string, mixed>>, ranking: list<array{member: int, name: string, points: int}>}
      */
@@ -162,6 +162,7 @@ class BonusPredictionService
     {
         $now = $this->clock->now()->getTimestamp();
         $clubs = $this->clubs($seasonId);
+        $schedule = $this->points->schedule($seasonId);
         $first = $this->db->fetchAllKeyValue('SELECT matchday, MIN(kickoff) FROM tl_tippspiel_fixture WHERE pid = ? GROUP BY matchday', [$seasonId]);
         $reached = array_keys(array_filter($first, static fn ($kickoff): bool => (int) $kickoff <= $now));
         $perQuestion = $this->points->perQuestion($seasonId, [] === $reached ? 0 : max(array_map('intval', $reached)));
@@ -171,7 +172,8 @@ class BonusPredictionService
 
         foreach ($this->db->fetchAllAssociative('SELECT * FROM tl_tippspiel_bonus_question WHERE pid = ? AND active = 1 ORDER BY sorting, id', [$seasonId]) as $q) {
             $id = (int) $q['id'];
-            $visible = isset($first[(int) $q['calcMatchday']]) && (int) $first[(int) $q['calcMatchday']] <= $now;
+            $ends = $schedule->resolve(null === $q['endsAt'] ? null : (int) $q['endsAt'], null === $q['endsMatchday'] ? null : (int) $q['endsMatchday']);
+            $visible = null !== $ends && $ends <= $now;
             $entries = [];
 
             foreach ($this->db->fetchAllAssociative('SELECT member, club, player FROM tl_tippspiel_bonus_prediction WHERE question = ? ORDER BY position', [$id]) as $a) {

@@ -89,7 +89,7 @@ class BonusPredictionServiceTest extends TestCase
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_bonus_prediction'));
     }
 
-    public function testEmptyAnswerWithdrawsAndOthersAreHiddenUntilMatchdayBegan(): void
+    public function testEmptyAnswerWithdrawsAndOthersAreHiddenUntilQuestionEnded(): void
     {
         $this->service()->save(1, 7, [1 => [1 => '1', 2 => '']]);
         $this->service()->save(1, 8, [1 => [1 => '2']]);
@@ -98,11 +98,15 @@ class BonusPredictionServiceTest extends TestCase
         $this->assertFalse($question['visible']);
         $this->assertSame(['anna'], array_column($question['entries'], 'name'));
 
-        $this->clock->sleep(7200);
+        $this->clock->sleep(7200 - 600);
         $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => 1, 'club' => 1, 'player' => '']);
-        $overview = $this->service()->overview(1, 7);
+        $this->assertSame(['anna', 'bernd'], array_column($this->service()->overview(1, 7)['questions'][0]['entries'], 'name'));
 
-        $this->assertSame(['anna', 'bernd'], array_column($overview['questions'][0]['entries'], 'name'));
+        // die Punkte zählen erst ab dem Verrechnungsspieltag
+        $this->assertSame([], $this->service()->overview(1, 7)['ranking']);
+
+        $this->clock->sleep(600);
+        $overview = $this->service()->overview(1, 7);
         $this->assertSame([['member' => 7, 'name' => 'anna', 'points' => 20], ['member' => 8, 'name' => 'bernd', 'points' => 0]], $overview['ranking']);
     }
 }
