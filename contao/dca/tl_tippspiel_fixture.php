@@ -45,14 +45,17 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
             'panelLayout' => 'filter;sort,search,limit',
         ],
         'label' => [
-            'fields' => ['matchday', 'kickoff', 'homeClub', 'awayClub', 'finalHome', 'finalAway'],
-            'format' => '%s &nbsp;·&nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]',
+            'fields' => ['kickoff', 'homeClub', 'awayClub', 'finalHome', 'finalAway'],
+            'format' => '%s &nbsp; %s – %s &nbsp; [%s:%s]',
+        ],
+        'global_operations' => [
+            'importFixtures' => ['icon' => 'sync.svg', 'primary' => true],
         ],
         'operations' => ['edit', 'children', 'copy', 'delete', 'show'],
     ],
     'palettes' => [
         'default' => '{fixture_legend},matchday,kickoff,homeClub,awayClub;'
-            .'{result_legend},status,halftimeHome,halftimeAway,finalHome,finalAway;'
+            .'{result_legend},halftimeHome,halftimeAway,finalHome,finalAway,status;'
             .'{source_legend},externalId',
     ],
     'fields' => [

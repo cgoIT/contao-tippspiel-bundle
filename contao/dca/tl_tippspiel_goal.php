@@ -29,6 +29,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_goal'] = [
             'mode' => DataContainer::MODE_PARENT,
             'fields' => ['scoreHome', 'scoreAway'],
             'headerFields' => ['matchday', 'kickoff', 'homeClub', 'awayClub'],
+            'disableGrouping' => true,
             'panelLayout' => 'limit',
         ],
         'label' => ['fields' => ['minute', 'scoreHome', 'scoreAway', 'scorer'], 'format' => "%s' &nbsp; %s:%s &nbsp; %s"],

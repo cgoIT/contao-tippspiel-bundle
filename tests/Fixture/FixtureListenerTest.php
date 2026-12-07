@@ -30,6 +30,12 @@ class FixtureListenerTest extends TestCase
         return new FixtureListener($this->createStub(Connection::class), $translator);
     }
 
+    public function testMatchdayLabelShowsSingleDateOrRange(): void
+    {
+        $this->assertSame('1. Spieltag (29.08.2026 – 30.08.2026)', $this->listener()->matchdayLabel('1. Spieltag', '29.08.2026', '30.08.2026'));
+        $this->assertSame('2. Spieltag (04.09.2026)', $this->listener()->matchdayLabel('2. Spieltag', '04.09.2026', '04.09.2026'));
+    }
+
     public function testSameClubIsRejected(): void
     {
         $this->expectExceptionMessage('ERR.tippspielSameClub');

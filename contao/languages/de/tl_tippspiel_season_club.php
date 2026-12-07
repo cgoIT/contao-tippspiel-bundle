@@ -22,3 +22,4 @@ $GLOBALS['BE_MOD']['tippspiel'] = [
 $GLOBALS['TL_LANG']['tl_tippspiel_season_club']['club'] = ['Verein', 'Verein, der in dieser Saison spielt.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season_club']['new'] = ['Verein hinzufügen', 'Einen Verein der Saison zuordnen'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season_club']['delete'] = ['Entfernen', 'Verein ID %s entfernen'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season_club']['importFixtures'] = ['Spielplan importieren', 'Vereine, Spielplan und Ergebnisse der Saison von der Datenquelle laden'];

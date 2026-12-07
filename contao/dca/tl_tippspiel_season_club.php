@@ -29,9 +29,13 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season_club'] = [
             'mode' => DataContainer::MODE_PARENT,
             'fields' => ['id'],
             'headerFields' => ['title', 'leagueShortcut'],
+            'disableGrouping' => true,
             'panelLayout' => 'limit',
         ],
         'label' => ['fields' => ['club']],
+        'global_operations' => [
+            'importFixtures' => ['icon' => 'sync.svg', 'primary' => true],
+        ],
         'operations' => ['delete'],
     ],
     'palettes' => [

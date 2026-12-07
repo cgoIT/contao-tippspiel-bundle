@@ -22,3 +22,4 @@ $GLOBALS['BE_MOD']['tippspiel'] = [
 $GLOBALS['TL_LANG']['tl_tippspiel_season_club']['club'] = ['Club', 'Club playing in this season.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season_club']['new'] = ['Add club', 'Assign a club to the season'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season_club']['delete'] = ['Remove', 'Remove club ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season_club']['importFixtures'] = ['Import schedule', 'Load clubs, schedule and results of the season from the data source'];

@@ -15,6 +15,7 @@ namespace Cgoit\TippspielBundle\EventListener;
 use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
@@ -22,6 +23,7 @@ class SeasonOperationListener
 {
     public function __construct(
         private readonly RouterInterface $router,
+        private readonly RequestStack $requestStack,
         #[Autowire(service: 'contao.csrf.token_manager')]
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         #[Autowire(param: 'contao.csrf_token_name')]
@@ -32,8 +34,23 @@ class SeasonOperationListener
     #[AsCallback('tl_tippspiel_season', 'list.operations.importFixtures.button')]
     public function importFixtures(DataContainerOperation $operation): void
     {
+        $this->setImportUrl($operation, (int) $operation->getRecord()['id']);
+    }
+
+    /**
+     * In den Listen der Spiele und Vereine einer Saison ist die Saison das Elternelement; ihre ID steht in der Adresse.
+     */
+    #[AsCallback('tl_tippspiel_fixture', 'list.global_operations.importFixtures.button')]
+    #[AsCallback('tl_tippspiel_season_club', 'list.global_operations.importFixtures.button')]
+    public function importFixturesOfSeason(DataContainerOperation $operation): void
+    {
+        $this->setImportUrl($operation, (int) $this->requestStack->getCurrentRequest()?->query->get('id'));
+    }
+
+    private function setImportUrl(DataContainerOperation $operation, int $seasonId): void
+    {
         $operation->setUrl($this->router->generate('cgoit_tippspiel_import_season', [
-            'id' => $operation->getRecord()['id'],
+            'id' => $seasonId,
             'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
         ]));
     }

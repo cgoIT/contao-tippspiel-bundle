@@ -13,8 +13,10 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\EventListener;
 
 use Cgoit\TippspielBundle\Fixture\FixtureStatus;
+use Contao\Config;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
+use Contao\Date;
 use Contao\Input;
 use Doctrine\DBAL\Connection;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -60,6 +62,29 @@ class FixtureListener
         $this->assertFinishedHasResult((string) $value, (string) Input::post('finalHome'), (string) Input::post('finalAway'));
 
         return $value;
+    }
+
+    /**
+     * Gruppenkopf der Spielliste: „1. Spieltag (29.08.2026 – 30.08.2026)“.
+     *
+     * @param array<string, mixed> $row
+     */
+    #[AsCallback('tl_tippspiel_fixture', 'list.label.group')]
+    public function matchdayGroup(string $group, string|null $mode, string $field, array $row): string
+    {
+        if ('matchday' !== $field) {
+            return $group;
+        }
+
+        $range = $this->connection->fetchAssociative('SELECT MIN(kickoff) AS first, MAX(kickoff) AS last FROM tl_tippspiel_fixture WHERE pid = ? AND matchday = ?', [$row['pid'], $row['matchday']]);
+        $format = (string) Config::get('dateFormat');
+
+        return $this->matchdayLabel(\sprintf((string) ($GLOBALS['TL_LANG']['tl_tippspiel_fixture']['matchdayGroup'] ?? '%s'), $row['matchday']), Date::parse($format, (int) $range['first']), Date::parse($format, (int) $range['last']));
+    }
+
+    public function matchdayLabel(string $title, string $from, string $to): string
+    {
+        return \sprintf('%s (%s)', $title, $from === $to ? $from : $from.' – '.$to);
     }
 
     public function assertDifferentClubs(string $home, string $away): void

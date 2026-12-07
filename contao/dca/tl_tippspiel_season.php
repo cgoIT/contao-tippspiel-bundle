@@ -10,6 +10,15 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
+$GLOBALS['BE_MOD']['tippspiel'] = [
+    'tippspiel_season' => [
+        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
+    ],
+    'tippspiel_club' => [
+        'tables' => ['tl_tippspiel_club'],
+    ],
+];
+
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use Cgoit\TippspielBundle\Scoring\ScoringMode;
 use Contao\DataContainer;
@@ -49,8 +58,8 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         ],
         'operations' => [
             'edit',
-            'children',
-            'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'children.svg'],
+            'children' => ['href' => 'table=tl_tippspiel_fixture', 'icon' => 'children.svg', 'primary' => true],
+            'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'group.svg', 'primary' => true],
             'importFixtures' => ['icon' => 'sync.svg'],
             'copy',
             'delete',
@@ -58,11 +67,19 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         ],
     ],
     'palettes' => [
-        'default' => '{season_legend},title,leagueShortcut,yearStart,yearEnd,matchdays,fixturesPerMatchday,active;'
-            .'{scoring_legend},scoringMode,maxPoints,pointsPerDeviation,minPoints,exactBonus,classicExactPoints,classicDifferencePoints,classicTendencyPoints;'
-            .'{bonus_legend},bonusPoints,bonusRequiredHits,bonusMinimumAccuracy;'
-            .'{table_legend},tableWinPoints,tableDrawPoints;'
-            .'{tipping_legend},closingLeadMinutes',
+        '__selector__' => ['scoringMode', 'bonusActive'],
+        'default' => '{season_legend},title,leagueShortcut,active,yearStart,yearEnd,matchdays,fixturesPerMatchday;'
+            .'{scoring_legend},scoringMode;'
+            .'{bonus_legend:hide},bonusActive;'
+            .'{rules_legend:hide},tableWinPoints,tableDrawPoints,closingLeadMinutes',
+    ],
+    // Je Berechnungsart erscheinen nur die Felder, die sie auch verwendet
+    'subpalettes' => [
+        'scoringMode_goal_deviation' => 'maxPoints,pointsPerDeviation,minPoints,exactBonus',
+        'scoringMode_goal_difference' => 'maxPoints,pointsPerDeviation,minPoints,exactBonus',
+        'scoringMode_classic' => 'classicExactPoints,classicDifferencePoints,classicTendencyPoints',
+        'scoringMode_classic_without_difference' => 'classicExactPoints,classicTendencyPoints',
+        'bonusActive' => 'bonusPoints,bonusRequiredHits,bonusMinimumAccuracy',
     ],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
@@ -79,22 +96,22 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'eval' => ['mandatory' => true, 'maxlength' => 32, 'tl_class' => 'w25'],
             'sql' => ['type' => 'string', 'length' => 32, 'default' => ''],
         ],
-        'yearStart' => $int((int) date('Y'), 'w25', 0) + ['filter' => true],
-        'yearEnd' => $int((int) date('Y') + 1, 'w25', 0),
-        'matchdays' => $int(34),
-        'fixturesPerMatchday' => $int(9),
         'active' => [
             'inputType' => 'checkbox',
             'filter' => true,
             'eval' => ['tl_class' => 'w25 m12'],
             'sql' => ['type' => 'boolean', 'default' => false],
         ],
+        'yearStart' => $int((int) date('Y'), 'w25 clr', 0) + ['filter' => true],
+        'yearEnd' => $int((int) date('Y') + 1, 'w25', 0),
+        'matchdays' => $int(34),
+        'fixturesPerMatchday' => $int(9),
         'scoringMode' => [
             'inputType' => 'select',
             'default' => ScoringMode::GoalDeviation->value,
             'options' => array_column(ScoringMode::cases(), 'value'),
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes'],
-            'eval' => ['mandatory' => true, 'tl_class' => 'w50'],
+            'eval' => ['mandatory' => true, 'submitOnChange' => true, 'tl_class' => 'w50 clr'],
             'sql' => ['type' => 'string', 'length' => 32, 'default' => 'goal_deviation'],
         ],
         'maxPoints' => $int(10),
@@ -104,9 +121,14 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'classicExactPoints' => $int(4),
         'classicDifferencePoints' => $int(3),
         'classicTendencyPoints' => $int(2),
+        'bonusActive' => [
+            'inputType' => 'checkbox',
+            'default' => true,
+            'eval' => ['submitOnChange' => true, 'tl_class' => 'w50 m12'],
+            'sql' => ['type' => 'boolean', 'default' => true],
+        ],
         'bonusPoints' => $int(10),
-        // 0 schaltet den Spieltagsbonus ab
-        'bonusRequiredHits' => $int(9),
+        'bonusRequiredHits' => array_replace_recursive($int(9), ['eval' => ['minval' => 1]]),
         'bonusMinimumAccuracy' => [
             'inputType' => 'select',
             'default' => PredictionAccuracy::Tendency->value,

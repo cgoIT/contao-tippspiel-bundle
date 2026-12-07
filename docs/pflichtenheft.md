@@ -471,7 +471,8 @@ Ergebnis der Abstimmung:
 | Zuschlag für exakten Tipp | 2 | Saison | belohnt den Volltreffer |
 | Punkte Ergebnis / Differenz / Tendenz (Klassikmodi) | 4 / 3 / 2 | Saison | nur für die Klassikmodi relevant |
 | Spieltagsbonus: Punkte | 10 | Saison | Gruppenspezifisch |
-| Spieltagsbonus: benötigte Treffer (0 = aus) | 9 | Saison | hängt von der Spielzahl je Spieltag ab; 0 schaltet den Bonus ab |
+| Spieltagsbonus: aktiv | ja | Saison | schaltet den Bonus je Saison ab; die übrigen Bonusfelder erscheinen nur bei „aktiv“ |
+| Spieltagsbonus: benötigte Treffer (mindestens 1) | 9 | Saison | hängt von der Spielzahl je Spieltag ab |
 | Spieltagsbonus: Mindestgenauigkeit | Tendenz | Saison | legt fest, was als Treffer zählt |
 | Ligatabelle: Punkte je Sieg / Unentschieden | 3 / 1 | Saison | historisch unterschiedliche Regeln, andere Ligen |
 | Liga-Kennung der Datenquelle, Start- und Endjahr | — | Saison | bestimmt, woher Spiele kommen |

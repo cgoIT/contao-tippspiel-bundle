@@ -41,3 +41,5 @@ $GLOBALS['TL_LANG']['tl_tippspiel_fixture']['children'] = ['Tore', 'Tore des Spi
 $GLOBALS['TL_LANG']['tl_tippspiel_fixture']['copy'] = ['Spiel kopieren', 'Spiel ID %s kopieren'];
 $GLOBALS['TL_LANG']['tl_tippspiel_fixture']['delete'] = ['Spiel löschen', 'Spiel ID %s löschen'];
 $GLOBALS['TL_LANG']['tl_tippspiel_fixture']['show'] = ['Details', 'Details des Spiels ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_fixture']['matchdayGroup'] = '%s. Spieltag';
+$GLOBALS['TL_LANG']['tl_tippspiel_fixture']['importFixtures'] = ['Spielplan importieren', 'Spielplan und Ergebnisse der Saison von der Datenquelle laden'];

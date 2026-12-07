@@ -52,7 +52,8 @@ class DcaTest extends TestCase
             $this->assertArrayHasKey('sql', $field, $table.'.'.$name);
         }
 
-        preg_match_all('/[\w]+/', preg_replace('/\{[^}]*\}/', '', (string) $dca['palettes']['default']), $matches);
+        $palettes = [$dca['palettes']['default'], ...array_values($dca['subpalettes'] ?? [])];
+        preg_match_all('/\w+/', preg_replace('/\{[^}]*\}/', '', implode(';', $palettes)), $matches);
 
         foreach ($matches[0] as $name) {
             $this->assertArrayHasKey($name, $dca['fields'], $table.'.'.$name);
