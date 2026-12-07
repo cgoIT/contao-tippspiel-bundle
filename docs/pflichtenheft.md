@@ -515,7 +515,8 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
       Regelwerk; Spiele von Hand anlegbar und korrigierbar
 - [x] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
-- [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird
+- [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird;
+      setzt den Spielplan-Import aus P1.9 voraus (Vereine und Spiele kommen aus der Datenquelle)
 - [ ] **P1.4 Regressionstest** (8.1)
 - [ ] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
       erzwungen (Anstoß abzüglich Vorlauf)
@@ -523,7 +524,8 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen
 - [ ] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet,
       Korrekturen berücksichtigt
-- [ ] **P1.9 Ergebnisabgleich** — Client für die Datenquelle (9), Symfony-Command, Contao-Cron
+- [ ] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
+      Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)
 - [ ] **P1.10 Templates + Design-Umsetzung** (10)
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
@@ -620,6 +622,19 @@ Beobachtungen am Datenbestand (Bundesliga 2024 bis 2026, geprüft Dezember 2026)
 - Logos sind Adressen bei fremden Servern (Wikimedia, imgur, DFB) und sind nicht dauerhaft zugesichert.
 - Anstoß liegt als Ortszeit und als UTC vor; gespeichert wird UTC.
 - Für einen billigen Änderungstest je Spieltag gibt es eine Abfrage des letzten Änderungszeitpunkts.
+
+### Spielplan-Import
+
+Saison, Vereine, Vereinszugehörigkeit und Spielplan kommen aus der Datenquelle; im Backend wird
+nur die Saison mit Liga-Kennung und Startjahr angelegt und der Import angestoßen.
+
+- [ ] Backend-Aktion an der Saison „Spielplan importieren" und gleichwertiger Symfony-Command
+- [ ] Legt Vereine an bzw. aktualisiert sie (Schlüssel: Vereins-ID der Quelle) und ordnet sie
+      der Saison zu (`SeasonClub`), ohne dass Vereine von Hand zugeordnet werden
+- [ ] Legt alle Spiele der Saison an (Schlüssel: Spiel-ID der Quelle, je Saison) mit Spieltag und Anstoß
+- [ ] Verschobene Spiele und neu angesetzte Anstöße werden bei jedem Lauf übernommen
+- [ ] Idempotent, mit `--dry-run`; ein zweiter Lauf ändert nichts
+- [ ] Die Handanlage von Spielen im Backend bleibt für Ligen ohne Quelle möglich, ist aber nicht der Normalweg
 
 **Abnahmekriterien**
 
