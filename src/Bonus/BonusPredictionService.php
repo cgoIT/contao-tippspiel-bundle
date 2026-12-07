@@ -42,7 +42,7 @@ class BonusPredictionService
 
         foreach ($this->db->fetchAllAssociative('SELECT * FROM tl_tippspiel_bonus_question WHERE pid = ? AND active = 1 ORDER BY sorting, id', [$seasonId]) as $q) {
             $id = (int) $q['id'];
-            $ends = $schedule->resolve(null === $q['endsAt'] ? null : (int) $q['endsAt'], null === $q['endsMatchday'] ? null : (int) $q['endsMatchday']);
+            $ends = $schedule->resolveEnd(null === $q['endsAt'] ? null : (int) $q['endsAt'], null === $q['endsMatchday'] ? null : (int) $q['endsMatchday']);
             $tiers = [];
 
             foreach ($this->db->fetchAllAssociative('SELECT untilAt, untilMatchday, points FROM tl_tippspiel_bonus_tier WHERE pid = ?', [$id]) as $t) {
@@ -172,7 +172,7 @@ class BonusPredictionService
 
         foreach ($this->db->fetchAllAssociative('SELECT * FROM tl_tippspiel_bonus_question WHERE pid = ? AND active = 1 ORDER BY sorting, id', [$seasonId]) as $q) {
             $id = (int) $q['id'];
-            $ends = $schedule->resolve(null === $q['endsAt'] ? null : (int) $q['endsAt'], null === $q['endsMatchday'] ? null : (int) $q['endsMatchday']);
+            $ends = $schedule->resolveEnd(null === $q['endsAt'] ? null : (int) $q['endsAt'], null === $q['endsMatchday'] ? null : (int) $q['endsMatchday']);
             $visible = null !== $ends && $ends <= $now;
             $entries = [];
 

@@ -72,5 +72,10 @@ class BonusScorerTest extends TestCase
         $this->assertSame(777, $schedule->resolve(777, 1));
         $this->assertNull($schedule->resolve(null, 3));
         $this->assertNull($schedule->resolve(null, null));
+
+        $withLast = new BonusSchedule([1 => 10_000], 5, [1 => 50_000]);
+        $this->assertSame(50_000 + 7200, $withLast->resolveEnd(null, 1));
+        $this->assertSame(777, $withLast->resolveEnd(777, 1));
+        $this->assertNull($withLast->resolveEnd(null, 2));
     }
 }

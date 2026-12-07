@@ -56,7 +56,7 @@ class BonusPredictionServiceTest extends TestCase
         $this->db->insert('tl_member', ['id' => 7, 'username' => 'anna']);
         $this->db->insert('tl_member', ['id' => 8, 'username' => 'bernd']);
 
-        // Absteiger: zwei Antworten, Ende vor Spieltag 1 (Vorlauf 10 min), wirksam ab Spieltag 1
+        // Absteiger: zwei Antworten, Ende nach dem letzten Spiel von Spieltag 1 (Anstoß + 2 h), wirksam ab Spieltag 1
         $this->db->insert('tl_tippspiel_bonus_question', ['id' => 1, 'pid' => 1, 'title' => 'Absteiger', 'type' => 'club', 'answers' => 2, 'active' => 1, 'endsMatchday' => 1, 'calcMatchday' => 1, 'sorting' => 1]);
         $this->db->insert('tl_tippspiel_bonus_tier', ['pid' => 1, 'points' => 20, 'untilMatchday' => 1]);
         $this->db->insert('tl_tippspiel_bonus_tier', ['pid' => 1, 'points' => 10, 'untilMatchday' => 2]);
@@ -84,7 +84,10 @@ class BonusPredictionServiceTest extends TestCase
         $this->assertSame([1 => 'invalid'], $this->service()->save(1, 7, [1 => [1 => '99']])['rejected']);
         $this->assertSame([1 => 'duplicate'], $this->service()->save(1, 7, [1 => [1 => '1', 2 => '1']])['rejected']);
 
-        $this->clock->sleep(7200 - 599);
+        $this->clock->sleep(14_400 - 1);
+        $this->assertTrue($this->service()->questions(1, 7)[0]['open'] ?? false);
+
+        $this->clock->sleep(1);
         $this->assertSame([1 => 'closed'], $this->service()->save(1, 7, [1 => [1 => '1']])['rejected']);
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_bonus_prediction'));
     }
@@ -98,15 +101,12 @@ class BonusPredictionServiceTest extends TestCase
         $this->assertFalse($question['visible']);
         $this->assertSame(['anna'], array_column($question['entries'], 'name'));
 
-        $this->clock->sleep(7200 - 600);
+        $this->clock->sleep(14_400);
         $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => 1, 'club' => 1, 'player' => '']);
-        $this->assertSame(['anna', 'bernd'], array_column($this->service()->overview(1, 7)['questions'][0]['entries'], 'name'));
 
-        // die Punkte zählen erst ab dem Verrechnungsspieltag
-        $this->assertSame([], $this->service()->overview(1, 7)['ranking']);
-
-        $this->clock->sleep(600);
         $overview = $this->service()->overview(1, 7);
+
+        $this->assertSame(['anna', 'bernd'], array_column($overview['questions'][0]['entries'], 'name'));
         $this->assertSame([['member' => 7, 'name' => 'anna', 'points' => 20], ['member' => 8, 'name' => 'bernd', 'points' => 0]], $overview['ranking']);
     }
 }

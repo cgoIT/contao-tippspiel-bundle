@@ -89,9 +89,15 @@ class BonusPointsService
 
     public function schedule(int $seasonId): BonusSchedule
     {
-        $kickoffs = $this->db->fetchAllKeyValue('SELECT matchday, MIN(kickoff) FROM tl_tippspiel_fixture WHERE pid = ? GROUP BY matchday', [$seasonId]);
+        $first = $last = [];
+
+        foreach ($this->db->fetchAllAssociative('SELECT matchday, MIN(kickoff) AS firstKickoff, MAX(kickoff) AS lastKickoff FROM tl_tippspiel_fixture WHERE pid = ? GROUP BY matchday', [$seasonId]) as $row) {
+            $first[(int) $row['matchday']] = (int) $row['firstKickoff'];
+            $last[(int) $row['matchday']] = (int) $row['lastKickoff'];
+        }
+
         $lead = (int) $this->db->fetchOne('SELECT closingLeadMinutes FROM tl_tippspiel_season WHERE id = ?', [$seasonId]);
 
-        return new BonusSchedule(array_map('intval', $kickoffs), $lead);
+        return new BonusSchedule($first, $lead, $last);
     }
 }

@@ -300,9 +300,11 @@ Beim Tippen ist sichtbar, was der Tipp aktuell wert ist und ab wann weniger
 ### Zeitpunkte wahlweise als Spieltag
 
 Stichtage der Staffeln und das Ende der Frage lassen sich **entweder als Datum oder als Spieltag**
-angeben. Ein Spieltag steht für den Zeitpunkt des Tippschlusses seines ersten Spiels (erster Anstoß
-abzüglich Vorlauf der Saison) und wird aus dem Spielplan berechnet, verschobene Spiele wirken also
-mit. Beim Kopieren aus dem Vorjahr bleiben Spieltage erhalten, feste Daten wandern um ein Jahr.
+angeben. Bei den Stichtagen der Staffeln steht ein Spieltag für den Tippschluss seines ersten Spiels (erster Anstoß
+abzüglich Vorlauf der Saison), beim **Ende der Frage** für das Ende seines letzten Spiels (letzter Anstoß plus
+2 Stunden Spieldauer). Beides wird aus dem Spielplan berechnet, verschobene Spiele wirken also mit. Die Endwerte des
+Altbestands liegen in der Regel 1,5 bis 5 Stunden nach dem letzten Anstoß eines Spieltags und werden bei der
+Migration als Spieltag übernommen. Beim Kopieren aus dem Vorjahr bleiben Spieltage erhalten, feste Daten wandern um ein Jahr.
 
 ### Tippschluss, Sichtbarkeit, Verrechnung
 
