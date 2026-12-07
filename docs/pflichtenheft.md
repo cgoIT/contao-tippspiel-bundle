@@ -101,6 +101,9 @@ Ligatabelle rufen dieselbe Berechnung auf.
 | `PointsAdjustment` | Korrektur | Saison, Mitglied oder Verein, Spieltag, Punkte, Grund (zum Beispiel Punktabzug in der Ligatabelle) |
 | `SeasonChampion` | Saisonsieger | Saison, Mitglied, Platz |
 | `Goal` | Tor | Spiel, Minute, Zwischenstand, Torschütze (optional) |
+| `SeasonParticipation` | Teilnahme | Saison, Mitglied, aktiv (macht das Mitglied zum „aktiven Tipper") |
+| `MailPreference` | Mailabo | Mitglied, Tipperinnerung ja/nein, Ranglisten-Mail ja/nein |
+| `MailDispatch` | Versandprotokoll | Art, Saison/Spieltag, Mitglied, Zeitpunkt, Ergebnis — Grundlage der Idempotenz (5c) |
 
 **Spielstatus:** Enum `FixtureStatus { Scheduled, Live, Finished }`. Halbzeit- und
 Endergebnis sind getrennte Felder. Der Rohwert der Datenquelle wird nie unverändert als
@@ -349,6 +352,61 @@ erscheint nicht zusätzlich „seit 3 Spielen ohne Sieg".
 
 ---
 
+## 5c. Mailversand
+
+Versand über den Symfony-Mailer von Contao; keine Abhängigkeit von einem zusätzlichen
+Benachrichtigungs-Bundle. Mailtexte sind übersetzbar und als Twig-Templates überschreibbar.
+
+**Begriffe:** *Aktiver Tipper* = Mitglied, das in der laufenden Saison teilnimmt
+(Teilnahme-Kennzeichen je Saison, im Backend pflegbar). *Alle Tipper* = alle Mitglieder mit
+Tipper-Rolle, unabhängig von der Aktivität.
+
+### a) Mail des Admins an Tipper
+
+- [ ] Backend-Funktion: Betreff und Text erfassen, Empfängerkreis wählen
+      (**alle aktiven Tipper** oder **alle Tipper in der Datenbank**)
+- [ ] Vorschau mit Empfängerzahl vor dem Versand; Versand erst nach Bestätigung
+- [ ] Je Empfänger eine eigene Mail (keine offene Verteilerliste); Anrede per Platzhalter
+- [ ] Versand über die Warteschlange (Contao-Messenger), ein fehlerhafter Empfänger bricht den Lauf nicht ab
+- [ ] Protokoll: wann, von wem, an wie viele, Fehler je Empfänger
+- [ ] Mitglieder ohne E-Mail-Adresse oder mit deaktiviertem Konto werden übersprungen und protokolliert
+
+### b) Tipperinnerung
+
+- [ ] Nur **aktive Tipper** erhalten die Erinnerung, und nur, wenn sie für den bevorstehenden
+      Spieltag noch nicht vollständig getippt haben
+- [ ] Jeder Tipper kann im Profil festlegen, ob er die Erinnerung **per Mail** erhält
+      (Standard: ja)
+- [ ] Der Versandzeitpunkt ist **zentral konfigurierbar** als Vorlauf vor dem ersten Anstoß des
+      Spieltags (Standard: 24 Stunden); mehrere Zeitpunkte sind möglich (zum Beispiel 24 h und 2 h)
+- [ ] Inhalt: Spieltag, Tippschluss, Zahl der offenen Spiele, Link zur Tippseite
+- [ ] Idempotent: je Tipper, Spieltag und Zeitpunkt höchstens eine Mail, auch bei mehrfach
+      laufendem Cron
+- [ ] Verlegte Spiele: Maßgeblich ist der aktuell früheste noch offene Anstoß des Spieltags
+
+### c) Ranglisten-Mail nach Spieltagsende
+
+- [ ] Auslöser: alle Spiele des Spieltags sind `Finished`
+- [ ] Jeder Tipper kann festlegen, ob er die Ranglisten-Mail erhält (Standard: ja);
+      Empfänger sind aktive Tipper mit dieser Einstellung
+- [ ] Der Versandzeitpunkt ist **zentral** wählbar (nicht je Tipper): sofort nach Spieltagsende
+      oder zu einer festen Uhrzeit des Folgetags (Standard: Folgetag 08:00)
+- [ ] Inhalt: Spieltagsplatz und -punkte des Empfängers, Spieltagsrangliste (obere Plätze),
+      Saisonrangliste mit Veränderung zum Vorspieltag, Link zur Rangliste
+- [ ] Idempotent: je Tipper und Spieltag genau eine Mail; ein später korrigiertes Ergebnis
+      löst keine zweite Mail aus
+- [ ] Unvollständige Spieltage (verlegte Spiele) lösen **keine** Mail aus, bis alle Spiele
+      beendet sind; Admin kann den Versand manuell anstoßen
+
+### Gemeinsame Abnahmekriterien
+
+- [ ] Abmeldung je Mailart im Mitgliederprofil, wirksam für den nächsten Lauf
+- [ ] Kein Versand an Mitglieder, die die jeweilige Mailart abgewählt haben (Test)
+- [ ] Versandlogik (wer bekommt wann was) frameworkfrei und ohne Datenbank testbar
+- [ ] Mailversand lässt sich im Entwicklungsbetrieb ohne Zustellung prüfen (Mail-Catcher)
+
+---
+
 ## 6. Konfigurierbarkeit
 
 Grundsatz: **konfigurierbar ist, was sich je Liga oder Tippgruppe sinnvoll unterscheidet oder
@@ -381,7 +439,11 @@ Ergebnis der Abstimmung:
 | Ranglisten: Mitglieder ohne Punkte ausblenden | nein | global | Komfort bei Karteileichen |
 | Ranglisten: Saisonsieger-Sterne anzeigen | ja | global | Komfort |
 | Ranglisten: Einträge je Seite | 25 | global | Komfort |
-| Bestätigungsmail nach Tippabgabe (durch Mitglied / durch Admin für Mitglied) | an / an | global | über Contao-Benachrichtigungen schaltbar |
+| Bestätigungsmail nach Tippabgabe (durch Mitglied / durch Admin für Mitglied) | an / an | global | Komfort, je Fall abschaltbar |
+| Tipperinnerung: Vorlauf(e) vor erstem Anstoß des Spieltags | 24 h | global | Zeitpunkt ist zentral festgelegt, nicht je Tipper |
+| Ranglisten-Mail: Versandzeitpunkt (sofort / Uhrzeit am Folgetag) | Folgetag 08:00 | global | zentrale Wahl, nicht je Tipper |
+| Ranglisten-Mail: Anzahl angezeigter Plätze | 10 | global | begrenzt die Mailgröße |
+| Mailart abonniert: Tipperinnerung, Ranglisten-Mail | ja / ja | je Tipper | Wahl des Empfängers; Zeitpunkt bleibt zentral |
 | Einsatz, Gewinnränge, Prozentsätze, Sonderpreise | siehe 4.3 | Saison | echte Daten, nicht Konfiguration |
 
 **Fest verdrahtet** (bewusst nicht konfigurierbar):
@@ -426,7 +488,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P2.1 Einsätze und Gewinne** (4.3)
 - [ ] **P2.2 Bonusfragen** — Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
       Auswertung, Rangliste
-- [ ] **P2.3 Erinnerungsmails** — „noch nicht getippt" vor Spieltagsbeginn, über Contao-Benachrichtigungen
+- [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Lieblingsverein, Statistik je Mitspieler
 - [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison
 
@@ -531,4 +593,4 @@ Verbindlich ist der Styleguide mit fünf Ansichten.
       Tippgruppe nicht; Modell (`Season` mit Liga-Kennung) lässt es offen
 - [ ] **Umstellungszeitpunkt** — Saisonwechsel ist der einzige sinnvolle Schnitt
 - [ ] **Lieblingsverein** — Freitext oder Auswahl aus den Vereinen der Saison?
-- [ ] **Erinnerungsmails** — Zeitpunkt und Häufigkeit
+- [ ] **Mailversand** — Standardwerte für Erinnerungs- und Ranglisten-Zeitpunkt bestätigen; Teilnahme-Kennzeichen („aktiver Tipper") je Saison manuell pflegen oder aus abgegebenen Tipps ableiten?
