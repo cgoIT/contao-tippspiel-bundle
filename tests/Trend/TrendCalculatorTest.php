@@ -27,22 +27,22 @@ class TrendCalculatorTest extends TestCase
         // Kategorie 1: laufende Serie
         yield 'siege in folge' => ['WWWW', ['win_streak:4']];
         yield 'zu kurze siegesserie' => ['DLWW', []];
-        yield 'unentschieden in folge' => ['WDDDD', ['draw_streak:4', 'unbeaten:5']];
+        yield 'unentschieden in folge' => ['WDDDD', ['draw_streak:4']];
         // Kategorie 2: ohne Sieg / ohne Niederlage; Doppelaussagen entfallen
         yield 'drei niederlagen ergeben genau einen text' => ['WWLLL', ['loss_streak:3']];
         yield 'seit fünf spielen ohne sieg' => ['WLDLDL', ['winless:5']];
         yield 'seit fünf spielen ohne niederlage' => ['LWDWDW', ['unbeaten:5']];
-        yield 'serie und ohne niederlage nebeneinander' => ['DWDWWW', ['win_streak:3', 'unbeaten:6']];
+        yield 'serie geht vor ohne niederlage' => ['DWDWWW', ['win_streak:3']];
         // Kategorie 3: erstes Saisonereignis (erst nach genug Spielen ohne dieses Ergebnis)
         yield 'erster saisonsieg' => ['DLDLW', ['first_win']];
         yield 'erste saisonniederlage' => ['WDWWL', ['first_loss']];
-        yield 'erstes remis' => ['WLLLD', ['winless:4', 'first_draw']];
+        yield 'erstes remis geht vor ohne sieg' => ['WLLLD', ['first_draw']];
         yield 'zu früh für erstes saisonereignis' => ['DW', []];
         // Kategorie 4: Trendwende, nur wenn Kategorie 3 nicht belegt ist
         yield 'erster sieg nach fünf spielen ohne sieg' => ['WLDLLLW', ['first_win_after:5']];
         yield 'erste niederlage nach vier ungeschlagenen' => ['LWWWDL', ['first_loss_after:4']];
-        yield 'erster punktgewinn nach vier niederlagen' => ['DLLLLD', ['winless:6', 'first_point_after:4']];
-        yield 'erster punktverlust nach fünf siegen' => ['LDWWWWWD', ['unbeaten:7', 'first_drop_after:5']];
+        yield 'erster punktgewinn nach vier niederlagen' => ['DLLLLD', ['first_point_after:4']];
+        yield 'erster punktverlust nach fünf siegen' => ['LDWWWWWD', ['first_drop_after:5']];
         yield 'nichts bemerkenswertes' => ['WDLWD', []];
     }
 
@@ -52,17 +52,17 @@ class TrendCalculatorTest extends TestCase
     #[DataProvider('cases')]
     public function testCategories(string $sequence, array $expected): void
     {
-        $texts = (new TrendCalculator())->texts(str_split($sequence), true, new TrendRules());
+        $trend = (new TrendCalculator())->trend(str_split($sequence), true, new TrendRules());
 
-        $this->assertSame($expected, array_map(static fn ($t): string => 0 === $t->count ? $t->key : $t->key.':'.$t->count, $texts));
+        $this->assertSame($expected, null === $trend ? [] : [0 === $trend->count ? $trend->key : $trend->key.':'.$trend->count]);
     }
 
     public function testNoTrendWhenClubDidNotPlayLastMatchdayOrDisabledOrEmpty(): void
     {
         $calculator = new TrendCalculator();
 
-        $this->assertSame([], $calculator->texts(str_split('WWWW'), false, new TrendRules()));
-        $this->assertSame([], $calculator->texts(str_split('WWWW'), true, new TrendRules(enabled: false)));
-        $this->assertSame([], $calculator->texts([], true, new TrendRules()));
+        $this->assertNull($calculator->trend(str_split('WWWW'), false, new TrendRules()));
+        $this->assertNull($calculator->trend(str_split('WWWW'), true, new TrendRules(enabled: false)));
+        $this->assertNull($calculator->trend([], true, new TrendRules()));
     }
 }

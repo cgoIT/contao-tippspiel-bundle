@@ -14,46 +14,28 @@ namespace Cgoit\TippspielBundle\Trend;
 
 /**
  * Vereinstrends (5b) aus der Ergebnisfolge eines Vereins; „W" Sieg, „D" Unentschieden, „L" Niederlage, aufsteigend nach Spieltag.
- * Höchstens ein Text je Kategorie: 1 laufende Serie, 2 ohne Sieg/Niederlage, 3 erstes Saisonereignis, 4 Trendwende (nur ohne 3).
+ * Je Verein höchstens ein Trend, in dieser Rangfolge: 1 Trendwende bzw. erstes Saisonereignis (selten, wirft den bisherigen
+ * Verlauf um), 2 laufende Serie, 3 ohne Sieg/Niederlage.
  */
 final class TrendCalculator
 {
     /**
      * @param list<string> $results
      * @param bool         $playedLast Der Verein hat am letzten berücksichtigten Spieltag gespielt (Aktualitätsregel)
-     *
-     * @return list<TrendText>
      */
-    public function texts(array $results, bool $playedLast, TrendRules $rules): array
+    public function trend(array $results, bool $playedLast, TrendRules $rules): TrendText|null
     {
         if (!$rules->enabled || !$playedLast || [] === $results) {
-            return [];
+            return null;
         }
 
         $last = $results[\count($results) - 1];
         $streak = $this->trailing($results, static fn (string $r): bool => $r === $last);
 
-        $texts = [];
-        $series = $this->series($last, $streak, $rules);
-
-        if (null !== $series) {
-            $texts[] = $series;
-        }
-
-        $without = $this->without($results, $series, $rules);
-
-        if (null !== $without) {
-            $texts[] = $without;
-        }
-
-        $first = $this->firstOfSeason($results, $last, $rules);
-        $turn = null === $first ? $this->turn($results, $last, $streak, $rules) : $first;
-
-        if (null !== $turn) {
-            $texts[] = $turn;
-        }
-
-        return $texts;
+        return $this->firstOfSeason($results, $last, $rules)
+            ?? $this->turn($results, $last, $streak, $rules)
+            ?? $this->series($last, $streak, $rules)
+            ?? $this->without($results, $rules);
     }
 
     private function series(string $last, int $streak, TrendRules $rules): TrendText|null
@@ -69,23 +51,16 @@ final class TrendCalculator
     /**
      * @param list<string> $results
      */
-    private function without(array $results, TrendText|null $series, TrendRules $rules): TrendText|null
+    private function without(array $results, TrendRules $rules): TrendText|null
     {
         $winless = $this->trailing($results, static fn (string $r): bool => 'W' !== $r);
         $unbeaten = $this->trailing($results, static fn (string $r): bool => 'L' !== $r);
 
-        // Doppelaussage unterdrücken: „3 Niederlagen in Folge" sagt schon „seit 3 Spielen ohne Sieg"
-        $sameAsSeries = static fn (array $keys, int $count): bool => null !== $series && \in_array($series->key, $keys, true) && $series->count === $count;
-
-        if ($winless >= $rules->winless && !$sameAsSeries(['loss_streak', 'draw_streak'], $winless)) {
-            return new TrendText('winless', $winless);
-        }
-
-        if ($unbeaten >= $rules->unbeaten && !$sameAsSeries(['win_streak', 'draw_streak'], $unbeaten)) {
-            return new TrendText('unbeaten', $unbeaten);
-        }
-
-        return null;
+        return match (true) {
+            $winless >= $rules->winless => new TrendText('winless', $winless),
+            $unbeaten >= $rules->unbeaten => new TrendText('unbeaten', $unbeaten),
+            default => null,
+        };
     }
 
     /**

@@ -31,7 +31,7 @@ class ClubTrendService
     /**
      * @param array<string, mixed> $season
      *
-     * @return array<int, list<TrendText>> Verein => Trends; Vereine ohne Trend fehlen
+     * @return array<int, TrendText> Verein => Trend; Vereine ohne Trend fehlen
      */
     public function forMatchday(array $season, int $matchday): array
     {
@@ -64,10 +64,10 @@ class ClubTrendService
         $trends = [];
 
         foreach ($sequences as $club => $results) {
-            $texts = $this->calculator->texts($results, isset($playedLast[$club]), $rules);
+            $trend = $this->calculator->trend($results, isset($playedLast[$club]), $rules);
 
-            if ([] !== $texts) {
-                $trends[$club] = $texts;
+            if (null !== $trend) {
+                $trends[$club] = $trend;
             }
         }
 

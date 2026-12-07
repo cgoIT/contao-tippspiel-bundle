@@ -74,7 +74,7 @@ class TippspielPredictionsController extends AbstractContentElementController
         $trends = $this->trends->forMatchday($season, $matchday);
 
         $fixtures = array_map(
-            static fn (array $f): array => $f + ['homeTrends' => $trends[(int) $f['homeClub']] ?? [], 'awayTrends' => $trends[(int) $f['awayClub']] ?? []],
+            static fn (array $f): array => $f + ['homeTrend' => $trends[(int) $f['homeClub']] ?? null, 'awayTrend' => $trends[(int) $f['awayClub']] ?? null],
             $this->predictions->fixtures($season, $matchday, (int) $user->id),
         );
 

@@ -342,26 +342,25 @@ Sonst stünde bei einem verlegten Spiel eine veraltete Serie.
 
 Zusätzlich: Trends ein/aus, frühester Spieltag, ab dem Trends erscheinen (Standard 1).
 
-### Vier Kategorien, höchstens ein Text je Kategorie
+### Ein Trend je Verein
 
-1. **Laufende Serie** — Siege / Unentschieden / Niederlagen in Folge (in dieser Reihenfolge, das
+Die Regeln unten bilden vier Kategorien; **angezeigt wird je Verein höchstens ein Trend** — der erste
+zutreffende in dieser Rangfolge (das Seltene, das den bisherigen Verlauf umwirft, zuerst):
+
+1. **Erstes Saisonereignis** — erster Saisonsieg, erstes Unentschieden, erste Saisonniederlage
+   (erst nach so vielen Spielen ohne dieses Ergebnis, wie die Schwelle der Trendwende verlangt)
+2. **Trendwende** — erster Sieg / erste Niederlage / erster Punktgewinn / erster Punktverlust nach X Spielen
+3. **Laufende Serie** — Siege / Unentschieden / Niederlagen in Folge (in dieser Reihenfolge, das
    erste Zutreffende gewinnt)
-2. **Ohne Sieg / ohne Niederlage**
-3. **Erstes Saisonereignis** — erster Saisonsieg, erstes Unentschieden, erste Saisonniederlage
-4. **Trendwende** — erster Sieg / erste Niederlage / erster Punktgewinn / erster Punktverlust
-   nach X Spielen. Kategorie 4 wird nur gezeigt, wenn Kategorie 3 **nicht** belegt ist.
+4. **Ohne Sieg / ohne Niederlage**
 
-### Doppelaussagen unterdrücken
-
-Kategorie 2 entfällt, wenn sie dasselbe sagt wie Kategorie 1: Bei drei Niederlagen in Folge
-erscheint nicht zusätzlich „seit 3 Spielen ohne Sieg".
+Damit entfallen Doppelaussagen von selbst („3 Niederlagen in Folge" statt zusätzlich „seit 3 Spielen ohne Sieg").
 
 ### Abnahmekriterien
 
 - [x] Serienlogik als frameworkfreie Funktion über einer Liste von S/U/N, ohne Datenbank testbar
 - [x] Je Kategorie ein Test, dazu: Verein hat am letzten Spieltag nicht gespielt → kein Trend;
-      drei Niederlagen in Folge → genau *ein* Text; Trendwende nach langer Serie → Kategorie 4
-      erscheint
+      mehrere zutreffende Trends → genau *ein* Text nach der Rangfolge
 - [x] Ein Verein ohne nennenswerten Trend zeigt nichts — keine leeren Platzhalter
 - [x] Keine Datenbankabfrage je Verein in einer Schleife: ein Durchlauf über alle Spiele der
       Saison genügt für alle Vereine

@@ -53,8 +53,7 @@ class ClubTrendServiceTest extends TestCase
 
         $trends = (new ClubTrendService($db))->forMatchday($this->season, 4);
 
-        $this->assertSame(['win_streak'], array_map(static fn ($t): string => $t->key, $trends[1]));
-        $this->assertSame(3, $trends[1][0]->count);
+        $this->assertSame(['win_streak', 3], [$trends[1]->key, $trends[1]->count]);
         $this->assertArrayNotHasKey(2, $trends);
 
         $this->assertSame([], (new ClubTrendService($db))->forMatchday(['trendsActive' => 0] + $this->season, 4));

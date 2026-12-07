@@ -39,14 +39,11 @@
                         <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
                         <th scope="row">
                             {{ f.homeName }} &ndash; {{ f.awayName }}
-                            {% if f.homeTrends or f.awayTrends %}
-                                <small class="club-trends">
-                                    {% for side, club in {home: f.homeName, away: f.awayName} %}
-                                        {% for t in attribute(f, side ~ 'Trends') %}
-                                            <span class="club-trend">{{ club }}: {{ ('tippspiel.trend_' ~ t.key)|trans([t.count]) }}</span>
-                                        {% endfor %}
-                                    {% endfor %}
-                                </small>
+                            {% if f.homeTrend or f.awayTrend %}
+                                <div class="club-trends">
+                                    {% if f.homeTrend %}<span class="club-trend">{{ f.homeName }}: {{ ('tippspiel.trend_' ~ f.homeTrend.key)|trans([f.homeTrend.count]) }}</span>{% endif %}
+                                    {% if f.awayTrend %}<span class="club-trend">{{ f.awayName }}: {{ ('tippspiel.trend_' ~ f.awayTrend.key)|trans([f.awayTrend.count]) }}</span>{% endif %}
+                                </div>
                             {% endif %}
                         </th>
                         <td>
