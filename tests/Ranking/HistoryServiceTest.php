@@ -75,6 +75,7 @@ class HistoryServiceTest extends TestCase
         $this->assertSame([21, 2], [$rows['anna']['points'], $rows['anna']['seasons']]);
         $this->assertSame([12, 1], [$rows['clara']['points'], $rows['clara']['seasons']]);
         $this->assertSame(3, $rows['clara']['place']);
+        $this->assertSame([9, 12, 12], [$rows['anna']['current'], $rows['bernd']['current'], $rows['clara']['current']]);
         $this->assertTrue($rows['anna']['own']);
         $this->assertSame([1, 1], [$rows['anna']['place'], $rows['bernd']['place']]);
     }

@@ -27,7 +27,7 @@ class HistoryService
     }
 
     /**
-     * Summe aller Saisons der Liga einschließlich der laufenden, geordnet nach 5.7.
+     * Summe aller Saisons der Liga einschließlich der laufenden, geordnet nach 5.7; „current“ sind die Punkte der übergebenen Saison.
      *
      * @param array<string, mixed> $season eine Saison der Liga
      *
@@ -35,7 +35,7 @@ class HistoryService
      */
     public function allTime(array $season, int $viewerId): array
     {
-        $totals = $names = $count = [];
+        $totals = $names = $count = $current = [];
 
         foreach ($this->leagueSeasons($season) as $leagueSeason) {
             foreach ($this->seasons->build($leagueSeason, $viewerId)['rows'] as $row) {
@@ -44,6 +44,11 @@ class HistoryService
                 $t = $totals[$id] ?? new RankingStats($id);
                 $totals[$id] = new RankingStats($id, $t->points + $s->points, $t->tips + $s->tips, $t->matchdayBonus + $s->matchdayBonus, $t->questionPoints + $s->questionPoints, $t->exact + $s->exact, $t->difference + $s->difference, $t->tendency + $s->tendency);
                 $names[$id] = $row['name'];
+
+                if ((int) $leagueSeason['id'] === (int) $season['id']) {
+                    $current[$id] = $s->points;
+                }
+
                 $count[$id] = ($count[$id] ?? 0) + 1;
             }
         }
@@ -65,6 +70,7 @@ class HistoryService
                 'matchdayBonus' => $s->matchdayBonus,
                 'questions' => $s->questionPoints,
                 'points' => $s->points,
+                'current' => $current[$s->memberId] ?? 0,
             ];
         }
 

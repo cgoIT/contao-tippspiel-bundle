@@ -99,4 +99,5 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'all_time_ranking' => 'Ewige Rangliste',
     'winners' => 'Siegerliste',
     'season' => 'Saison',
+    'current_long' => 'Punkte der aktuellen Saison',
 ];

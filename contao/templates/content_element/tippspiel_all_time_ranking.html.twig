@@ -21,6 +21,7 @@
                     <th scope="col" title="{{ 'tippspiel.extra_long'|trans }}">X</th>
                     <th scope="col" title="{{ 'tippspiel.questions_long'|trans }}">B</th>
                     <th scope="col">{{ 'tippspiel.points'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.current_long'|trans }}">+</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +36,7 @@
                     <td>{{ row.matchdayBonus ?: '–' }}</td>
                     <td>{{ row.questions ?: '–' }}</td>
                     <td><strong>{{ row.points }}</strong></td>
+                    <td>{{ row.current ?: '–' }}</td>
                 </tr>
             {% endfor %}
             </tbody>
@@ -45,6 +47,7 @@
             <dt>T</dt><dd>{{ 'tippspiel.tendency_long'|trans }}</dd>
             <dt>X</dt><dd>{{ 'tippspiel.extra_long'|trans }}</dd>
             <dt>B</dt><dd>{{ 'tippspiel.questions_long'|trans }}</dd>
+            <dt>+</dt><dd>{{ 'tippspiel.current_long'|trans }}</dd>
         </dl>
     {% endif %}
 {% endblock %}
