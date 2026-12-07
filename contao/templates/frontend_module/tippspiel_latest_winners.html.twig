@@ -1,0 +1,20 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% elseif not latest %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_winners'|trans }}</p>
+    {% else %}
+        <p>{{ 'tippspiel.latest_winners'|trans([latest.matchday]) }}</p>
+        <ul class="tippspiel-latest-winners">
+        {% for w in latest.winners %}
+            <li{% if w.member == own_id %} class="own"{% endif %}>{{ w.name }} <small>{{ 'tippspiel.points_n'|trans([latest.points]) }}</small></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

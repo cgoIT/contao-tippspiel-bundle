@@ -70,4 +70,12 @@ class MatchdayWinnersServiceTest extends TestCase
         $this->assertSame(12, $highest['points']);
         $this->assertSame([[1, 'anna'], [2, 'anna'], [2, 'bernd']], array_map(static fn (array $e): array => [$e['matchday'], $e['name']], $highest['entries']));
     }
+
+    public function testLatestIsTheLastCompletedMatchday(): void
+    {
+        $latest = (new MatchdayWinnersService($this->db))->latest($this->season);
+
+        $this->assertSame([2, 12], [$latest['matchday'] ?? null, $latest['points'] ?? null]);
+        $this->assertNull((new MatchdayWinnersService($this->db))->latest(['id' => 99] + $this->season));
+    }
 }

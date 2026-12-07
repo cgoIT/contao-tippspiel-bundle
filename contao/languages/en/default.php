@@ -29,3 +29,5 @@ $GLOBALS['TL_LANG']['CTE']['tippspiel_schedule'] = ['Schedule', 'Matches and res
 $GLOBALS['TL_LANG']['CTE']['tippspiel_members'] = ['Members', 'All players with champion stars, member since and seasons'];
 $GLOBALS['TL_LANG']['ERR']['tippspielCorrectionReason'] = 'Please enter a reason for the correction.';
 $GLOBALS['TL_LANG']['ERR']['tippspielCorrectionAdminOnly'] = 'Only administrators may correct results.';
+$GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Tippspiel';
+$GLOBALS['TL_LANG']['FMD']['tippspiel_latest_winners'] = ['Matchday winners (compact)', 'Winners of the latest completed matchday, for start page and layout columns'];

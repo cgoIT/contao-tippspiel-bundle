@@ -107,4 +107,6 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'wins' => 'Wins',
     'matchday_winners' => 'Winners per matchday',
     'matchday' => 'Matchday',
+    'latest_winners' => 'Winners of matchday %d',
+    'points_n' => '%d points',
 ];

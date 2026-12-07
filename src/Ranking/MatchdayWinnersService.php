@@ -29,6 +29,21 @@ class MatchdayWinnersService
     }
 
     /**
+     * Der zuletzt beendete Spieltag mit seinen Siegern, für die Startseite.
+     *
+     * @param array<string, mixed> $season
+     *
+     * @return array{matchday: int, points: int, winners: list<array{member: int, name: string}>}|null
+     */
+    public function latest(array $season): array|null
+    {
+        // shortcut: berechnet alle Spieltage der Saison, bei Last einen Zwischenspeicher ergänzen
+        $matchdays = $this->build($season)['matchdays'];
+
+        return [] === $matchdays ? null : $matchdays[\count($matchdays) - 1];
+    }
+
+    /**
      * @param array<string, mixed> $season
      *
      * @return array{matchdays: list<array{matchday: int, points: int, winners: list<array{member: int, name: string}>}>, wins: list<array{member: int, name: string, count: int}>, highest: array{points: int, entries: list<array{matchday: int, member: int, name: string}>}}
