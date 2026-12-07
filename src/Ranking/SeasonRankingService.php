@@ -117,6 +117,7 @@ class SeasonRankingService
 
             $rows[] = [
                 'member' => $member,
+                'stats' => $row->stats,
                 'name' => $names[$member] ?? '#'.$member,
                 'own' => $member === $viewerId,
                 'place' => $row->place,

@@ -1,0 +1,35 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        <table class="tippspiel-winners">
+            <caption class="invisible">{{ 'tippspiel.winners'|trans }}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'tippspiel.season'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.place'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.tipper'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.points'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for s in seasons %}
+                {% for row in s.podium %}
+                    <tr{% if row.own %} class="own"{% endif %}>
+                        {% if loop.first %}<th scope="rowgroup" rowspan="{{ s.podium|length }}">{{ s.season.title }}</th>{% endif %}
+                        <td>{{ row.place }}.</td>
+                        <td>{{ row.name }}{% if row.place == 1 %} <span class="champion-star champion-star--silver" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endif %}</td>
+                        <td>{{ row.points }}</td>
+                    </tr>
+                {% endfor %}
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

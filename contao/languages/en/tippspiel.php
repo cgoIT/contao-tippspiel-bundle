@@ -96,4 +96,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'bonus_answer' => 'Answer',
     'bonus_submitted' => 'Submitted',
     'bonus_points' => 'Points',
+    'all_time_ranking' => 'All-time ranking',
+    'winners' => 'Winners',
+    'season' => 'Season',
 ];

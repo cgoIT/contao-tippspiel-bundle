@@ -1,0 +1,50 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        <table class="tippspiel-ranking tippspiel-all-time">
+            <caption class="invisible">{{ 'tippspiel.all_time_ranking'|trans }}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'tippspiel.place'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.tipper'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.seasons'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.tips_long'|trans }}">{{ 'tippspiel.tips'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.exact_long'|trans }}">E</th>
+                    <th scope="col" title="{{ 'tippspiel.tendency_long'|trans }}">T</th>
+                    <th scope="col" title="{{ 'tippspiel.extra_long'|trans }}">X</th>
+                    <th scope="col" title="{{ 'tippspiel.questions_long'|trans }}">B</th>
+                    <th scope="col">{{ 'tippspiel.points'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+                <tr{% if row.own %} class="own" aria-current="true"{% endif %}>
+                    <td>{{ row.place }}.</td>
+                    <th scope="row">{{ row.name }}{% for star in stars[row.member]|default([]) %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
+                    <td>{{ row.seasons }}</td>
+                    <td>{{ row.tips }}</td>
+                    <td>{{ row.exact }}</td>
+                    <td>{{ row.other }}</td>
+                    <td>{{ row.matchdayBonus ?: '–' }}</td>
+                    <td>{{ row.questions ?: '–' }}</td>
+                    <td><strong>{{ row.points }}</strong></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <dl class="tippspiel-legend">
+            <dt>E</dt><dd>{{ 'tippspiel.exact_long'|trans }}</dd>
+            <dt>T</dt><dd>{{ 'tippspiel.tendency_long'|trans }}</dd>
+            <dt>X</dt><dd>{{ 'tippspiel.extra_long'|trans }}</dd>
+            <dt>B</dt><dd>{{ 'tippspiel.questions_long'|trans }}</dd>
+        </dl>
+    {% endif %}
+{% endblock %}

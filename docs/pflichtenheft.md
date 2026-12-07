@@ -609,12 +609,12 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 ### Phase 3 — Historie
 
-- [ ] **P3.1 Ewige Rangliste** über alle Saisons
+- [x] **P3.1 Ewige Rangliste** über alle Saisons der Liga einschließlich der laufenden (Saisons, Tipps, E, T, X, B, Punkte; Reihenfolge nach 5.7; Meistersterne). Summen gegen das Altsystem geprüft, Abweichungen nur durch die bekannten Altbestandsfälle (ausgeblendete Mitglieder, Absteiger-Frage 2015/16)
 - [ ] **P3.2 Hinrunde/Rückrunde**, Zeitraumvergleiche — *zurückgestellt, zum Start nicht nötig*
 - [ ] **P3.3 Statistiken** *(zurückgestellt, zum Start nicht nötig)* — Erfolgsquote je Verein, beste/schlechteste Spieltage, längste Serien
       über die Saison (nutzt `Trend/` im Saisonmodus)
 - [ ] **P3.4 Direktvergleich** zweier Mitspieler — *zurückgestellt, zum Start nicht nötig*
-- [ ] **P3.5 Siegerliste** der abgeschlossenen Saisons
+- [x] **P3.5 Siegerliste** der abgeschlossenen Saisons — Platz 1 bis 3 je Saison, neueste zuerst (gleiche Plätze gemeinsam)
 
 ---
 
