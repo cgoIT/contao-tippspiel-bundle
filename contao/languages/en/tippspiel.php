@@ -67,4 +67,8 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'closed' => 'Closed',
     'submit' => 'Save predictions',
     'champion' => 'Champion',
+    'members' => 'Members',
+    'member' => 'Player',
+    'member_since' => 'Member since',
+    'seasons' => 'Seasons',
 ];

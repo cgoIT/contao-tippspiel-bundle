@@ -565,8 +565,8 @@ Reihenfolge = Abarbeitungsreihenfolge.
       Umgesetzt: Feld „Meister" an der Saison (Vorschlag aus der Rangliste, solange leer), `ChampionService`,
       Sterne in Spieltags- und Saisonrangliste; ewige Rangliste (P3.1) und Tipperübersicht (P1.14) nutzen den Service.
       Laufende (aktive) Saisons zählen nicht.
-- [ ] **P1.14 Tipperübersicht** — Liste aller Tipper mit Meistersternen (und weiteren Eckdaten wie
-      Mitglied seit, Saisons, Titel); Umfang vor dem Bau abstimmen
+- [x] **P1.14 Tipperübersicht** — Liste aller Tipper mit Meistersternen (und weiteren Eckdaten wie
+      Mitglied seit, Saisons, Titel); Umfang vereinbart: Name, Meistersterne, Mitglied seit, Anzahl teilgenommener Saisons (Saisons mit mindestens einem Tipp); gesperrte Mitglieder fehlen; sortiert nach Sternen, dann Name
 
 ### Phase 2 — Vollbetrieb
 

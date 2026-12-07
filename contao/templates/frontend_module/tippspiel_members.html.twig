@@ -1,0 +1,29 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% else %}
+        <table class="tippspiel-members">
+            <caption class="invisible">{{ 'tippspiel.members'|trans }}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'tippspiel.member'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.member_since'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.seasons'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in members %}
+                    <tr>
+                        <th scope="row">{{ m.name }}{% for star in m.stars %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
+                        <td>{{ m.since ? m.since|date('d.m.Y') : '–' }}</td>
+                        <td>{{ m.seasons }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

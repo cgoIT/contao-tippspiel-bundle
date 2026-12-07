@@ -30,3 +30,4 @@ $GLOBALS['TL_LANG']['FMD']['tippspiel_matchday_ranking'] = ['Matchday ranking', 
 $GLOBALS['TL_LANG']['FMD']['tippspiel_season_ranking'] = ['Season ranking', 'Overall standings of the season with cut-off'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_table'] = ['League table', 'Table of the season calculated from the results'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_schedule'] = ['Schedule', 'Matches and results of a matchday'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_members'] = ['Members', 'All players with champion stars, member since and seasons'];
