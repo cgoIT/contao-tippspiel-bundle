@@ -10,22 +10,22 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-namespace Cgoit\TippspielBundle\Controller\FrontendModule;
+namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
 use Cgoit\TippspielBundle\League\LeagueService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
-use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
-use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
+use Contao\ContentModel;
+use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
-use Contao\ModuleModel;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Ligatabelle, berechnet aus den Ergebnissen; über den Stichtag lässt sich jeder Spieltag ansehen.
  */
-#[AsFrontendModule(category: 'tippspiel')]
-class TippspielTableController extends AbstractFrontendModuleController
+#[AsContentElement(category: 'tippspiel')]
+class TippspielTableController extends AbstractContentElementController
 {
     public function __construct(
         private readonly PredictionService $predictions,
@@ -33,7 +33,7 @@ class TippspielTableController extends AbstractFrontendModuleController
     ) {
     }
 
-    protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
+    protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
         $season = $this->predictions->season((int) $model->tippspielSeason);
         $template->set('no_season', false === $season);

@@ -66,7 +66,7 @@ src/
   Trend/             Vereinstrends (frameworkfrei)
   DataSource/        Client für die Datenquelle + Abgleich
   Controller/
-    FrontendModule/  #[AsFrontendModule]
+    ContentElement/ #[AsContentElement]
     ContentElement/  #[AsContentElement]
   Command/           Import, Ergebnisabgleich
   EventListener/     #[AsCallback] für DCA-Hooks
@@ -143,7 +143,7 @@ Vorbelegung: Einsatz 20 €, sechs Gewinnränge, prozentual 35 / 20 / 15 / 12,5 
 - [ ] Backend-Liste je Saison: wer hat wie viel bezahlt, Summe, offene Posten
 - [ ] Plausibilitätsprüfung: Prozentsätze ergeben 100 %, Festbeträge ergeben die Einnahmen
       abzüglich Sonderpreise — mit verständlicher Fehlermeldung, nie stillschweigend falsch
-- [ ] Frontend-Modul: Gewinnverteilung nach aktuellem Stand, eingeloggtes Mitglied hervorgehoben
+- [ ] Inhaltselement: Gewinnverteilung nach aktuellem Stand, eingeloggtes Mitglied hervorgehoben
 - [ ] Historie: abgeschlossene Saisons behalten ihre Verteilung, auch wenn sich das Schema ändert
 
 ---
@@ -540,7 +540,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird;
       setzt den Spielplan-Import aus P1.9 voraus (Vereine und Spiele kommen aus der Datenquelle)
 - [x] **P1.4 Regressionstest** (8.1) — Stufe 1 (Referenzergebnisse) Abweichung 0 über 17 Saisons; Stufe 2 (Quellergebnisse) nur dort abweichend, wo sich Ergebnisse unterscheiden; Ranglistenplätze folgen mit P1.6/P1.7; Bonusfragen mit 5a
-- [x] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
+- [x] **P1.5 Tippabgabe** — Inhaltselement, an `tl_member` gebunden; Abgabeschluss serverseitig
       erzwungen (Anstoß abzüglich Vorlauf)
 - [x] **P1.6 Spieltagsrangliste** — Punkte je Spiel, Summe, Platz; fremde Tipps erst nach Tippschluss (Plätze gegen alle Altranglisten geprüft, Abweichung 0; Mitglieder ohne gewerteten Tipp stehen ohne Platz am Ende)
       als **Tippübersicht-Matrix** (Tipper × Spiele): je Zelle Tipp und Punkte, Summenspalte, Platz.
@@ -566,7 +566,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
       Sterne in Spieltags- und Saisonrangliste; ewige Rangliste (P3.1) und Tipperübersicht (P1.14) nutzen den Service.
       Laufende (aktive) Saisons zählen nicht.
 - [x] **P1.14 Tipperübersicht** — Liste aller Tipper mit Meistersternen (und weiteren Eckdaten wie
-      Mitglied seit, Saisons, Titel); Umfang vereinbart: Name, Meistersterne, Mitglied seit, Anzahl teilgenommener Saisons (Saisons mit mindestens einem Tipp); nur Tipper mit Tipp in der gewählten Saison (gesperrte fehlen); alphabetisch; Klarnamen per Moduleinstellung zuschaltbar
+      Mitglied seit, Saisons, Titel); Umfang vereinbart: Name, Meistersterne, Mitglied seit, Anzahl teilgenommener Saisons (Saisons mit mindestens einem Tipp); nur Tipper mit Tipp in der gewählten Saison (gesperrte fehlen); alphabetisch; Klarnamen per Elementeinstellung zuschaltbar
 
 ### Phase 2 — Vollbetrieb
 

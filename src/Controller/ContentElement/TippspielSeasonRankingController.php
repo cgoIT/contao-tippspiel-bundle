@@ -10,24 +10,24 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-namespace Cgoit\TippspielBundle\Controller\FrontendModule;
+namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
 use Cgoit\TippspielBundle\Champion\ChampionService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
-use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
-use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
+use Contao\ContentModel;
+use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\FrontendUser;
-use Contao\ModuleModel;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Saisonrangliste; über den Stichtag lässt sich der Stand nach jedem Spieltag ansehen.
  */
-#[AsFrontendModule(category: 'tippspiel')]
-class TippspielSeasonRankingController extends AbstractFrontendModuleController
+#[AsContentElement(category: 'tippspiel')]
+class TippspielSeasonRankingController extends AbstractContentElementController
 {
     public function __construct(
         private readonly PredictionService $predictions,
@@ -36,7 +36,7 @@ class TippspielSeasonRankingController extends AbstractFrontendModuleController
     ) {
     }
 
-    protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
+    protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
         $user = $this->getUser();
         $season = $this->predictions->season((int) $model->tippspielSeason);
