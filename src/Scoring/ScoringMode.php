@@ -33,4 +33,12 @@ enum ScoringMode: string
      * Tendenz mit Abzug nach Summe der Torabweichungen (Heim und Gast).
      */
     case GoalDeviation = 'goal_deviation';
+
+    /**
+     * Nur im Klassikmodus ist der Differenztipp eine eigene Trefferart; sonst zählt er als Tendenztipp.
+     */
+    public function countsDifferenceTips(): bool
+    {
+        return self::Classic === $this;
+    }
 }

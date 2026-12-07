@@ -12,7 +12,9 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Tests\Regression;
 
-use Cgoit\TippspielBundle\Scoring\MatchdayBonusCalculator;
+use Cgoit\TippspielBundle\Ranking\MatchdayScorer;
+use Cgoit\TippspielBundle\Ranking\RankingBuilder;
+use Cgoit\TippspielBundle\Ranking\RankingStats;
 use Cgoit\TippspielBundle\Scoring\MatchdayBonusRules;
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use Cgoit\TippspielBundle\Scoring\ScoreCalculator;
@@ -68,6 +70,37 @@ final class PointsRegressionTest extends TestCase
         );
 
         $this->assertSame([], array_values($unexplained), 'Abweichung ohne abweichendes Ergebnis: '.implode('; ', \array_slice($unexplained, 0, 10)));
+    }
+
+    #[DataProvider('seasons')]
+    public function testMatchdayPlacesMatchReference(string $dir, int $season): void
+    {
+        [, $stats] = $this->calculate($dir, $season, 'home', 'away');
+        $expected = [];
+
+        foreach (self::csv($dir.'/expected.csv') as $row) {
+            // Platz 0: kein Tipp an diesem Spieltag, das Mitglied steht nicht in der Rangliste
+            if ((int) $row['season'] === $season && '' !== $row['place'] && '0' !== $row['place']) {
+                $expected[(int) $row['matchday']][(int) $row['member']] = (int) $row['place'];
+            }
+        }
+
+        $diffs = [];
+
+        foreach ($expected as $matchday => $places) {
+            $rows = (new RankingBuilder())->build(array_map(
+                static fn (int $member): RankingStats => $stats[$matchday][$member] ?? new RankingStats($member),
+                array_keys($places),
+            ));
+
+            foreach ($rows as $row) {
+                if ($row->place !== $places[$row->stats->memberId]) {
+                    $diffs[] = \sprintf('%d/%d: Platz erwartet %d, berechnet %d', $matchday, $row->stats->memberId, $places[$row->stats->memberId], $row->place);
+                }
+            }
+        }
+
+        $this->assertSame([], $diffs, 'Abweichungen: '.implode('; ', \array_slice($diffs, 0, 10)));
     }
 
     public function testDatasetCoversMatchdaysWithEightAndNineHits(): void
@@ -138,47 +171,45 @@ final class PointsRegressionTest extends TestCase
     }
 
     /**
-     * @return array{0: array<int, array<int, int>>}
+     * @return array{0: array<int, array<int, int>>, 1: array<int, array<int, RankingStats>>} Punkte und Kennzahlen je Spieltag und Mitglied
      */
     private function calculate(string $dir, int $season, string $homeColumn, string $awayColumn): array
     {
         $fixtures = [];
+        $results = [];
 
         foreach (self::csv($dir.'/fixtures.csv') as $row) {
             if ((int) $row['season'] === $season && '' !== $row[$homeColumn] && '' !== $row[$awayColumn]) {
-                $fixtures[(int) $row['fixture']] = [(int) $row['matchday'], new Scoreline((int) $row[$homeColumn], (int) $row[$awayColumn])];
+                $fixtures[(int) $row['fixture']] = (int) $row['matchday'];
+                $results[(int) $row['matchday']][(int) $row['fixture']] = new Scoreline((int) $row[$homeColumn], (int) $row[$awayColumn]);
+            }
+        }
+
+        $predictions = [];
+
+        foreach (self::csv($dir.'/tips.csv') as $row) {
+            $fixture = (int) $row['fixture'];
+
+            if ((int) $row['season'] === $season && isset($fixtures[$fixture])) {
+                $predictions[$fixtures[$fixture]][(int) $row['member']][$fixture] = new Scoreline((int) $row['home'], (int) $row['away']);
             }
         }
 
         $rules = new ScoringRules(ScoringMode::GoalDeviation, 10, 1, 1, 2);
         $bonusRules = new MatchdayBonusRules(10, 9);
-        $calculator = new ScoreCalculator();
-        $points = [];
-        $accuracies = [];
+        $scorer = new MatchdayScorer();
+        $points = $stats = [];
 
-        foreach (self::csv($dir.'/tips.csv') as $row) {
-            $fixture = (int) $row['fixture'];
+        foreach ($results as $matchday => $matchdayResults) {
+            $scored = $scorer->score($matchdayResults, $predictions[$matchday] ?? [], $rules, $bonusRules);
 
-            if ((int) $row['season'] !== $season || !isset($fixtures[$fixture])) {
-                continue;
-            }
-
-            [$md, $result] = $fixtures[$fixture];
-            $member = (int) $row['member'];
-            $score = $calculator->calculate($result, new Scoreline((int) $row['home'], (int) $row['away']), $rules);
-            $points[$md][$member] = ($points[$md][$member] ?? 0) + $score->points;
-            $accuracies[$md][$member][] = $score->accuracy;
-        }
-
-        $bonus = new MatchdayBonusCalculator();
-
-        foreach ($accuracies as $md => $members) {
-            foreach ($members as $member => $list) {
-                $points[$md][$member] += $bonus->bonus($list, $bonusRules);
+            foreach ($scored['stats'] as $entry) {
+                $stats[$matchday][$entry->memberId] = $entry;
+                $points[$matchday][$entry->memberId] = $entry->points;
             }
         }
 
-        return [$points];
+        return [$points, $stats];
     }
 
     /**

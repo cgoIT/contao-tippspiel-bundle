@@ -252,6 +252,9 @@ Ranglistenzeilen geprüft, Abweichung 0). Bei gleicher Punktzahl entscheidet in 
 6. mehr Differenztipps
 7. mehr Tendenztipps
 
+Differenztipps zählen nur im Klassikmodus als eigene Trefferart, in allen anderen Berechnungsarten
+zählen sie als Tendenztipps (so hat es das Altsystem gewertet).
+
 Ein gemeinsamer Platz entsteht nur, wenn **alle** Kriterien gleich sind (dann nächster Platz entsprechend
 übersprungen). Das gilt für Spieltags-, Saison- und ewige Rangliste.
 
@@ -540,6 +543,10 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
       erzwungen (Anstoß abzüglich Vorlauf)
 - [ ] **P1.6 Spieltagsrangliste** — Punkte je Spiel, Summe, Platz; fremde Tipps erst nach Tippschluss
+      als **Tippübersicht-Matrix** (Tipper × Spiele): je Zelle Tipp und Punkte, Summenspalte, Platz.
+      Fremde Tipps erst nach Tippschluss, eigene immer. Die **eigene Zeile** ist hervorgehoben,
+      **exakte Ergebnistipps** ebenfalls. Punkte gelten zum aktuellen Spielstand, bei laufenden
+      Spielen als vorläufig gekennzeichnet (Live-Berechnung gemeinsam mit P1.7)
 - [ ] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen
 - [ ] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet,
       Korrekturen berücksichtigt
