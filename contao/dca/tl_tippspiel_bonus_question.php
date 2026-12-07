@@ -46,7 +46,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_bonus_question'] = [
         ],
         'operations' => [
             'edit',
-            'tiers' => ['href' => 'table=tl_tippspiel_bonus_tier', 'icon' => 'children.svg', 'primary' => true],
+            'children' => ['href' => 'table=tl_tippspiel_bonus_tier', 'icon' => 'children.svg', 'primary' => true],
             'solutions' => ['href' => 'table=tl_tippspiel_bonus_solution', 'icon' => 'ok.svg', 'primary' => true],
             'copy',
             'delete',
