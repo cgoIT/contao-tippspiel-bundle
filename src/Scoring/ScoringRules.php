@@ -18,7 +18,7 @@ namespace Cgoit\TippspielBundle\Scoring;
 final readonly class ScoringRules
 {
     public function __construct(
-        public ScoringMode $mode = ScoringMode::GoalDeviation,
+        public ScoringMode $mode = ScoringMode::Classic,
         public int $maxPoints = 10,
         public int $pointsPerGoalDeviation = 1,
         public int $minPoints = 1,

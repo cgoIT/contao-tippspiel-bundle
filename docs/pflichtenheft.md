@@ -150,7 +150,7 @@ Vorbelegung: Einsatz 20 €, sechs Gewinnränge, prozentual 35 / 20 / 15 / 12,5 
 
 ## 5. Punkteberechnung — Spezifikation
 
-### 5.1 Berechnungsart „Torabweichung" (aktive Einstellung)
+### 5.1 Berechnungsart „Torabweichung"
 
 Parameter und Standardwerte:
 
@@ -464,7 +464,7 @@ Ergebnis der Abstimmung:
 
 | Option | Standard | Ebene | Begründung |
 |---|---|---|---|
-| Berechnungsart (`classic`, `classic_without_difference`, `goal_difference`, `goal_deviation`) | `goal_deviation` | Saison | Kern des Regelwerks; unterscheidet sich je Gruppe. Alle vier Arten werden angeboten, damit die Erweiterung veröffentlichbar bleibt |
+| Berechnungsart (`classic`, `classic_without_difference`, `goal_difference`, `goal_deviation`) | `classic` | Saison | Kern des Regelwerks; unterscheidet sich je Gruppe. Alle vier Arten werden angeboten; `classic` ist der Standard, weil ihn die meisten Gruppen verwenden |
 | Höchstpunkte | 10 | Saison | Basis der Abweichungsformel |
 | Abzug je Tor Abweichung | 1 | Saison | steuert die Spreizung zwischen guten und schlechten Tipps |
 | Mindestpunkte bei richtiger Tendenz | 1 | Saison | verhindert, dass richtige Tendenz mit 0 Punkten endet |

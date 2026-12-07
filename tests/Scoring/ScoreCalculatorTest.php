@@ -41,7 +41,7 @@ class ScoreCalculatorTest extends TestCase
     #[DataProvider('goalDeviationProvider')]
     public function testGoalDeviation(int $home, int $away, int $predictedHome, int $predictedAway, int $points, PredictionAccuracy $accuracy): void
     {
-        $score = (new ScoreCalculator())->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), new ScoringRules());
+        $score = (new ScoreCalculator())->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), new ScoringRules(mode: ScoringMode::GoalDeviation));
 
         $this->assertSame($points, $score->points);
         $this->assertSame($accuracy, $score->accuracy);
