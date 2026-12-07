@@ -41,7 +41,7 @@ Bewusst **nicht** Teil der Erweiterung:
 - [ ] Chat
 - [ ] Shoutbox
 - [ ] Support- bzw. Ticketsystem (dafür gibt es Mail)
-- [ ] Interne Kurzmitteilungen (Contao-Benachrichtigungen oder Mail)
+- [ ] Interne Kurzmitteilungen (Notification Center oder Mail)
 - [ ] News (Contao-Standard)
 - [ ] Eigener Mobil-Zweig — die Oberfläche ist responsiv
 - [ ] Besucherzähler und Protokolle zum Seitenaufruf
@@ -101,7 +101,7 @@ Ligatabelle rufen dieselbe Berechnung auf.
 | `PointsAdjustment` | Korrektur | Saison, Mitglied oder Verein, Spieltag, Punkte, Grund (zum Beispiel Punktabzug in der Ligatabelle) |
 | `SeasonChampion` | Saisonsieger | Saison, Mitglied, Platz |
 | `Goal` | Tor | Spiel, Minute, Zwischenstand, Torschütze (optional) |
-| `SeasonParticipation` | Teilnahme | Saison, Mitglied, aktiv (macht das Mitglied zum „aktiven Tipper") |
+| `ActiveOverride` | manuelle Aktivmarkierung | Saison, Mitglied (Ausnahme zur abgeleiteten Teilnahme, 5c) |
 | `MailPreference` | Mailabo | Mitglied, Tipperinnerung ja/nein, Ranglisten-Mail ja/nein |
 | `MailDispatch` | Versandprotokoll | Art, Saison/Spieltag, Mitglied, Zeitpunkt, Ergebnis — Grundlage der Idempotenz (5c) |
 
@@ -354,12 +354,23 @@ erscheint nicht zusätzlich „seit 3 Spielen ohne Sieg".
 
 ## 5c. Mailversand
 
-Versand über den Symfony-Mailer von Contao; keine Abhängigkeit von einem zusätzlichen
-Benachrichtigungs-Bundle. Mailtexte sind übersetzbar und als Twig-Templates überschreibbar.
+Versand über das **Notification Center** (`terminal42/notification_center`) als Pflichtabhängigkeit.
+Die Erweiterung registriert eigene Benachrichtigungstypen (Admin-Mail, Tipperinnerung,
+Ranglisten-Mail, Tippbestätigung) mit Platzhaltern (Tokens); Mailtexte, Betreff und Gateway pflegt
+der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) mit.
 
-**Begriffe:** *Aktiver Tipper* = Mitglied, das in der laufenden Saison teilnimmt
-(Teilnahme-Kennzeichen je Saison, im Backend pflegbar). *Alle Tipper* = alle Mitglieder mit
-Tipper-Rolle, unabhängig von der Aktivität.
+**Begriffe**
+
+- *Teilnahme an einer Saison:* Ein Tipper nimmt teil, wenn sein Konto nicht deaktiviert ist und
+  er in dieser Saison mindestens einen Tipp abgegeben hat. Die Teilnahme wird aus den Tipps
+  abgeleitet, nicht gespeichert.
+- *Aktiver Tipper:* Vor Saisonstart (noch kein Tipp in der neuen Saison) ist aktiv, wer an der
+  Vorsaison teilgenommen hat. Sobald in der laufenden Saison getippt wurde, gilt die Teilnahme
+  an der laufenden Saison; wer schon getippt hat, bleibt auch ohne Vorsaison aktiv.
+  Deaktivierte Konten sind nie aktiv.
+- *Ausnahme:* Der Admin kann ein Mitglied je Saison manuell als aktiv markieren (zum Beispiel
+  Neuling vor dem ersten Tipp).
+- *Alle Tipper:* alle nicht deaktivierten Mitglieder mit Tipper-Rolle.
 
 ### a) Mail des Admins an Tipper
 
@@ -403,6 +414,7 @@ Tipper-Rolle, unabhängig von der Aktivität.
 - [ ] Abmeldung je Mailart im Mitgliederprofil, wirksam für den nächsten Lauf
 - [ ] Kein Versand an Mitglieder, die die jeweilige Mailart abgewählt haben (Test)
 - [ ] Versandlogik (wer bekommt wann was) frameworkfrei und ohne Datenbank testbar
+- [ ] Pflichttests für „aktiver Tipper": Vorsaison getippt, nicht deaktiviert → aktiv; Vorsaison getippt, deaktiviert → nicht aktiv; Neuling ohne Tipp → nicht aktiv, mit Tipp oder Markierung → aktiv
 - [ ] Mailversand lässt sich im Entwicklungsbetrieb ohne Zustellung prüfen (Mail-Catcher)
 
 ---
@@ -593,4 +605,4 @@ Verbindlich ist der Styleguide mit fünf Ansichten.
       Tippgruppe nicht; Modell (`Season` mit Liga-Kennung) lässt es offen
 - [ ] **Umstellungszeitpunkt** — Saisonwechsel ist der einzige sinnvolle Schnitt
 - [ ] **Lieblingsverein** — Freitext oder Auswahl aus den Vereinen der Saison?
-- [ ] **Mailversand** — Standardwerte für Erinnerungs- und Ranglisten-Zeitpunkt bestätigen; Teilnahme-Kennzeichen („aktiver Tipper") je Saison manuell pflegen oder aus abgegebenen Tipps ableiten?
+- [ ] **Mailversand** — Standardwerte für Erinnerungs- und Ranglisten-Zeitpunkt bestätigen
