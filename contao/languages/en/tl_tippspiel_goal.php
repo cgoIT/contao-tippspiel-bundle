@@ -10,15 +10,6 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-$GLOBALS['BE_MOD']['tippspiel'] = [
-    'tippspiel_season' => [
-        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
-    ],
-    'tippspiel_club' => [
-        'tables' => ['tl_tippspiel_club'],
-    ],
-];
-
 $GLOBALS['TL_LANG']['tl_tippspiel_goal']['minute'] = ['Minute', 'Empty if the data source does not provide a minute.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_goal']['scoreHome'] = ['Score home', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_goal']['scoreAway'] = ['Score away', ''];

@@ -10,15 +10,6 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-$GLOBALS['BE_MOD']['tippspiel'] = [
-    'tippspiel_season' => [
-        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
-    ],
-    'tippspiel_club' => [
-        'tables' => ['tl_tippspiel_club'],
-    ],
-];
-
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['title'] = ['Bezeichnung', 'Zum Beispiel „Bundesliga 2026/2027“.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['leagueShortcut'] = ['Liga-Kennung', 'Kennung der Liga bei der Datenquelle, zum Beispiel „bl1“.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['yearStart'] = ['Startjahr', 'Jahr, in dem die Saison beginnt.'];
@@ -77,3 +68,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstWinAfter'] = ['Erster Sieg
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstLossAfter'] = ['Erste Niederlage nach X Spielen ohne Niederlage, X ab', 'Gilt auch für die erste Saisonniederlage.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstPointAfter'] = ['Erster Punktgewinn nach X Niederlagen, X ab', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstDropAfter'] = ['Erster Punktverlust nach X Siegen, X ab', ''];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['bonus'] = ['Bonusfragen', 'Bonusfragen der Saison ID %s'];

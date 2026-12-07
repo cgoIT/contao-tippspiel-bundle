@@ -10,15 +10,6 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-$GLOBALS['BE_MOD']['tippspiel'] = [
-    'tippspiel_season' => [
-        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
-    ],
-    'tippspiel_club' => [
-        'tables' => ['tl_tippspiel_club'],
-    ],
-];
-
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['name'] = ['Name', 'Full club name.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['shortName'] = ['Short name', 'Short form for narrow layouts.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['logoUrl'] = ['Logo URL', 'Address of the club logo.'];

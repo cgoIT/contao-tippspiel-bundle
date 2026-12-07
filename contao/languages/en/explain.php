@@ -10,15 +10,6 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-$GLOBALS['BE_MOD']['tippspiel'] = [
-    'tippspiel_season' => [
-        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
-    ],
-    'tippspiel_club' => [
-        'tables' => ['tl_tippspiel_club'],
-    ],
-];
-
 $GLOBALS['TL_LANG']['XPL']['tippspielScoringMode'] = [
     ['Classic (default)', 'Fixed points per accuracy: exact result, correct difference (right outcome and same goal difference) or correct tendency (only the outcome is right). A draw with a different score counts as a correct difference.<br><br>Example with the default values (4 / 3 / 2), result 3:1: prediction 3:1 = 4 points, 4:2 = 3, 2:1 = 2, 0:1 = 0.'],
     ['Classic without difference', 'Like “Classic”, but without the correct difference: points only for the exact result or the correct tendency.<br><br>Example with the default values, result 3:1: prediction 3:1 = 4 points, 4:2 = 2, 2:1 = 2, 0:1 = 0.'],

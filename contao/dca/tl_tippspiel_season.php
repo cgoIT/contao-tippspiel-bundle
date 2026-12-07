@@ -10,15 +10,6 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-$GLOBALS['BE_MOD']['tippspiel'] = [
-    'tippspiel_season' => [
-        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
-    ],
-    'tippspiel_club' => [
-        'tables' => ['tl_tippspiel_club'],
-    ],
-];
-
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use Cgoit\TippspielBundle\Scoring\ScoringMode;
 use Contao\DataContainer;
@@ -35,7 +26,7 @@ $int = static fn (int $default, string $class = 'w25', int|null $sqlDefault = nu
 $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
-        'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club', 'tl_tippspiel_adjustment'],
+        'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club', 'tl_tippspiel_adjustment', 'tl_tippspiel_bonus_question'],
         'switchToEdit' => true,
         'enableVersioning' => true,
         'sql' => [
@@ -60,6 +51,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'edit',
             'children' => ['href' => 'table=tl_tippspiel_fixture', 'icon' => 'children.svg', 'primary' => true],
             'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'group.svg', 'primary' => true],
+            'bonus' => ['href' => 'table=tl_tippspiel_bonus_question', 'icon' => 'featured.svg'],
             'adjustments' => ['href' => 'table=tl_tippspiel_adjustment', 'icon' => 'edit.svg'],
             'importFixtures' => ['icon' => 'sync.svg'],
             'copy',
