@@ -531,6 +531,11 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
 - [ ] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb
+- [ ] **P1.13 Meistersterne** — Der Admin legt am Saisonende den Meister fest (Backend an der Saison,
+      Mitglied, bei Punktgleichheit auch mehrere). Die ewige Rangliste zeigt je gewonnener Saison einen
+      Stern am Namen: **golden für die zuletzt abgeschlossene Saison, silbern für alle früheren**.
+      Altbestand wird übernommen. Abgeschlossene Saisons werden nachträglich nicht neu bewertet
+      (Altergebnisse des Altbestands gelten unverändert).
 
 ### Phase 2 — Vollbetrieb
 
