@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+namespace Cgoit\TippspielBundle\Controller\FrontendModule;
+
+use Cgoit\TippspielBundle\Prediction\PredictionService;
+use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
+use Contao\CoreBundle\Twig\FragmentTemplate;
+use Contao\FrontendUser;
+use Contao\ModuleModel;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+
+/**
+ * Tippabgabe: Spieltagsansicht mit Eingabefeldern für die noch offenen Spiele des angemeldeten Mitglieds.
+ */
+#[AsFrontendModule(category: 'tippspiel')]
+class TippspielPredictionsController extends AbstractFrontendModuleController
+{
+    public function __construct(private readonly PredictionService $predictions)
+    {
+    }
+
+    protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
+    {
+        $user = $this->getUser();
+        $season = $this->predictions->season((int) $model->tippspielSeason);
+
+        $template->set('login_required', !$user instanceof FrontendUser);
+        $template->set('no_season', false === $season);
+
+        if (!$user instanceof FrontendUser || false === $season) {
+            return $template->getResponse();
+        }
+
+        $matchdays = $this->predictions->matchdays((int) $season['id']);
+        $matchday = $request->query->getInt('matchday');
+
+        if (!\in_array($matchday, $matchdays, true)) {
+            $matchday = $this->predictions->currentMatchday((int) $season['id']);
+        }
+
+        if ($request->isMethod('POST') && \is_array($request->request->all('tip'))) {
+            $result = $this->predictions->save($season, (int) $user->id, $request->request->all('tip'));
+            $this->flashBag($request)?->set('tippspiel_saved', [$result->saved + $result->deleted, $result->rejected, $request->request->all('tip')]);
+
+            return new RedirectResponse($request->getUri());
+        }
+
+        $flash = $this->flashBag($request)?->get('tippspiel_saved') ?? [];
+        $index = array_search($matchday, $matchdays, true);
+
+        $template->set('season', $season);
+        $template->set('matchday', $matchday);
+        $template->set('previous', false !== $index && isset($matchdays[$index - 1]) ? $matchdays[$index - 1] : null);
+        $template->set('next', false !== $index && isset($matchdays[$index + 1]) ? $matchdays[$index + 1] : null);
+        $template->set('fixtures', $this->predictions->fixtures($season, $matchday, (int) $user->id));
+        $template->set('changed', $flash[0] ?? null);
+        $template->set('rejected', $flash[1] ?? []);
+        $template->set('posted', $flash[2] ?? []);
+        $template->set('base_url', strtok($request->getUri(), '?'));
+
+        return $template->getResponse();
+    }
+
+    private function flashBag(Request $request): FlashBagInterface|null
+    {
+        $session = $request->getSession();
+
+        return $session instanceof FlashBagAwareSessionInterface ? $session->getFlashBag() : null;
+    }
+}

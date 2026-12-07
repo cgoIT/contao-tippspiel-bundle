@@ -15,3 +15,5 @@ $GLOBALS['TL_LANG']['MOD']['tippspiel_season'] = ['Saisons und Spiele', 'Saisons
 $GLOBALS['TL_LANG']['MOD']['tippspiel_club'] = ['Vereine', 'Vereine, die in den Saisons spielen'];
 $GLOBALS['TL_LANG']['ERR']['tippspielSameClub'] = 'Heim- und Gastverein dürfen nicht derselbe Verein sein.';
 $GLOBALS['TL_LANG']['ERR']['tippspielFinishedWithoutResult'] = 'Ein beendetes Spiel braucht ein Endergebnis.';
+$GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Tippspiel';
+$GLOBALS['TL_LANG']['FMD']['tippspiel_predictions'] = ['Tippabgabe', 'Spieltagsansicht, in der das angemeldete Mitglied seine Tipps abgibt'];

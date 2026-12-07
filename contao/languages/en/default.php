@@ -24,3 +24,5 @@ $GLOBALS['TL_LANG']['MOD']['tippspiel_season'] = ['Seasons and fixtures', 'Seaso
 $GLOBALS['TL_LANG']['MOD']['tippspiel_club'] = ['Clubs', 'Clubs playing in the seasons'];
 $GLOBALS['TL_LANG']['ERR']['tippspielSameClub'] = 'The home and away club must not be the same.';
 $GLOBALS['TL_LANG']['ERR']['tippspielFinishedWithoutResult'] = 'A finished fixture needs a final result.';
+$GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Prediction game';
+$GLOBALS['TL_LANG']['FMD']['tippspiel_predictions'] = ['Predictions', 'Matchday view where the logged-in member submits predictions'];

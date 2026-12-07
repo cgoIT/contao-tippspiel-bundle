@@ -1,0 +1,61 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
+            {% if previous %}<a href="{{ base_url }}?matchday={{ previous }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([previous]) }}</a>{% endif %}
+            <strong>{{ 'tippspiel.matchday_n'|trans([matchday]) }}</strong>
+            {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
+        </nav>
+
+        {% if changed %}
+            <p class="tippspiel-notice" role="status">{{ 'tippspiel.saved'|trans }}</p>
+        {% endif %}
+        {% if rejected %}
+            <p class="tippspiel-notice tippspiel-error" role="alert">{{ 'tippspiel.rejected'|trans }}</p>
+        {% endif %}
+
+        <form method="post" class="tippspiel-predictions">
+            <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+            <table>
+                <caption class="invisible">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'tippspiel.kickoff'|trans }}</th>
+                        <th scope="col">{{ 'tippspiel.match'|trans }}</th>
+                        <th scope="col">{{ 'tippspiel.your_tip'|trans }}</th>
+                        <th scope="col">{{ 'tippspiel.result'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for f in fixtures %}
+                    <tr class="{{ f.open ? 'open' : 'closed' }}">
+                        <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
+                        <th scope="row">{{ f.homeName }} &ndash; {{ f.awayName }}</th>
+                        <td>
+                            {% if f.open %}
+                                <input type="number" min="0" max="99" inputmode="numeric" name="tip[{{ f.id }}][home]" value="{{ rejected[f.id] is defined ? posted[f.id].home|default('') : f.tipHome }}" aria-label="{{ 'tippspiel.goals_of'|trans([f.homeName]) }}">
+                                :
+                                <input type="number" min="0" max="99" inputmode="numeric" name="tip[{{ f.id }}][away]" value="{{ rejected[f.id] is defined ? posted[f.id].away|default('') : f.tipAway }}" aria-label="{{ 'tippspiel.goals_of'|trans([f.awayName]) }}">
+                                {% if rejected[f.id] is defined %}<span class="tippspiel-error">{{ ('tippspiel.reject_' ~ rejected[f.id])|trans }}</span>{% endif %}
+                            {% elseif f.tipHome is not null %}
+                                {{ f.tipHome }}:{{ f.tipAway }}
+                            {% else %}
+                                <span aria-label="{{ 'tippspiel.no_tip'|trans }}">&ndash;</span>
+                            {% endif %}
+                        </td>
+                        <td>{% if f.finalHome is not null %}{{ f.finalHome }}:{{ f.finalAway }}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
+        </form>
+    {% endif %}
+{% endblock %}
