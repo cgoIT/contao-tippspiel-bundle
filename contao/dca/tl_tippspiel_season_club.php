@@ -27,7 +27,8 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season_club'] = [
     'list' => [
         'sorting' => [
             'mode' => DataContainer::MODE_PARENT,
-            'fields' => ['id'],
+            // Alphabetisch nach Vereinsname; Contao sortiert Standardlisten sonst nur nach der gespeicherten ID
+            'fields' => ['(SELECT name FROM tl_tippspiel_club WHERE tl_tippspiel_club.id = tl_tippspiel_season_club.club)'],
             'headerFields' => ['title', 'leagueShortcut'],
             'disableGrouping' => true,
             'panelLayout' => 'limit',
