@@ -5,6 +5,8 @@
 {% block content %}
     {% if login_required %}
         <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
         <table class="tippspiel-members">
             <caption class="invisible">{{ 'tippspiel.members'|trans }}</caption>
@@ -18,7 +20,7 @@
             <tbody>
                 {% for m in members %}
                     <tr>
-                        <th scope="row">{{ m.name }}{% for star in m.stars %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
+                        <th scope="row">{{ m.name }}{% if show_real_name and m.realName %} <small>({{ m.realName }})</small>{% endif %}{% for star in m.stars %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
                         <td>{{ m.since ? m.since|date('d.m.Y') : '–' }}</td>
                         <td>{{ m.seasons }}</td>
                     </tr>

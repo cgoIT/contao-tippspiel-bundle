@@ -12,3 +12,4 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_module']['tippspiel_legend'] = 'Prediction game';
 $GLOBALS['TL_LANG']['tl_module']['tippspielSeason'] = ['Season', 'Without a selection the active season is used.'];
+$GLOBALS['TL_LANG']['tl_module']['tippspielShowRealName'] = ['Show real names', 'Shows first and last name in addition to the username.'];

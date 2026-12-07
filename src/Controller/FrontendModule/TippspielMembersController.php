@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Controller\FrontendModule;
 
 use Cgoit\TippspielBundle\Champion\MemberOverviewService;
+use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
 use Contao\CoreBundle\Twig\FragmentTemplate;
@@ -27,16 +28,21 @@ use Symfony\Component\HttpFoundation\Response;
 #[AsFrontendModule(category: 'tippspiel')]
 class TippspielMembersController extends AbstractFrontendModuleController
 {
-    public function __construct(private readonly MemberOverviewService $overview)
-    {
+    public function __construct(
+        private readonly MemberOverviewService $overview,
+        private readonly PredictionService $predictions,
+    ) {
     }
 
     protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
     {
         $login = $this->getUser() instanceof FrontendUser;
+        $season = $this->predictions->season((int) $model->tippspielSeason);
 
         $template->set('login_required', !$login);
-        $template->set('members', $login ? $this->overview->members() : []);
+        $template->set('no_season', false === $season);
+        $template->set('show_real_name', (bool) $model->tippspielShowRealName);
+        $template->set('members', $login && false !== $season ? $this->overview->members((int) $season['id']) : []);
 
         return $template->getResponse();
     }

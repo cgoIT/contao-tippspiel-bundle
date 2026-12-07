@@ -15,7 +15,7 @@ $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_matchday_ranking'] = $GLO
 $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_season_ranking'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
 $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_table'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
 $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_schedule'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
-$GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_members'] = '{title_legend},name,headline,type;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
+$GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_members'] = '{title_legend},name,headline,type;{tippspiel_legend},tippspielSeason,tippspielShowRealName;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
 
 $GLOBALS['TL_DCA']['tl_module']['fields']['tippspielSeason'] = [
     'inputType' => 'select',
@@ -23,4 +23,10 @@ $GLOBALS['TL_DCA']['tl_module']['fields']['tippspielSeason'] = [
     'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
     'eval' => ['includeBlankOption' => true, 'tl_class' => 'w50'],
     'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+];
+
+$GLOBALS['TL_DCA']['tl_module']['fields']['tippspielShowRealName'] = [
+    'inputType' => 'checkbox',
+    'eval' => ['tl_class' => 'w50 m12'],
+    'sql' => ['type' => 'boolean', 'default' => false],
 ];
