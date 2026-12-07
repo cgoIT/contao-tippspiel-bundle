@@ -9,4 +9,12 @@ declare(strict_types=1);
  * @author     cgoIT <https://cgo-it.de>
  * @license    LGPL-3.0-or-later
  */
-// Backend-Module und Hooks folgen mit der Fachlogik.
+
+$GLOBALS['BE_MOD']['tippspiel'] = [
+    'tippspiel_season' => [
+        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
+    ],
+    'tippspiel_club' => [
+        'tables' => ['tl_tippspiel_club'],
+    ],
+];

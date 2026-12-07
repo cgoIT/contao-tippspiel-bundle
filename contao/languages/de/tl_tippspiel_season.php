@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+$GLOBALS['BE_MOD']['tippspiel'] = [
+    'tippspiel_season' => [
+        'tables' => ['tl_tippspiel_season', 'tl_tippspiel_season_club', 'tl_tippspiel_fixture', 'tl_tippspiel_goal'],
+    ],
+    'tippspiel_club' => [
+        'tables' => ['tl_tippspiel_club'],
+    ],
+];
+
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['title'] = ['Bezeichnung', 'Zum Beispiel „Bundesliga 2026/2027“.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['leagueShortcut'] = ['Liga-Kennung', 'Kennung der Liga bei der Datenquelle, zum Beispiel „bl1“.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['yearStart'] = ['Startjahr', 'Jahr, in dem die Saison beginnt.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['yearEnd'] = ['Endjahr', 'Jahr, in dem die Saison endet.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['matchdays'] = ['Spieltage', 'Anzahl der Spieltage.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['fixturesPerMatchday'] = ['Spiele je Spieltag', 'Anzahl der Spiele eines Spieltags.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['active'] = ['Aktiv', 'Die aktive Saison wird im Frontend angezeigt.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringMode'] = ['Berechnungsart', 'Wie Tipps bewertet werden.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['maxPoints'] = ['Höchstpunkte', 'Basis der Abweichungsformel.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['pointsPerDeviation'] = ['Abzug je Tor Abweichung', 'Punkte, die je Tor Abweichung abgezogen werden.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['minPoints'] = ['Mindestpunkte', 'Mindestpunkte bei richtiger Tendenz.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['exactBonus'] = ['Zuschlag für exakten Tipp', 'Zusatzpunkte für den Volltreffer.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['classicExactPoints'] = ['Punkte Ergebnistipp', 'Nur für die Klassik-Berechnungsarten.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['classicDifferencePoints'] = ['Punkte Differenztipp', 'Nur für die Klassik-Berechnungsarten.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['classicTendencyPoints'] = ['Punkte Tendenztipp', 'Nur für die Klassik-Berechnungsarten.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusPoints'] = ['Spieltagsbonus: Punkte', 'Zusatzpunkte für den Spieltagsbonus.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusRequiredHits'] = ['Spieltagsbonus: benötigte Treffer', '0 schaltet den Bonus ab.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusMinimumAccuracy'] = ['Spieltagsbonus: Mindestgenauigkeit', 'Was als Treffer zählt.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['tableWinPoints'] = ['Ligatabelle: Punkte je Sieg', ''];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['tableDrawPoints'] = ['Ligatabelle: Punkte je Unentschieden', ''];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['closingLeadMinutes'] = ['Tippschluss: Vorlauf (Minuten)', 'So viele Minuten vor Anstoß ist kein Tipp mehr möglich.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['season_legend'] = 'Saison';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoring_legend'] = 'Punkteberechnung';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['bonus_legend'] = 'Spieltagsbonus';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['table_legend'] = 'Ligatabelle';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['tipping_legend'] = 'Tippabgabe';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes']['classic'] = 'Klassisch (Ergebnis, Differenz, Tendenz)';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes']['classic_without_difference'] = 'Klassisch ohne Differenz';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes']['goal_difference'] = 'Tordifferenz';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes']['goal_deviation'] = 'Torabweichung';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['accuracies']['1'] = 'Tendenz';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['accuracies']['2'] = 'Differenz';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['accuracies']['3'] = 'Ergebnis';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['new'] = ['Neue Saison', 'Eine neue Saison anlegen'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['edit'] = ['Saison bearbeiten', 'Saison ID %s bearbeiten'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['children'] = ['Spiele', 'Spiele der Saison ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['clubs'] = ['Vereine', 'Vereine der Saison ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['copy'] = ['Saison kopieren', 'Saison ID %s kopieren'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['delete'] = ['Saison löschen', 'Saison ID %s löschen'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['show'] = ['Details', 'Details der Saison ID %s'];

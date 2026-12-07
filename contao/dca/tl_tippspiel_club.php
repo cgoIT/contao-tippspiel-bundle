@@ -1,0 +1,69 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+use Contao\DataContainer;
+use Contao\DC_Table;
+
+$GLOBALS['TL_DCA']['tl_tippspiel_club'] = [
+    'config' => [
+        'dataContainer' => DC_Table::class,
+        'enableVersioning' => true,
+        'sql' => [
+            'keys' => [
+                'id' => 'primary',
+                'externalId' => 'unique',
+            ],
+        ],
+    ],
+    'list' => [
+        'sorting' => [
+            'mode' => DataContainer::MODE_SORTABLE,
+            'fields' => ['name'],
+            'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
+            'panelLayout' => 'filter;sort,search,limit',
+        ],
+        'label' => [
+            'fields' => ['name', 'shortName'],
+            'showColumns' => true,
+        ],
+        'operations' => ['edit', 'delete', 'show'],
+    ],
+    'palettes' => [
+        'default' => '{club_legend},name,shortName,logoUrl;{source_legend},externalId',
+    ],
+    'fields' => [
+        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
+        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'name' => [
+            'inputType' => 'text',
+            'search' => true,
+            'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
+            'sql' => "varchar(255) NOT NULL default ''",
+        ],
+        'shortName' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 64, 'tl_class' => 'w50'],
+            'sql' => "varchar(64) NOT NULL default ''",
+        ],
+        'logoUrl' => [
+            'inputType' => 'text',
+            'eval' => ['rgxp' => 'url', 'maxlength' => 1024, 'tl_class' => 'long'],
+            'sql' => "varchar(1024) NOT NULL default ''",
+        ],
+        'externalId' => [
+            'inputType' => 'text',
+            'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
+            'save_callback' => [static fn ($v) => '' === $v ? null : $v],
+            'sql' => 'int(10) unsigned NULL default NULL',
+        ],
+    ],
+];

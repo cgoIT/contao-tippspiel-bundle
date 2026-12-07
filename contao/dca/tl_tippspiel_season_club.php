@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+use Contao\DataContainer;
+use Contao\DC_Table;
+
+$GLOBALS['TL_DCA']['tl_tippspiel_season_club'] = [
+    'config' => [
+        'dataContainer' => DC_Table::class,
+        'ptable' => 'tl_tippspiel_season',
+        'sql' => [
+            'keys' => [
+                'id' => 'primary',
+                'pid,club' => 'unique',
+            ],
+        ],
+    ],
+    'list' => [
+        'sorting' => [
+            'mode' => DataContainer::MODE_PARENT,
+            'fields' => ['id'],
+            'headerFields' => ['title', 'leagueShortcut'],
+            'panelLayout' => 'limit',
+        ],
+        'label' => ['fields' => ['club']],
+        'operations' => ['delete'],
+    ],
+    'palettes' => [
+        'default' => 'club',
+    ],
+    'fields' => [
+        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
+        'pid' => [
+            'foreignKey' => 'tl_tippspiel_season.title',
+            'relation' => ['type' => 'belongsTo', 'load' => 'lazy'],
+            'sql' => 'int(10) unsigned NOT NULL default 0',
+        ],
+        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'club' => [
+            'inputType' => 'select',
+            'foreignKey' => 'tl_tippspiel_club.name',
+            'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
+            'eval' => ['mandatory' => true, 'includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
+            'sql' => 'int(10) unsigned NOT NULL default 0',
+        ],
+    ],
+];

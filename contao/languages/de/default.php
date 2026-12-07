@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+$GLOBALS['TL_LANG']['MOD']['tippspiel'] = 'Tippspiel';
+$GLOBALS['TL_LANG']['MOD']['tippspiel_season'] = ['Saisons und Spiele', 'Saisons mit Regelwerk, Spielplan und Ergebnissen'];
+$GLOBALS['TL_LANG']['MOD']['tippspiel_club'] = ['Vereine', 'Vereine, die in den Saisons spielen'];
+$GLOBALS['TL_LANG']['ERR']['tippspielSameClub'] = 'Heim- und Gastverein dürfen nicht derselbe Verein sein.';
+$GLOBALS['TL_LANG']['ERR']['tippspielFinishedWithoutResult'] = 'Ein beendetes Spiel braucht ein Endergebnis.';

@@ -59,7 +59,7 @@ Spielerstammdaten sind **kein** Nicht-Ziel: Bonusfragen auf einzelne Spieler
 
 ```
 src/
-  Entity/            Doctrine-Entities (bzw. Modelle)
+  Model/             Contao-Modelle, nur wo gebraucht (Schema und Backend kommen aus `contao/dca/`)
   Repository/        Abfragen, keine Logik
   Scoring/           Punkteberechnung (frameworkfrei, ohne Datenbank, voll getestet)
   Ranking/           Ranglisten-Aufbau auf Basis von Scoring/
@@ -100,7 +100,7 @@ Ligatabelle rufen dieselbe Berechnung auf.
 | `Prediction` | Tipp | Mitglied, Spiel, Tore Heim/Gast, Abgabezeitpunkt |
 | `PointsAdjustment` | Korrektur | Saison, Mitglied oder Verein, Spieltag, Punkte, Grund (zum Beispiel Punktabzug in der Ligatabelle) |
 | `SeasonChampion` | Saisonsieger | Saison, Mitglied, Platz |
-| `Goal` | Tor | Spiel, Minute, Zwischenstand, Torschütze (optional) |
+| `Goal` | Tor | Spiel, Minute (kann fehlen), Zwischenstand, Torschütze (optional), begünstigte Seite, Merkmale Elfmeter / Eigentor / Nachspielzeit, externe ID |
 | `ActiveOverride` | manuelle Aktivmarkierung | Saison, Mitglied (Ausnahme zur abgeleiteten Teilnahme, 5c) |
 | `MailPreference` | Mailabo | Mitglied, Tipperinnerung ja/nein, Ranglisten-Mail ja/nein |
 | `MailDispatch` | Versandprotokoll | Art, Saison/Spieltag, Mitglied, Zeitpunkt, Ergebnis — Grundlage der Idempotenz (5c) |
@@ -514,7 +514,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 - [ ] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
       Regelwerk; Spiele von Hand anlegbar und korrigierbar
-- [ ] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
+- [x] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
 - [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird
 - [ ] **P1.4 Regressionstest** (8.1)
 - [ ] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
@@ -605,6 +605,21 @@ nicht eingechecktes Arbeitsdokument; dieses Pflichtenheft beschreibt nur die Anf
 - Ergebnisse mit Halbzeit **und** Endstand
 - Tore mit Spielminute und Zwischenstand
 - Vereine mit ID und Logo-URL
+
+Beobachtungen am Datenbestand (Bundesliga 2024 bis 2026, geprüft Dezember 2026):
+
+- Die Vereins-ID bleibt über Saisons hinweg gleich; `Club` ist daher saisonunabhängig,
+  die Zuordnung zur Saison steht in `SeasonClub`.
+- Halbzeit- und Endstand sind Ergebnisse vom Typ 1 bzw. 2; **die Typ-ID zählt, nicht der Name**
+  (derselbe Typ heißt „Halbzeitergebnis" und „Halbzeit"). Ein angesetztes Spiel hat keine Ergebnisse.
+- Das Feld „beendet" ist die Quelle für den Status `Finished`. Ein laufendes Spiel mit
+  Teilergebnis wurde im Bestand nicht beobachtet; die Statusableitung (4.1) muss es trotzdem
+  aus Anstoß und Ergebnis erkennen.
+- Die Tor-Minute fehlt gelegentlich (2024: 37 von 942 Toren); Tore tragen Merkmale für Elfmeter,
+  Eigentor und Nachspielzeit.
+- Logos sind Adressen bei fremden Servern (Wikimedia, imgur, DFB) und sind nicht dauerhaft zugesichert.
+- Anstoß liegt als Ortszeit und als UTC vor; gespeichert wird UTC.
+- Für einen billigen Änderungstest je Spieltag gibt es eine Abfrage des letzten Änderungszeitpunkts.
 
 **Abnahmekriterien**
 
