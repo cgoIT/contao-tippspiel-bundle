@@ -109,7 +109,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'scoringMode' => [
             'inputType' => 'select',
             'default' => ScoringMode::Classic->value,
-            'options' => array_column(ScoringMode::cases(), 'value'),
+            'options' => [ScoringMode::Classic->value, ScoringMode::ClassicWithoutDifference->value, ScoringMode::GoalDeviation->value, ScoringMode::GoalDifference->value],
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes'],
             'explanation' => 'tippspielScoringMode',
             'eval' => ['mandatory' => true, 'submitOnChange' => true, 'helpwizard' => true, 'tl_class' => 'w50 clr'],
