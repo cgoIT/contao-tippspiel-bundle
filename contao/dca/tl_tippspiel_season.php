@@ -51,6 +51,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'edit',
             'children',
             'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'children.svg'],
+            'importFixtures' => ['icon' => 'sync.svg'],
             'copy',
             'delete',
             'show',

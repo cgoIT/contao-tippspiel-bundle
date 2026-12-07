@@ -17,8 +17,14 @@
   "require": {
     "php": "^8.4",
     "contao/core-bundle": "^5.7",
+    "doctrine/dbal": "^3.3 || ^4.0",
+    "psr/log": "^2.0 || ^3.0",
+    "symfony/clock": "^6.4 || ^7.4",
     "symfony/config": "^6.4 || ^7.4",
+    "symfony/console": "^6.4 || ^7.4",
     "symfony/dependency-injection": "^6.4 || ^7.4",
+    "symfony/http-client": "^6.4 || ^7.4",
+    "symfony/http-client-contracts": "^3.0",
     "symfony/http-kernel": "^6.4 || ^7.4"
   },
   "require-dev": {

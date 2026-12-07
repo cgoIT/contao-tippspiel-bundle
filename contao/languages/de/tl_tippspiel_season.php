@@ -59,3 +59,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['clubs'] = ['Vereine', 'Vereine der S
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['copy'] = ['Saison kopieren', 'Saison ID %s kopieren'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['delete'] = ['Saison löschen', 'Saison ID %s löschen'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['show'] = ['Details', 'Details der Saison ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['importFixtures'] = ['Spielplan importieren', 'Spielplan und Ergebnisse der Saison ID %s von der Datenquelle laden'];

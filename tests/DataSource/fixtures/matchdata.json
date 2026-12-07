@@ -1,0 +1,121 @@
+[
+  {
+    "matchID": 1001,
+    "matchDateTimeUTC": "2026-08-22T18:30:00Z",
+    "group": {
+      "groupOrderID": 1
+    },
+    "team1": {
+      "teamId": 40,
+      "teamName": "FC Bayern München",
+      "shortName": "Bayern",
+      "teamIconUrl": "https://example.test/40.svg"
+    },
+    "team2": {
+      "teamId": 1635,
+      "teamName": "RB Leipzig",
+      "shortName": "Leipzig",
+      "teamIconUrl": "https://example.test/1635.svg"
+    },
+    "matchIsFinished": true,
+    "matchResults": [
+      {
+        "resultTypeID": 2,
+        "resultName": "Endergebnis",
+        "pointsTeam1": 3,
+        "pointsTeam2": 1
+      },
+      {
+        "resultTypeID": 1,
+        "resultName": "Halbzeit",
+        "pointsTeam1": 1,
+        "pointsTeam2": 1
+      }
+    ],
+    "goals": [
+      {
+        "goalID": 12,
+        "scoreTeam1": 2,
+        "scoreTeam2": 1,
+        "matchMinute": 60,
+        "goalGetterName": "B. Spieler",
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": false
+      },
+      {
+        "goalID": 11,
+        "scoreTeam1": 1,
+        "scoreTeam2": 1,
+        "matchMinute": 30,
+        "goalGetterName": "Eigentor Gast",
+        "isPenalty": false,
+        "isOwnGoal": true,
+        "isOvertime": false
+      },
+      {
+        "goalID": 10,
+        "scoreTeam1": 1,
+        "scoreTeam2": 0,
+        "matchMinute": 10,
+        "goalGetterName": "A. Spieler",
+        "isPenalty": true,
+        "isOwnGoal": false,
+        "isOvertime": false
+      },
+      {
+        "goalID": 13,
+        "scoreTeam1": 3,
+        "scoreTeam2": 1,
+        "matchMinute": null,
+        "goalGetterName": "C. Spieler",
+        "isPenalty": false,
+        "isOwnGoal": false,
+        "isOvertime": true
+      }
+    ]
+  },
+  {
+    "matchID": 1002,
+    "matchDateTimeUTC": "2026-08-23T13:30:00Z",
+    "group": {
+      "groupOrderID": 1
+    },
+    "team1": {
+      "teamId": 7,
+      "teamName": "Borussia Dortmund",
+      "shortName": "BVB",
+      "teamIconUrl": "https://example.test/7.svg"
+    },
+    "team2": {
+      "teamId": 16,
+      "teamName": "VfB Stuttgart",
+      "shortName": "VfB",
+      "teamIconUrl": "https://example.test/16.svg"
+    },
+    "matchIsFinished": false,
+    "matchResults": [],
+    "goals": []
+  },
+  {
+    "matchID": 1003,
+    "group": {
+      "groupOrderID": 1
+    },
+    "team1": {
+      "teamId": 1,
+      "teamName": "Kaputt",
+      "shortName": "K",
+      "teamIconUrl": "https://example.test/1.svg"
+    },
+    "team2": {
+      "teamId": 2,
+      "teamName": "Defekt",
+      "shortName": "D",
+      "teamIconUrl": "https://example.test/2.svg"
+    },
+    "matchIsFinished": false,
+    "matchResults": [],
+    "goals": []
+  }
+]

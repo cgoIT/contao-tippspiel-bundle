@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+namespace Cgoit\TippspielBundle\EventListener;
+
+use Contao\CoreBundle\DataContainer\DataContainerOperation;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+
+class SeasonOperationListener
+{
+    public function __construct(
+        private readonly RouterInterface $router,
+        #[Autowire(service: 'contao.csrf.token_manager')]
+        private readonly CsrfTokenManagerInterface $csrfTokenManager,
+        #[Autowire(param: 'contao.csrf_token_name')]
+        private readonly string $csrfTokenName,
+    ) {
+    }
+
+    #[AsCallback('tl_tippspiel_season', 'list.operations.importFixtures.button')]
+    public function importFixtures(DataContainerOperation $operation): void
+    {
+        $operation->setUrl($this->router->generate('cgoit_tippspiel_import_season', [
+            'id' => $operation->getRecord()['id'],
+            'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
+        ]));
+    }
+}
