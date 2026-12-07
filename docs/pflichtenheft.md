@@ -198,7 +198,7 @@ zählt „Torabweichung":
 |---|---|
 | `classic` | feste Punkte für Ergebnis-, Differenz- und Tendenztipp (Standard 4 / 3 / 2) |
 | `classic_without_difference` | wie `classic`, aber nur Ergebnis- und Tendenztipp |
-| `goal_difference` | Tendenz mit Abzug der Differenz der Tordifferenzen |
+| `goal_difference` | Tendenz mit Abzug der Differenz der Tordifferenzen; bei einem Remis zählt stattdessen die Remis-Abweichung nach 5.2 |
 | `goal_deviation` | siehe 5.1 |
 
 Begriffe: **Ergebnistipp** = exakt richtig; **Differenztipp** = richtiger Ausgang und gleiche

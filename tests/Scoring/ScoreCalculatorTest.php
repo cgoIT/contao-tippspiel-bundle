@@ -68,6 +68,16 @@ class ScoreCalculatorTest extends TestCase
         $this->assertSame(8, $calculator->calculate(new Scoreline(3, 2), new Scoreline(3, 1), $rules)->points);
     }
 
+    public function testGoalDifferenceModeDrawUsesDrawHandling(): void
+    {
+        $full = new ScoringRules(mode: ScoringMode::GoalDifference);
+        $half = new ScoringRules(mode: ScoringMode::GoalDifference, drawHandling: DrawHandling::HalfDeviation);
+        $calculator = new ScoreCalculator();
+
+        $this->assertSame(6, $calculator->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $full)->points);
+        $this->assertSame(8, $calculator->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $half)->points);
+    }
+
     /**
      * @return iterable<string, array{0: ScoringMode, 1: DrawHandling, 2: int, 3: int, 4: int, 5: int, 6: int}>
      */

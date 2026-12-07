@@ -32,7 +32,10 @@ final class ScoreCalculator
                 : $rules->classicTendencyPoints,
             ScoringMode::GoalDifference => $this->deductionPoints(
                 $accuracy,
-                abs($result->goalDifference() - $prediction->goalDifference()),
+                // Bei einem Remis ist die Tordifferenz immer 0; dort zählt wie bei der Torabweichung die Höhe des Remis
+                $result->isDraw()
+                    ? $this->goalDeviation($result, $prediction, $rules)
+                    : abs($result->goalDifference() - $prediction->goalDifference()),
                 $rules,
             ),
             ScoringMode::GoalDeviation => $this->deductionPoints(
