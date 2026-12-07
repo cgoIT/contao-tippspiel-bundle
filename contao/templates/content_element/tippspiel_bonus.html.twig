@@ -28,7 +28,7 @@
                                     {% for id, name in clubs %}<option value="{{ id }}"{{ a and a.club == id ? ' selected' }}>{{ name }}</option>{% endfor %}
                                 </select>
                             {% else %}
-                                <input type="text" maxlength="255" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}">
+                                <input type="text" maxlength="255" list="tippspiel-players" autocomplete="off" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}">
                             {% endif %}
                         {% else %}
                             <span>{% if a %}{{ a.club > 0 ? clubs[a.club]|default('#' ~ a.club) : a.player }}{% else %}&ndash;{% endif %}</span>
@@ -37,6 +37,7 @@
                     {% if not q.open %}<p>{{ 'tippspiel.closed'|trans }}</p>{% endif %}
                 </fieldset>
             {% endfor %}
+            <datalist id="tippspiel-players">{% for p in players %}<option value="{{ p }}">{% endfor %}</datalist>
             <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
         </form>
 

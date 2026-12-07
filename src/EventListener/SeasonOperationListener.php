@@ -55,6 +55,15 @@ class SeasonOperationListener
         ]));
     }
 
+    #[AsCallback('tl_tippspiel_bonus_solution', 'list.global_operations.topScorers.button')]
+    public function topScorers(DataContainerOperation $operation): void
+    {
+        $operation->setUrl($this->router->generate('cgoit_tippspiel_top_scorers', [
+            'id' => (int) $this->requestStack->getCurrentRequest()?->query->get('id'),
+            'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
+        ]));
+    }
+
     #[AsCallback('tl_tippspiel_bonus_question', 'list.global_operations.copyPrevious.button')]
     public function copyBonusQuestions(DataContainerOperation $operation): void
     {

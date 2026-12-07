@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
 use Cgoit\TippspielBundle\Bonus\BonusPredictionService;
+use Cgoit\TippspielBundle\Bonus\TopScorerService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
@@ -33,6 +34,7 @@ class TippspielBonusController extends AbstractContentElementController
     public function __construct(
         private readonly BonusPredictionService $bonus,
         private readonly PredictionService $predictions,
+        private readonly TopScorerService $scorers,
     ) {
     }
 
@@ -62,6 +64,7 @@ class TippspielBonusController extends AbstractContentElementController
         $flash = $flashBag?->get('tippspiel_bonus') ?? [];
 
         $template->set('questions', $this->bonus->questions($seasonId, (int) $user->id));
+        $template->set('players', $this->scorers->suggestions());
         $template->set('clubs', $this->bonus->clubs($seasonId));
         $template->set('overview', $this->bonus->overview($seasonId, (int) $user->id));
         $template->set('changed', $flash[0] ?? null);

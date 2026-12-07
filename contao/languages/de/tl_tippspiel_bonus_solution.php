@@ -16,3 +16,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['solution_legend'] = 'Richtig
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['new'] = ['Antwort hinzufügen', 'Eine richtige Antwort anlegen'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['edit'] = ['Bearbeiten', 'ID %s bearbeiten'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['delete'] = ['Löschen', 'ID %s löschen'];
+$GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['topScorers'] = ['Torschützenkönig ermitteln', 'Meistertreffer der Saison als Lösung eintragen und abweichend geschriebene Tipps zuordnen'];

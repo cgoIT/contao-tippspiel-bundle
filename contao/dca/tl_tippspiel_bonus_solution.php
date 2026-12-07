@@ -37,6 +37,9 @@ $GLOBALS['TL_DCA']['tl_tippspiel_bonus_solution'] = [
             'fields' => ['club', 'player'],
             'format' => '%s %s',
         ],
+        'global_operations' => [
+            'topScorers' => ['icon' => 'featured.svg', 'primary' => true],
+        ],
         'operations' => ['edit', 'delete'],
     ],
     'palettes' => [

@@ -16,3 +16,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['solution_legend'] = 'Correct
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['new'] = ['Add answer', 'Create a correct answer'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['edit'] = ['Edit', 'Edit ID %s'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['delete'] = ['Delete', 'Delete ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['topScorers'] = ['Determine top scorer', 'Enter the season\'s top scorers as solution and match differently spelled predictions'];
