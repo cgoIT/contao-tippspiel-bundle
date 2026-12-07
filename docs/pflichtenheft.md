@@ -1,0 +1,534 @@
+# Pflichtenheft — Tippspiel-Erweiterung für Contao 5
+
+**Paket:** `cgoit/contao-tippspiel-bundle` · **Lizenz:** LGPL-3.0-or-later · **Status:** abgestimmt, Umsetzung nicht begonnen
+
+---
+
+## 1. Ziel
+
+Eine Contao-5-Erweiterung, die ein Fußball-Tippspiel für eine feste Tippgruppe abbildet.
+Benutzerverwaltung, Rechte, Inhaltspflege und Mailversand liefert Contao. Die Erweiterung
+liefert Datenmodell, Punkteberechnung, Tippabgabe, Ranglisten, Tabellen, Bonusfragen,
+Einsatzverwaltung und den Ergebnisabgleich mit einer externen Datenquelle.
+
+### Randbedingungen
+
+| Punkt | Festlegung |
+|---|---|
+| Contao | 5.7 LTS, Registrierung über Attribute, Twig-Templates |
+| PHP | 8.4 oder neuer (Entwicklung auf 8.5), `declare(strict_types=1)`, vollständige Typangaben, PSR-4 |
+| Datenbank | MariaDB 12, Schema über Contao-Migrationen bzw. Doctrine |
+| Assets | Webpack Encore über `terminal42/contao-build-tools`, erst wenn Frontend-Assets anfallen |
+| Mitspieler | etwa 15 bis 50 je Saison, Contao-Mitglieder (`tl_member`) |
+| Liga | eine Liga je Saison; mehrere Saisons nacheinander, Historie bleibt erhalten |
+| Eigenständigkeit | Das Projekt ist frei von Fremdcode und eigenständig lauffähig. Eine Veröffentlichung als Open-Source-Erweiterung ist denkbar: keine fest verdrahteten Gruppenspezifika, Regelwerk konfigurierbar, Texte übersetzbar |
+| Sprache | Oberfläche Deutsch und Englisch (Contao-Sprachdateien) |
+
+### Namensgebung
+
+Bezeichner für Klassen, Felder und Tabellen sind sprechend und englisch
+(`Season`, `Club`, `Fixture`, `Prediction`, …), Tabellen tragen das Präfix `tl_tippspiel_`.
+Die Fachbegriffe in diesem Dokument sind deutsch; die Zuordnung steht in Abschnitt 4.
+
+---
+
+## 2. Nicht-Ziele
+
+Bewusst **nicht** Teil der Erweiterung:
+
+- [ ] Tippgruppen und Gruppenranglisten
+- [ ] Forum
+- [ ] Chat
+- [ ] Shoutbox
+- [ ] Support- bzw. Ticketsystem (dafür gibt es Mail)
+- [ ] Interne Kurzmitteilungen (Contao-Benachrichtigungen oder Mail)
+- [ ] News (Contao-Standard)
+- [ ] Eigener Mobil-Zweig — die Oberfläche ist responsiv
+- [ ] Besucherzähler und Protokolle zum Seitenaufruf
+- [ ] **Eigene Caching-Schicht für Ranglisten.** Eine vollständige Ranglistenberechnung für
+      etwa 16 Mitspieler dauert unter einer Sekunde; vorberechnete Tabellen samt
+      Invalidierungslogik lösen ein Problem, das nicht besteht. Ranglisten werden bei Bedarf
+      aus Tipps und Ergebnissen berechnet.
+
+Spielerstammdaten sind **kein** Nicht-Ziel: Bonusfragen auf einzelne Spieler
+(zum Beispiel Torschützenkönig) brauchen sie, in reduzierter Form (siehe 4.2).
+
+---
+
+## 3. Architektur
+
+```
+src/
+  Entity/            Doctrine-Entities (bzw. Modelle)
+  Repository/        Abfragen, keine Logik
+  Scoring/           Punkteberechnung (frameworkfrei, ohne Datenbank, voll getestet)
+  Ranking/           Ranglisten-Aufbau auf Basis von Scoring/
+  Trend/             Vereinstrends (frameworkfrei)
+  DataSource/        Client für die Datenquelle + Abgleich
+  Controller/
+    FrontendModule/  #[AsFrontendModule]
+    ContentElement/  #[AsContentElement]
+  Command/           Import, Ergebnisabgleich
+  EventListener/     #[AsCallback] für DCA-Hooks
+contao/
+  dca/               Backend-Definitionen
+  languages/
+config/
+templates/           Twig, ohne Logik
+```
+
+**Leitregel:** `Scoring/` und `Trend/` kennen weder Contao noch Datenbank noch Doctrine.
+Wertobjekte hinein, Punkte bzw. Texte heraus. Dies ist die Stelle, die bitgenau stimmen
+muss, und sie ist deshalb ohne Framework testbar.
+
+**Eine** Punkteberechnung, **ein** Begriff von „gültigem Ergebnis". Der Spielstatus
+entscheidet, nicht ein Aufrufparameter: Spieltagsansicht, Saisonrangliste und
+Ligatabelle rufen dieselbe Berechnung auf.
+
+---
+
+## 4. Datenmodell
+
+### 4.1 Kern
+
+| Entität | Fachbegriff | Felder (fachlich) |
+|---|---|---|
+| `Season` | Saison | Liga-Kennung der Datenquelle, Startjahr, Endjahr, Bezeichnung, Anzahl Spieltage, Spiele je Spieltag, aktiv, Regelwerk (siehe 6) |
+| `Club` | Verein | Name, Kurzname, Logo, externe ID der Datenquelle |
+| `SeasonClub` | Vereinszugehörigkeit | Verein ↔ Saison |
+| `Fixture` | Spiel | Saison, Spieltag, Anstoß, Heimverein, Gastverein, Halbzeitstand, Endstand, Status, externe ID |
+| `Prediction` | Tipp | Mitglied, Spiel, Tore Heim/Gast, Abgabezeitpunkt |
+| `PointsAdjustment` | Korrektur | Saison, Mitglied oder Verein, Spieltag, Punkte, Grund (zum Beispiel Punktabzug in der Ligatabelle) |
+| `SeasonChampion` | Saisonsieger | Saison, Mitglied, Platz |
+| `Goal` | Tor | Spiel, Minute, Zwischenstand, Torschütze (optional) |
+
+**Spielstatus:** Enum `FixtureStatus { Scheduled, Live, Finished }`. Halbzeit- und
+Endergebnis sind getrennte Felder. Der Rohwert der Datenquelle wird nie unverändert als
+Status gespeichert; ein Spiel bleibt nicht „live", nur weil die Quelle nichts mehr liefert.
+
+### 4.2 Bonusfragen
+
+Eine Frage kann mehrere Antworten verlangen („Welche beiden Vereine steigen ab?").
+
+| Entität | Felder |
+|---|---|
+| `BonusQuestion` | Saison, Text, Typ (`club` \| `player`), Anzahl Antworten, Tippfenster von/bis, Auswertung ab Spieltag, aktiv |
+| `BonusSolution` | Frage, Position, richtige Antwort (Vereins- oder Spielerreferenz) |
+| `BonusPrediction` | Mitglied, Frage, Position, Antwort, **Abgabezeitpunkt** |
+| `BonusPointsTier` | Frage, **Stichtag**, Punkte je Treffer — mehrere Zeilen je Frage (siehe 5a) |
+| `Player` | Verein, Saison, Name — nur so weit, wie Bonusfragen es brauchen |
+
+### 4.3 Einsätze und Gewinne
+
+Einsätze und Gewinnverteilung sind echte Daten, keine Konfigurationsdatei.
+
+| Entität | Felder |
+|---|---|
+| `SeasonStake` | Saison, Mitglied, Sollbetrag, Istbetrag, bezahlt am, Notiz |
+| `PrizeScheme` | Saison, Verteilungsart (`percentage` \| `fixed`), Anzahl Gewinnränge |
+| `PrizeRank` | Verteilung, Platz, Prozentsatz **oder** Festbetrag |
+| `PrizeExtra` | Verteilung, Art (Spieltagssieg \| höchster Spieltag), Betrag, Teilungsregel |
+
+Vorbelegung: Einsatz 20 €, sechs Gewinnränge, prozentual 35 / 20 / 15 / 12,5 / 10 / 7,5
+(zusammen 100 %), Spieltagssieg und höchster Spieltag aus.
+
+**Teilzahlungen** sind erlaubt: der Istbetrag darf unter dem Sollbetrag liegen und wird
+über mehrere Eingänge geführt oder fortgeschrieben; „offen" ist die Differenz.
+
+**Abnahmekriterien**
+
+- [ ] Backend-Liste je Saison: wer hat wie viel bezahlt, Summe, offene Posten
+- [ ] Plausibilitätsprüfung: Prozentsätze ergeben 100 %, Festbeträge ergeben die Einnahmen
+      abzüglich Sonderpreise — mit verständlicher Fehlermeldung, nie stillschweigend falsch
+- [ ] Frontend-Modul: Gewinnverteilung nach aktuellem Stand, eingeloggtes Mitglied hervorgehoben
+- [ ] Historie: abgeschlossene Saisons behalten ihre Verteilung, auch wenn sich das Schema ändert
+
+---
+
+## 5. Punkteberechnung — Spezifikation
+
+### 5.1 Berechnungsart „Torabweichung" (aktive Einstellung)
+
+Parameter und Standardwerte:
+
+| Parameter | Standard |
+|---|---|
+| Höchstpunkte | 10 |
+| Abzug je Tor Abweichung (Faktor) | 1 |
+| Mindestpunkte (bei richtiger Tendenz) | 1 |
+| Zuschlag für exakten Tipp | 2 |
+
+Für einen Tipp mit richtiger Tendenz (richtiger Sieger bzw. Remis richtig getippt):
+
+```
+abweichung = |tore_heim − tipp_heim| + |tore_gast − tipp_gast|
+punkte     = max(mindestpunkte, höchstpunkte − abweichung × faktor)
+exakt:       punkte = höchstpunkte + zuschlag                  → 12
+```
+
+Falsche Tendenz: 0 Punkte.
+
+| Ergebnis | Tipp | Abweichung | Punkte |
+|---|---|---|---|
+| 3:2 | 3:2 | 0 | 12 (exakt) |
+| 3:2 | 2:1 | 2 | 8 |
+| 3:2 | 1:0 | 4 | 6 |
+| 2:1 | 0:3 | — | 0 (falsche Tendenz) |
+
+### 5.2 Remis-Sonderfall
+
+Einstellung „Remis-Behandlung":
+
+- `deviation` (Standard): Ein Remis-Tipp auf ein Remis mit anderer Höhe wird nach der
+  normalen Abweichungsformel gewertet (3:3 gespielt, 1:1 getippt → Abweichung 4 → 6 Punkte).
+- `half_deviation`: Bei Remis wird nur die halbe Abweichung abgezogen
+  (3:3, 1:1 → Abweichung 2 → 8 Punkte).
+- Im Klassikmodus (5.3) legt die Einstellung fest, ob ein Remis mit anderer Höhe als
+  Tendenz- oder als Differenztipp zählt.
+
+### 5.3 Weitere Berechnungsarten
+
+Für eine mögliche Veröffentlichung werden vier Berechnungsarten angeboten, für die Tippgruppe
+zählt „Torabweichung":
+
+| Art | Wirkung |
+|---|---|
+| `classic` | feste Punkte für Ergebnis-, Differenz- und Tendenztipp (Standard 4 / 3 / 2) |
+| `classic_without_difference` | wie `classic`, aber nur Ergebnis- und Tendenztipp |
+| `goal_difference` | Tendenz mit Abzug der Differenz der Tordifferenzen |
+| `goal_deviation` | siehe 5.1 |
+
+Begriffe: **Ergebnistipp** = exakt richtig; **Differenztipp** = richtiger Ausgang und gleiche
+Tordifferenz, aber nicht exakt; **Tendenztipp** = nur richtiger Ausgang.
+
+### 5.4 Spieltagsbonus
+
+| Parameter | Standard |
+|---|---|
+| Bonuspunkte | 10 |
+| Benötigte Treffer | 9 (0 = Bonus deaktiviert) |
+| Mindestgenauigkeit eines Treffers | Tendenz (alternativ Differenz oder exakt) |
+
+Wer an einem Spieltag mindestens 9 Tipps mit **richtiger Tendenz oder besser** getroffen hat,
+bekommt 10 Zusatzpunkte. Gezählt werden **Treffer**, nicht abgegebene Tipps: alle Spiele
+getippt zu haben genügt nicht.
+
+> Diese Unterscheidung ist leicht zu übersehen, weil ein Bundesliga-Spieltag zufällig neun
+> Spiele hat. Bei Ligen mit mehr Spielen je Spieltag reichen neun Treffer.
+
+**Pflicht-Testfälle:** Spieltag mit 8 Treffern (9 Tipps abgegeben) → 0 Bonus;
+Spieltag mit 9 Treffern → 10 Bonus; Spieltag mit 9 abgegebenen Tipps, davon 8 Treffer → 0 Bonus.
+
+### 5.5 Gültiges Ergebnis
+
+Ein Spiel zählt für die Punkteberechnung, wenn es einen Endstand hat. Für ein laufendes Spiel
+wird der aktuelle Zwischenstand als vorläufig gewertet und in Ranglisten getrennt ausgewiesen.
+Ein Halbzeitstand zählt nur, solange das Spiel `Live` ist — nie als Ersatz für ein fehlendes
+Endergebnis eines nicht mehr laufenden Spiels.
+
+### 5.6 Ligatabelle
+
+Punkte je Sieg und Unentschieden sind konfigurierbar (Standard 3 / 1), Niederlage 0.
+Reihenfolge: Punkte, Tordifferenz, erzielte Tore; Korrekturen aus `PointsAdjustment` werden
+berücksichtigt.
+
+**Abnahmekriterien**
+
+- [ ] `Scoring/` ohne Framework-Abhängigkeit; Eingabe: Ergebnis, Tipp, Regelwerk; Ausgabe: Punkte und Tippart
+- [ ] Alle vier Berechnungsarten umgesetzt
+- [ ] Regelwerk je Saison konfigurierbar, nicht global
+- [ ] Regressionstest grün (siehe 8)
+
+---
+
+## 5a. Bonusfragen — Punkte nach Abgabezeitpunkt
+
+Für die erreichbare Punktzahl ist der **Abgabezeitpunkt** maßgebend. Wer früh tippt und den
+Tipp nicht ändert, bekommt mehr Punkte. Das ist gewollt.
+
+### Mechanik
+
+Je Frage gibt es mehrere Punktstaffeln mit einem Stichtag. Gewertet wird die **erste Staffel,
+deren Stichtag nach dem Abgabezeitpunkt des Tipps liegt**. Beispiel:
+
+| Stichtag | Punkte je Treffer |
+|---|---|
+| 07.08.2009 | 60 |
+| 16.10.2009 | 30 |
+| 15.01.2010 | 15 |
+
+Ein Tipp vom 01.08.2009 bekommt 60 Punkte, einer vom 01.09.2009 noch 30, einer vom 01.11.2009
+noch 15. **Nach dem letzten Stichtag gibt es 0 Punkte.** Dieser Fall wird ausdrücklich
+behandelt und darf nicht als „Punkte unbekannt" durchrutschen.
+
+### Änderung kostet die Staffel
+
+Eine **Änderung der Antwort** setzt den Abgabezeitpunkt auf den Zeitpunkt der Änderung und
+kann den Tipp in eine schlechtere Staffel rutschen lassen. Das ist beabsichtigt.
+
+Umgekehrt: Der Zeitstempel wird **nur gesetzt, wenn sich die Antwort inhaltlich ändert.** Ein
+Speichern ohne inhaltliche Änderung (Formular erneut abgeschickt, anderes Feld der Seite
+bearbeitet) darf die Staffel nicht verschlechtern. `BonusPrediction` führt daher den
+Abgabezeitpunkt, nicht „zuletzt geändert".
+
+### Anzeige
+
+Beim Tippen ist sichtbar, was der Tipp aktuell wert ist und ab wann weniger
+(Badge an der Frage, zum Beispiel „15 Punkte je Treffer").
+
+### Abnahmekriterien
+
+- [ ] Tipp vor dem ersten Stichtag → höchste Staffel; zwischen zwei Stichtagen → die spätere;
+      nach dem letzten Stichtag → 0 Punkte
+- [ ] Frage ohne jede Punktstaffel → 0 Punkte, keine Exception
+- [ ] Änderung der Antwort setzt den Zeitstempel neu, Speichern ohne Änderung nicht
+- [ ] Der Regressionsdatensatz (8) enthält mindestens eine Bonusfrage mit mehreren Staffeln
+      und Tipps aus verschiedenen Staffeln
+
+---
+
+## 5b. Vereinstrends auf der Tippseite
+
+Neben jedem Verein steht ein kurzer Trendtext („3 Niederlagen in Folge",
+„seit 6 Spielen ohne Sieg", „erster Sieg nach 5 Spielen").
+
+### Datengrundlage
+
+Alle Spiele des Vereins **bis einschließlich des Spieltags vor dem getippten**, gleiche Liga
+und Saison, nur mit Endergebnis, aufsteigend nach Spieltag. Daraus entsteht eine Folge aus
+S/U/N (Sieg/Unentschieden/Niederlage, aus Sicht des Vereins, Heim und Gast korrekt gedreht).
+
+Fortlaufend gezählt werden: aktuelle Serie an Siegen, Unentschieden, Niederlagen, Spiele ohne
+Sieg, Spiele ohne Niederlage — und jeweils der Wert *unmittelbar vor* der laufenden Serie. Diese
+„Vorher"-Werte machen Texte wie „erster Sieg nach 5 Spielen" möglich.
+
+### Aktualitätsregel
+
+Ein Trend erscheint **nur, wenn der Verein am letzten berücksichtigten Spieltag gespielt hat.**
+Sonst stünde bei einem verlegten Spiel eine veraltete Serie.
+
+### Schwellen (konfigurierbar, Standardwerte)
+
+| Trend | Schwelle |
+|---|---|
+| Siege in Folge | ab 3 |
+| Unentschieden in Folge | ab 4 |
+| Niederlagen in Folge | ab 3 |
+| Spiele ohne Sieg | ab 4 |
+| Spiele ohne Niederlage | ab 4 |
+| erster Sieg nach X Spielen ohne Sieg | X ab 3 |
+| erste Niederlage nach X Spielen ohne Niederlage | X ab 3 |
+| erster Punktgewinn nach X Niederlagen in Folge | X ab 4 |
+| erster Punktverlust nach X Siegen in Folge | X ab 4 |
+
+Zusätzlich: Trends ein/aus, frühester Spieltag, ab dem Trends erscheinen (Standard 1).
+
+### Vier Kategorien, höchstens ein Text je Kategorie
+
+1. **Laufende Serie** — Siege / Unentschieden / Niederlagen in Folge (in dieser Reihenfolge, das
+   erste Zutreffende gewinnt)
+2. **Ohne Sieg / ohne Niederlage**
+3. **Erstes Saisonereignis** — erster Saisonsieg, erstes Unentschieden, erste Saisonniederlage
+4. **Trendwende** — erster Sieg / erste Niederlage / erster Punktgewinn / erster Punktverlust
+   nach X Spielen. Kategorie 4 wird nur gezeigt, wenn Kategorie 3 **nicht** belegt ist.
+
+### Doppelaussagen unterdrücken
+
+Kategorie 2 entfällt, wenn sie dasselbe sagt wie Kategorie 1: Bei drei Niederlagen in Folge
+erscheint nicht zusätzlich „seit 3 Spielen ohne Sieg".
+
+### Abnahmekriterien
+
+- [ ] Serienlogik als frameworkfreie Funktion über einer Liste von S/U/N, ohne Datenbank testbar
+- [ ] Je Kategorie ein Test, dazu: Verein hat am letzten Spieltag nicht gespielt → kein Trend;
+      drei Niederlagen in Folge → genau *ein* Text; Trendwende nach langer Serie → Kategorie 4
+      erscheint
+- [ ] Ein Verein ohne nennenswerten Trend zeigt nichts — keine leeren Platzhalter
+- [ ] Keine Datenbankabfrage je Verein in einer Schleife: ein Durchlauf über alle Spiele der
+      Saison genügt für alle Vereine
+
+---
+
+## 6. Konfigurierbarkeit
+
+Grundsatz: **konfigurierbar ist, was sich je Liga oder Tippgruppe sinnvoll unterscheidet oder
+im Laufe der Zeit ändert; fest verdrahtet ist alles, was Darstellung oder Mechanik betrifft.**
+Konfiguration gilt je Saison (Regelwerk der Saison), sofern nicht „global" vermerkt. Eine
+abgeschlossene Saison behält ihr Regelwerk.
+
+Ergebnis der Abstimmung:
+
+| Option | Standard | Ebene | Begründung |
+|---|---|---|---|
+| Berechnungsart (`classic`, `classic_without_difference`, `goal_difference`, `goal_deviation`) | `goal_deviation` | Saison | Kern des Regelwerks; unterscheidet sich je Gruppe. Alle vier Arten werden angeboten, damit die Erweiterung veröffentlichbar bleibt |
+| Höchstpunkte | 10 | Saison | Basis der Abweichungsformel |
+| Abzug je Tor Abweichung | 1 | Saison | steuert die Spreizung zwischen guten und schlechten Tipps |
+| Mindestpunkte bei richtiger Tendenz | 1 | Saison | verhindert, dass richtige Tendenz mit 0 Punkten endet |
+| Zuschlag für exakten Tipp | 2 | Saison | belohnt den Volltreffer |
+| Punkte Ergebnis / Differenz / Tendenz (Klassikmodi) | 4 / 3 / 2 | Saison | nur für die Klassikmodi relevant |
+| Remis-Behandlung | `deviation` | Saison | beeinflusst Remis-Tipps spürbar und ist Geschmackssache |
+| Spieltagsbonus: Punkte | 10 | Saison | Gruppenspezifisch |
+| Spieltagsbonus: benötigte Treffer (0 = aus) | 9 | Saison | hängt von der Spielzahl je Spieltag ab; 0 schaltet den Bonus ab |
+| Spieltagsbonus: Mindestgenauigkeit | Tendenz | Saison | legt fest, was als Treffer zählt |
+| Ligatabelle: Punkte je Sieg / Unentschieden | 3 / 1 | Saison | historisch unterschiedliche Regeln, andere Ligen |
+| Liga-Kennung der Datenquelle, Start- und Endjahr | — | Saison | bestimmt, woher Spiele kommen |
+| Anzahl Spieltage, Spiele je Spieltag | 34 / 9 | Saison | hängt von der Liga ab (zum Beispiel 38 / 10) |
+| Tippschluss: Vorlauf vor Anstoß in Minuten | 5 | Saison | Die Betriebsarten „nie sperren" und „immer sperren" entfallen; Schluss ist immer vor Anstoß |
+| Begrenzung gleicher Tippergebnisse je Spieltag (Liste Ergebnis → Höchstanzahl) | leer | Saison | verhindert Dauertipp auf wenige Ergebnisse; leer heißt unbegrenzt |
+| Anzeige des vergangenen Spieltags bis N Tage vor dem nächsten | 1 | global | Komfort in der Tippübersicht |
+| Vereinstrends: ein/aus, frühester Spieltag, neun Schwellen (5b) | siehe 5b | Saison | stark Geschmackssache, in Ligen mit anderer Spielzahl nötig |
+| Saisonstatistik je Verein: Mindestlängen für Serien (Siege, Niederlagen, ohne Niederlage, ohne Sieg), „nur torreichste Ergebnisse" | 3 / 3 / 4 / 4, ein | Saison | Phase 3 |
+| Ranglisten: Mitglieder ohne Punkte ausblenden | nein | global | Komfort bei Karteileichen |
+| Ranglisten: Saisonsieger-Sterne anzeigen | ja | global | Komfort |
+| Ranglisten: Einträge je Seite | 25 | global | Komfort |
+| Bestätigungsmail nach Tippabgabe (durch Mitglied / durch Admin für Mitglied) | an / an | global | über Contao-Benachrichtigungen schaltbar |
+| Einsatz, Gewinnränge, Prozentsätze, Sonderpreise | siehe 4.3 | Saison | echte Daten, nicht Konfiguration |
+
+**Fest verdrahtet** (bewusst nicht konfigurierbar):
+
+| Festlegung | Begründung |
+|---|---|
+| Niederlage in der Ligatabelle = 0 Punkte | gibt es in keiner relevanten Liga anders |
+| Sortierung der Ligatabelle: Punkte, Tordifferenz, erzielte Tore | Regelwerk der Liga, kein Spielraum |
+| Farben, Schriftgrößen und Abstufungen der Rangliste | gehören ins Theme (Design-Tokens), nicht ins Regelwerk |
+| Maximal erreichbare Punkte je Spieltag | abgeleitet aus Regelwerk und Spielzahl, nie von Hand pflegen |
+| Anzeige „0 Punkte" als Strich | Darstellung, per Template anpassbar |
+| Hin-/Rückrunde-Auswertung, Zeitraumvergleiche | immer verfügbar, kein Schalter nötig |
+| Tipps anderer erst nach Tippschluss sichtbar; eigene immer | Fairness; ein Schalter öffnet nur Betrug |
+| Nachträgliche Tippänderung nach Anstoß unmöglich, auch für Admins | Nachvollziehbarkeit; Korrekturen laufen über `PointsAdjustment` |
+
+---
+
+## 7. Funktionsmodule
+
+Reihenfolge = Abarbeitungsreihenfolge.
+
+### Phase 1 — spielbar
+
+- [ ] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
+      Regelwerk; Spiele von Hand anlegbar und korrigierbar
+- [ ] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
+- [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird
+- [ ] **P1.4 Regressionstest** (8.1)
+- [ ] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
+      erzwungen (Anstoß abzüglich Vorlauf)
+- [ ] **P1.6 Spieltagsrangliste** — Punkte je Spiel, Summe, Platz; fremde Tipps erst nach Tippschluss
+- [ ] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen
+- [ ] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet,
+      Korrekturen berücksichtigt
+- [ ] **P1.9 Ergebnisabgleich** — Client für die Datenquelle (9), Symfony-Command, Contao-Cron
+- [ ] **P1.10 Templates + Design-Umsetzung** (10)
+- [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
+      zurückstellbar, falls Phase 1 zu groß wird
+
+### Phase 2 — Vollbetrieb
+
+- [ ] **P2.1 Einsätze und Gewinne** (4.3)
+- [ ] **P2.2 Bonusfragen** — Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
+      Auswertung, Rangliste
+- [ ] **P2.3 Erinnerungsmails** — „noch nicht getippt" vor Spieltagsbeginn, über Contao-Benachrichtigungen
+- [ ] **P2.4 Mitspielerliste und Profil** — Lieblingsverein, Statistik je Mitspieler
+- [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison
+
+### Phase 3 — Historie
+
+- [ ] **P3.1 Ewige Rangliste** über alle Saisons
+- [ ] **P3.2 Hinrunde/Rückrunde**, Zeitraumvergleiche
+- [ ] **P3.3 Statistiken** — Erfolgsquote je Verein, beste/schlechteste Spieltage, längste Serien
+      über die Saison (nutzt `Trend/` im Saisonmodus)
+- [ ] **P3.4 Direktvergleich** zweier Mitspieler
+- [ ] **P3.5 Siegerliste** der abgeschlossenen Saisons
+
+---
+
+## 8. Datenübernahme und Qualitätssicherung
+
+### 8.1 Regressionstest
+
+Maßstab ist ein Datensatz mit bekannten Ergebnissen: Spiele, Tipps und die dafür
+unabhängig ermittelten Punkte und Platzierungen. Er umfasst mehrere vollständige Saisons.
+
+- [ ] Fixture aus dem Datensatz erzeugen (Ergebnis, Tipp, erwartete Punkte)
+- [ ] Neue Engine über alle Saisons laufen lassen
+- [ ] **Abweichung = 0** als Testbedingung
+- [ ] Jede Abweichung einzeln klären und benennen (Fehler der Engine oder Fehler im Datensatz);
+      nicht wegdiskutieren
+- [ ] Der Datensatz enthält mindestens: einen Spieltag mit 8 und einen mit 9 Treffern (5.4),
+      eine Bonusfrage mit mehreren Staffeln (5a), ein Remis mit abweichender Höhe (5.2)
+
+Der Test ist die Rechtfertigung dafür, die Historie überhaupt zu übernehmen.
+
+### 8.2 Einmaliger Datenimport aus dem Altbestand
+
+Der bestehende Datenbestand (rund 82.500 Tipps, 49 Mitspieler, Historie über mehrere Saisons)
+wird einmalig übernommen. Die Feldzuordnung zwischen Altbestand und Zielmodell ist ein lokales,
+nicht eingechecktes Arbeitsdokument; dieses Pflichtenheft beschreibt nur die Anforderungen.
+
+- [ ] Symfony-Command, idempotent, mit `--dry-run`
+- [ ] Reihenfolge nach Abhängigkeiten: Saisons → Vereine → Zugehörigkeiten → Spieler (nur die für
+      Bonusfragen referenzierten) → Spiele → Mitglieder → Tipps → Bonusfragen, -lösungen, -tipps,
+      -staffeln → Saisonsieger und Korrekturen → Einsätze
+- [ ] Abgeleitete Daten (vorberechnete Ranglisten) werden **nicht** übernommen
+- [ ] Mitglieder werden als Contao-Mitglieder angelegt; **Kennwörter sind nicht übertragbar**,
+      aktive Mitglieder setzen ein neues Kennwort
+- [ ] Zeilenzahlen vor und nach der Übernahme je Tabelle protokolliert
+- [ ] Jeder Tipp zeigt auf ein existierendes Spiel und ein existierendes Mitglied
+- [ ] Bekannte Lücken (zum Beispiel ein Spiel ohne Ergebnis) werden protokolliert, nicht
+      verschwiegen
+- [ ] Ein zweiter Lauf ändert nichts
+
+### 8.3 Laufende Qualitätssicherung
+
+- [ ] `vendor/bin/phpunit` — `Scoring/`, `Ranking/` und `Trend/` mit echter Abdeckung
+- [ ] `phpstan` auf hoher Stufe, ohne Fehler
+- [ ] `ecs` ohne Fehler
+- [ ] Keine Logik in Twig-Templates
+- [ ] CI-Matrix: unterstützte PHP- und Contao-Versionen
+
+---
+
+## 9. Datenquelle
+
+**OpenLigaDB** (`api.openligadb.de`): kostenlos, ohne Schlüssel. Genutzt werden:
+
+- stabile Spiel-ID als Integer
+- eigenes Feld „beendet" statt überladener Zahlencodes
+- Ergebnisse mit Halbzeit **und** Endstand
+- Tore mit Spielminute und Zwischenstand
+- Vereine mit ID und Logo-URL
+
+**Abnahmekriterien**
+
+- [ ] Client hinter einem Interface, damit eine zweite Quelle nachrüstbar ist
+- [ ] Ein unbekanntes oder leeres Ergebnis führt **nie** zu ungültigem SQL oder zum Abbruch des
+      Abgleichlaufs
+- [ ] Der Abgleich ist idempotent und schreibt nur bei echter Änderung
+- [ ] Ein Spiel, das die Quelle nicht kennt, wird übersprungen und protokolliert
+- [ ] Tore mit Spielminute werden gespeichert
+- [ ] Ein Spiel bleibt nicht „live", wenn die Quelle nichts Neues liefert (Statusableitung, 4.1)
+- [ ] Netzwerkfehler und Zeitüberschreitungen werden protokolliert und beim nächsten Lauf nachgeholt
+
+---
+
+## 10. Design und Barrierefreiheit
+
+Verbindlich ist der Styleguide mit fünf Ansichten.
+
+- [ ] Design-Tokens als CSS-Custom-Properties, **Hell- und Dunkelmodus gleichwertig**
+- [ ] Zahlen in Tabellenziffern (`font-variant-numeric: tabular-nums`)
+- [ ] Farbe ist nie die einzige Information (zusätzlich Text, Symbol oder Form)
+- [ ] Nichts Bedienbares ist niedriger als 44 Pixel
+- [ ] Jede Ansicht ist ab 360 Pixel Breite nutzbar
+- [ ] Keine Logik in Twig-Templates
+- [ ] Akzentfarbe Blau; Orange bedeutet „läuft live"
+- [ ] Asset-Build mit `terminal42/contao-build-tools` und Webpack Encore, sobald Assets anfallen
+
+---
+
+## 11. Offene Entscheidungen
+
+- [ ] **Mehrere Ligen gleichzeitig?** Für eine öffentliche Erweiterung relevant, für die
+      Tippgruppe nicht; Modell (`Season` mit Liga-Kennung) lässt es offen
+- [ ] **Umstellungszeitpunkt** — Saisonwechsel ist der einzige sinnvolle Schnitt
+- [ ] **Lieblingsverein** — Freitext oder Auswahl aus den Vereinen der Saison?
+- [ ] **Erinnerungsmails** — Zeitpunkt und Häufigkeit
