@@ -37,7 +37,18 @@
                 {% for f in fixtures %}
                     <tr class="{{ f.open ? 'open' : 'closed' }}">
                         <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
-                        <th scope="row">{{ f.homeName }} &ndash; {{ f.awayName }}</th>
+                        <th scope="row">
+                            {{ f.homeName }} &ndash; {{ f.awayName }}
+                            {% if f.homeTrends or f.awayTrends %}
+                                <small class="club-trends">
+                                    {% for side, club in {home: f.homeName, away: f.awayName} %}
+                                        {% for t in attribute(f, side ~ 'Trends') %}
+                                            <span class="club-trend">{{ club }}: {{ ('tippspiel.trend_' ~ t.key)|trans([t.count]) }}</span>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </small>
+                            {% endif %}
+                        </th>
                         <td>
                             {% if f.open %}
                                 <input type="number" min="0" max="99" inputmode="numeric" name="tip[{{ f.id }}][home]" value="{{ rejected[f.id] is defined ? posted[f.id].home|default('') : f.tipHome }}" aria-label="{{ 'tippspiel.goals_of'|trans([f.homeName]) }}">

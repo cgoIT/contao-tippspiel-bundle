@@ -16,6 +16,7 @@ use Cgoit\TippspielBundle\Scoring\MatchdayBonusRules;
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use Cgoit\TippspielBundle\Scoring\ScoringMode;
 use Cgoit\TippspielBundle\Scoring\ScoringRules;
+use Cgoit\TippspielBundle\Trend\TrendRules;
 
 /**
  * Übersetzt einen Saisondatensatz in die Regelwerke von Scoring/.
@@ -36,6 +37,26 @@ final class SeasonRules
             (int) $season['classicExactPoints'],
             (int) $season['classicDifferencePoints'],
             (int) $season['classicTendencyPoints'],
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $season
+     */
+    public static function trends(array $season): TrendRules
+    {
+        return new TrendRules(
+            (bool) $season['trendsActive'],
+            (int) $season['trendsFromMatchday'],
+            (int) $season['trendWins'],
+            (int) $season['trendDraws'],
+            (int) $season['trendLosses'],
+            (int) $season['trendWinless'],
+            (int) $season['trendUnbeaten'],
+            (int) $season['trendFirstWinAfter'],
+            (int) $season['trendFirstLossAfter'],
+            (int) $season['trendFirstPointAfter'],
+            (int) $season['trendFirstDropAfter'],
         );
     }
 

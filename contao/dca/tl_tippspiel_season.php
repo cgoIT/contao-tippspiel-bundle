@@ -68,10 +68,11 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         ],
     ],
     'palettes' => [
-        '__selector__' => ['scoringMode', 'bonusActive'],
+        '__selector__' => ['scoringMode', 'bonusActive', 'trendsActive'],
         'default' => '{season_legend},title,leagueShortcut,active,yearStart,yearEnd,matchdays,fixturesPerMatchday;'
             .'{scoring_legend},scoringMode;'
             .'{bonus_legend:hide},bonusActive;'
+            .'{trend_legend:hide},trendsActive;'
             .'{champion_legend:hide},champions;'
             .'{rules_legend:hide},tableWinPoints,tableDrawPoints,closingLeadMinutes',
     ],
@@ -82,6 +83,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'scoringMode_classic' => 'classicExactPoints,classicDifferencePoints,classicTendencyPoints',
         'scoringMode_classic_without_difference' => 'classicExactPoints,classicTendencyPoints',
         'bonusActive' => 'bonusPoints,bonusRequiredHits,bonusMinimumAccuracy',
+        'trendsActive' => 'trendsFromMatchday,trendWins,trendDraws,trendLosses,trendWinless,trendUnbeaten,trendFirstWinAfter,trendFirstLossAfter,trendFirstPointAfter,trendFirstDropAfter',
     ],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
@@ -140,6 +142,23 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'eval' => ['tl_class' => 'w25'],
             'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => PredictionAccuracy::Tendency->value],
         ],
+        // Vereinstrends auf der Tippseite (5b)
+        'trendsActive' => [
+            'inputType' => 'checkbox',
+            'default' => true,
+            'eval' => ['submitOnChange' => true, 'tl_class' => 'w50 m12'],
+            'sql' => ['type' => 'boolean', 'default' => true],
+        ],
+        'trendsFromMatchday' => $int(1),
+        'trendWins' => $int(3),
+        'trendDraws' => $int(4),
+        'trendLosses' => $int(3),
+        'trendWinless' => $int(4),
+        'trendUnbeaten' => $int(4),
+        'trendFirstWinAfter' => $int(3),
+        'trendFirstLossAfter' => $int(3),
+        'trendFirstPointAfter' => $int(4),
+        'trendFirstDropAfter' => $int(4),
         // Meister der Saison; mehrere möglich (Punktgleichheit)
         'champions' => [
             'inputType' => 'select',

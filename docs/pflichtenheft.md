@@ -358,12 +358,12 @@ erscheint nicht zusätzlich „seit 3 Spielen ohne Sieg".
 
 ### Abnahmekriterien
 
-- [ ] Serienlogik als frameworkfreie Funktion über einer Liste von S/U/N, ohne Datenbank testbar
-- [ ] Je Kategorie ein Test, dazu: Verein hat am letzten Spieltag nicht gespielt → kein Trend;
+- [x] Serienlogik als frameworkfreie Funktion über einer Liste von S/U/N, ohne Datenbank testbar
+- [x] Je Kategorie ein Test, dazu: Verein hat am letzten Spieltag nicht gespielt → kein Trend;
       drei Niederlagen in Folge → genau *ein* Text; Trendwende nach langer Serie → Kategorie 4
       erscheint
-- [ ] Ein Verein ohne nennenswerten Trend zeigt nichts — keine leeren Platzhalter
-- [ ] Keine Datenbankabfrage je Verein in einer Schleife: ein Durchlauf über alle Spiele der
+- [x] Ein Verein ohne nennenswerten Trend zeigt nichts — keine leeren Platzhalter
+- [x] Keine Datenbankabfrage je Verein in einer Schleife: ein Durchlauf über alle Spiele der
       Saison genügt für alle Vereine
 
 ---
@@ -553,7 +553,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
       Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)
 - [ ] **P1.10 Templates + Design-Umsetzung** (10)
-- [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
+- [x] **P1.11 Vereinstrends auf der Tippseite** (5b; erstes Saisonereignis erst nach so vielen Spielen ohne dieses Ergebnis wie die Trendwende-Schwelle, sonst stünde nach Spieltag 1 bei allen „erster Saisonsieg"; Schwellen je Saison im Backend) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
 - [x] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb. Umgesetzt als Abschnitt „Manuelle Korrektur" am Spiel (Haken, Grund, Vorwert, Benutzer, Zeitpunkt, abweichender Quellstand); Änderung von Ergebnis oder Status eines Quellspiels setzt die Korrektur automatisch, Haken entfernen hebt sie auf
 - [x] **P1.13 Meistersterne** — Der Admin legt am Saisonende den oder die Meister fest (Backend an der

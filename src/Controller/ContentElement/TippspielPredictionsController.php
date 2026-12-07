@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
+use Cgoit\TippspielBundle\Prediction\ClubTrendService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
@@ -30,8 +31,10 @@ use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 #[AsContentElement(category: 'tippspiel')]
 class TippspielPredictionsController extends AbstractContentElementController
 {
-    public function __construct(private readonly PredictionService $predictions)
-    {
+    public function __construct(
+        private readonly PredictionService $predictions,
+        private readonly ClubTrendService $trends,
+    ) {
     }
 
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
@@ -67,7 +70,15 @@ class TippspielPredictionsController extends AbstractContentElementController
         $template->set('matchday', $matchday);
         $template->set('previous', false !== $index && isset($matchdays[$index - 1]) ? $matchdays[$index - 1] : null);
         $template->set('next', false !== $index && isset($matchdays[$index + 1]) ? $matchdays[$index + 1] : null);
-        $template->set('fixtures', $this->predictions->fixtures($season, $matchday, (int) $user->id));
+
+        $trends = $this->trends->forMatchday($season, $matchday);
+
+        $fixtures = array_map(
+            static fn (array $f): array => $f + ['homeTrends' => $trends[(int) $f['homeClub']] ?? [], 'awayTrends' => $trends[(int) $f['awayClub']] ?? []],
+            $this->predictions->fixtures($season, $matchday, (int) $user->id),
+        );
+
+        $template->set('fixtures', $fixtures);
         $template->set('changed', $flash[0] ?? null);
         $template->set('rejected', $flash[1] ?? []);
         $template->set('posted', $flash[2] ?? []);

@@ -71,7 +71,7 @@ class PredictionService
         $now = $this->clock->now();
 
         $rows = $this->db->fetchAllAssociative(
-            'SELECT f.id, f.kickoff, f.status, f.finalHome, f.finalAway, h.name AS homeName, a.name AS awayName, p.goalsHome AS tipHome, p.goalsAway AS tipAway
+            'SELECT f.id, f.homeClub, f.awayClub, f.kickoff, f.status, f.finalHome, f.finalAway, h.name AS homeName, a.name AS awayName, p.goalsHome AS tipHome, p.goalsAway AS tipAway
              FROM tl_tippspiel_fixture f
              JOIN tl_tippspiel_club h ON h.id = f.homeClub
              JOIN tl_tippspiel_club a ON a.id = f.awayClub
