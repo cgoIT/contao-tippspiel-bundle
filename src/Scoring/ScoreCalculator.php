@@ -34,13 +34,13 @@ final class ScoreCalculator
                 $accuracy,
                 // Bei einem Remis ist die Tordifferenz immer 0; dort zählt wie bei der Torabweichung die Höhe des Remis
                 $result->isDraw()
-                    ? $this->goalDeviation($result, $prediction, $rules)
+                    ? $this->goalDeviation($result, $prediction)
                     : abs($result->goalDifference() - $prediction->goalDifference()),
                 $rules,
             ),
             ScoringMode::GoalDeviation => $this->deductionPoints(
                 $accuracy,
-                $this->goalDeviation($result, $prediction, $rules),
+                $this->goalDeviation($result, $prediction),
                 $rules,
             ),
         };
@@ -69,9 +69,7 @@ final class ScoreCalculator
     private function classicPoints(PredictionAccuracy $accuracy, Scoreline $result, ScoringRules $rules): int
     {
         if ($result->isDraw() && PredictionAccuracy::Tendency === $accuracy) {
-            return DrawHandling::Deviation === $rules->drawHandling
-                ? $rules->classicDifferencePoints
-                : $rules->classicTendencyPoints;
+            return $rules->classicDifferencePoints;
         }
 
         return match ($accuracy) {
@@ -81,16 +79,9 @@ final class ScoreCalculator
         };
     }
 
-    private function goalDeviation(Scoreline $result, Scoreline $prediction, ScoringRules $rules): int
+    private function goalDeviation(Scoreline $result, Scoreline $prediction): int
     {
-        $deviation = abs($result->home - $prediction->home) + abs($result->away - $prediction->away);
-
-        // Bei einem Remis ist die Abweichung immer gerade, die Hälfte also ganzzahlig
-        if ($result->isDraw() && DrawHandling::HalfDeviation === $rules->drawHandling) {
-            return intdiv($deviation, 2);
-        }
-
-        return $deviation;
+        return abs($result->home - $prediction->home) + abs($result->away - $prediction->away);
     }
 
     private function deductionPoints(PredictionAccuracy $accuracy, int $deviation, ScoringRules $rules): int

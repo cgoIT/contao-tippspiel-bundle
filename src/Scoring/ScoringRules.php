@@ -26,7 +26,6 @@ final readonly class ScoringRules
         public int $classicExactPoints = 4,
         public int $classicDifferencePoints = 3,
         public int $classicTendencyPoints = 2,
-        public DrawHandling $drawHandling = DrawHandling::Deviation,
     ) {
     }
 }

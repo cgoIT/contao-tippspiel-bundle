@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Tests\Scoring;
 
-use Cgoit\TippspielBundle\Scoring\DrawHandling;
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use Cgoit\TippspielBundle\Scoring\ScoreCalculator;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
@@ -48,15 +47,6 @@ class ScoreCalculatorTest extends TestCase
         $this->assertSame($accuracy, $score->accuracy);
     }
 
-    public function testDrawWithHalfDeviation(): void
-    {
-        $rules = new ScoringRules(drawHandling: DrawHandling::HalfDeviation);
-
-        $score = (new ScoreCalculator())->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $rules);
-
-        $this->assertSame(8, $score->points);
-    }
-
     public function testGoalDifferenceMode(): void
     {
         $rules = new ScoringRules(mode: ScoringMode::GoalDifference, maxPoints: 9);
@@ -68,35 +58,31 @@ class ScoreCalculatorTest extends TestCase
         $this->assertSame(8, $calculator->calculate(new Scoreline(3, 2), new Scoreline(3, 1), $rules)->points);
     }
 
-    public function testGoalDifferenceModeDrawUsesDrawHandling(): void
+    public function testGoalDifferenceModeDrawUsesGoalDeviation(): void
     {
-        $full = new ScoringRules(mode: ScoringMode::GoalDifference);
-        $half = new ScoringRules(mode: ScoringMode::GoalDifference, drawHandling: DrawHandling::HalfDeviation);
-        $calculator = new ScoreCalculator();
+        $rules = new ScoringRules(mode: ScoringMode::GoalDifference);
 
-        $this->assertSame(6, $calculator->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $full)->points);
-        $this->assertSame(8, $calculator->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $half)->points);
+        $this->assertSame(6, (new ScoreCalculator())->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $rules)->points);
     }
 
     /**
-     * @return iterable<string, array{0: ScoringMode, 1: DrawHandling, 2: int, 3: int, 4: int, 5: int, 6: int}>
+     * @return iterable<string, array{0: ScoringMode, 1: int, 2: int, 3: int, 4: int, 5: int}>
      */
     public static function classicProvider(): iterable
     {
-        yield 'classic exakt' => [ScoringMode::Classic, DrawHandling::Deviation, 3, 1, 3, 1, 4];
-        yield 'classic differenz' => [ScoringMode::Classic, DrawHandling::Deviation, 3, 1, 4, 2, 3];
-        yield 'classic tendenz' => [ScoringMode::Classic, DrawHandling::Deviation, 2, 1, 3, 0, 2];
-        yield 'classic remis als differenz' => [ScoringMode::Classic, DrawHandling::Deviation, 2, 2, 1, 1, 3];
-        yield 'classic remis als tendenz' => [ScoringMode::Classic, DrawHandling::HalfDeviation, 2, 2, 1, 1, 2];
-        yield 'ohne differenz: differenztipp zaehlt als tendenz' => [ScoringMode::ClassicWithoutDifference, DrawHandling::Deviation, 3, 1, 4, 2, 2];
-        yield 'ohne differenz: exakt' => [ScoringMode::ClassicWithoutDifference, DrawHandling::Deviation, 3, 1, 3, 1, 4];
-        yield 'classic falsch' => [ScoringMode::Classic, DrawHandling::Deviation, 1, 0, 0, 1, 0];
+        yield 'classic exakt' => [ScoringMode::Classic, 3, 1, 3, 1, 4];
+        yield 'classic differenz' => [ScoringMode::Classic, 3, 1, 4, 2, 3];
+        yield 'classic tendenz' => [ScoringMode::Classic, 2, 1, 3, 0, 2];
+        yield 'classic remis als differenz' => [ScoringMode::Classic, 2, 2, 1, 1, 3];
+        yield 'ohne differenz: differenztipp zaehlt als tendenz' => [ScoringMode::ClassicWithoutDifference, 3, 1, 4, 2, 2];
+        yield 'ohne differenz: exakt' => [ScoringMode::ClassicWithoutDifference, 3, 1, 3, 1, 4];
+        yield 'classic falsch' => [ScoringMode::Classic, 1, 0, 0, 1, 0];
     }
 
     #[DataProvider('classicProvider')]
-    public function testClassicModes(ScoringMode $mode, DrawHandling $draw, int $home, int $away, int $predictedHome, int $predictedAway, int $points): void
+    public function testClassicModes(ScoringMode $mode, int $home, int $away, int $predictedHome, int $predictedAway, int $points): void
     {
-        $rules = new ScoringRules(mode: $mode, drawHandling: $draw);
+        $rules = new ScoringRules(mode: $mode);
 
         $score = (new ScoreCalculator())->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), $rules);
 

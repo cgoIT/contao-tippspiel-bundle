@@ -180,14 +180,9 @@ Falsche Tendenz: 0 Punkte.
 
 ### 5.2 Remis-Sonderfall
 
-Einstellung „Remis-Behandlung":
-
-- `deviation` (Standard): Ein Remis-Tipp auf ein Remis mit anderer Höhe wird nach der
-  normalen Abweichungsformel gewertet (3:3 gespielt, 1:1 getippt → Abweichung 4 → 6 Punkte).
-- `half_deviation`: Bei Remis wird nur die halbe Abweichung abgezogen
-  (3:3, 1:1 → Abweichung 2 → 8 Punkte).
-- Im Klassikmodus (5.3) legt die Einstellung fest, ob ein Remis mit anderer Höhe als
-  Tendenz- oder als Differenztipp zählt.
+Ein Remis-Tipp auf ein Remis mit anderer Höhe wird nach der normalen Abweichungsformel
+gewertet (3:3 gespielt, 1:1 getippt → Abweichung 4 → 6 Punkte). Im Klassikmodus (5.3) zählt
+er als Differenztipp. Eine Einstellung dafür gibt es nicht.
 
 ### 5.3 Weitere Berechnungsarten
 
@@ -198,7 +193,7 @@ zählt „Torabweichung":
 |---|---|
 | `classic` | feste Punkte für Ergebnis-, Differenz- und Tendenztipp (Standard 4 / 3 / 2) |
 | `classic_without_difference` | wie `classic`, aber nur Ergebnis- und Tendenztipp |
-| `goal_difference` | Tendenz mit Abzug der Differenz der Tordifferenzen; bei einem Remis zählt stattdessen die Remis-Abweichung nach 5.2 |
+| `goal_difference` | Tendenz mit Abzug der Differenz der Tordifferenzen; bei einem Remis zählt stattdessen die Torabweichung nach 5.2 |
 | `goal_deviation` | siehe 5.1 |
 
 Begriffe: **Ergebnistipp** = exakt richtig; **Differenztipp** = richtiger Ausgang und gleiche
@@ -475,7 +470,6 @@ Ergebnis der Abstimmung:
 | Mindestpunkte bei richtiger Tendenz | 1 | Saison | verhindert, dass richtige Tendenz mit 0 Punkten endet |
 | Zuschlag für exakten Tipp | 2 | Saison | belohnt den Volltreffer |
 | Punkte Ergebnis / Differenz / Tendenz (Klassikmodi) | 4 / 3 / 2 | Saison | nur für die Klassikmodi relevant |
-| Remis-Behandlung | `deviation` | Saison | beeinflusst Remis-Tipps spürbar und ist Geschmackssache |
 | Spieltagsbonus: Punkte | 10 | Saison | Gruppenspezifisch |
 | Spieltagsbonus: benötigte Treffer (0 = aus) | 9 | Saison | hängt von der Spielzahl je Spieltag ab; 0 schaltet den Bonus ab |
 | Spieltagsbonus: Mindestgenauigkeit | Tendenz | Saison | legt fest, was als Treffer zählt |
