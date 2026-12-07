@@ -437,6 +437,27 @@ eigener Phase-3-Punkt.
 
 ---
 
+## 5e. Registrierung mit Freischaltung
+
+Neue Tipper registrieren sich selbst, werden aber erst nach Freischaltung durch einen Admin im
+Backend zugelassen. Formular und Mitgliederverwaltung sind Contao-Standard; die Erweiterung
+liefert die Freischalt-Regel.
+
+- [ ] Öffentliche Seite „Registrieren" in der Installation (Contao-Registrierungsmodul), mit
+      Spamschutz; öffentlich bleiben damit nur Anmelden, Registrieren, Impressum, Datenschutz
+- [ ] Neue Konten sind **deaktiviert** und können sich nicht anmelden, bis ein Admin sie im
+      Backend aktiviert
+- [ ] Der Admin wird bei jeder Registrierung benachrichtigt (Notification Center)
+- [ ] Backend-Filter „wartet auf Freischaltung" in der Mitgliederliste; Freischalten ist ein
+      Klick (Konto aktivieren, Gruppe „Tipper" zuweisen)
+- [ ] Der neue Tipper erhält bei der Freischaltung eine Mail; bei Ablehnung wird das Konto
+      gelöscht, ohne dass Tipps oder Ranglisten betroffen sind
+- [ ] Nicht freigeschaltete Konten zählen nicht als „aktive Tipper" (5c) und tauchen in keiner
+      Rangliste auf
+- [ ] Test: registriertes Konto kann sich nicht anmelden; nach Freischaltung kann es
+
+---
+
 ## 6. Konfigurierbarkeit
 
 Grundsatz: **konfigurierbar ist, was sich je Liga oder Tippgruppe sinnvoll unterscheidet oder
@@ -522,6 +543,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Lieblingsverein, Statistik je Mitspieler
 - [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison
+- [ ] **P2.6 Registrierung mit Freischaltung** (5e)
 
 ### Phase 3 — Historie
 
