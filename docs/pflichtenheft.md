@@ -96,7 +96,7 @@ Ligatabelle rufen dieselbe Berechnung auf.
 | `Season` | Saison | Liga-Kennung der Datenquelle, Startjahr, Endjahr, Bezeichnung, Anzahl Spieltage, Spiele je Spieltag, aktiv, Regelwerk (siehe 6) |
 | `Club` | Verein | Name, Kurzname, Logo, externe ID der Datenquelle |
 | `SeasonClub` | Vereinszugehörigkeit | Verein ↔ Saison |
-| `Fixture` | Spiel | Saison, Spieltag, Anstoß, Heimverein, Gastverein, Halbzeitstand, Endstand, Status, externe ID |
+| `Fixture` | Spiel | Saison, Spieltag, Anstoß, Heimverein, Gastverein, Halbzeitstand, Endstand, Status, externe ID, manuelle Ergebniskorrektur (siehe 9.1) |
 | `Prediction` | Tipp | Mitglied, Spiel, Tore Heim/Gast, Abgabezeitpunkt |
 | `PointsAdjustment` | Korrektur | Saison, Mitglied oder Verein, Spieltag, Punkte, Grund (zum Beispiel Punktabzug in der Ligatabelle) |
 | `SeasonChampion` | Saisonsieger | Saison, Mitglied, Platz |
@@ -494,6 +494,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.10 Templates + Design-Umsetzung** (10)
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
+- [ ] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb
 
 ### Phase 2 — Vollbetrieb
 
@@ -581,6 +582,25 @@ nicht eingechecktes Arbeitsdokument; dieses Pflichtenheft beschreibt nur die Anf
 - [ ] Tore mit Spielminute werden gespeichert
 - [ ] Ein Spiel bleibt nicht „live", wenn die Quelle nichts Neues liefert (Statusableitung, 4.1)
 - [ ] Netzwerkfehler und Zeitüberschreitungen werden protokolliert und beim nächsten Lauf nachgeholt
+
+### 9.1 Manuelle Ergebniskorrektur
+
+Das Ergebnis eines Spiels muss im Backend manuell korrigierbar sein. Normalfall bleibt die
+Korrektur bei der Datenquelle; die manuelle Korrektur deckt den Fall ab, dass dort nichts passiert.
+
+- [ ] Backend-Funktion am Spiel: Halbzeit- und Endstand sowie Status setzen, mit Pflichtfeld
+      „Grund"; Berechtigung nur für Admins
+- [ ] Eine manuelle Korrektur wird als solche gekennzeichnet (Kennzeichen, Zeitpunkt, Benutzer,
+      Grund, vorheriger Wert) und **vom Ergebnisabgleich nicht überschrieben**
+- [ ] Weicht die Datenquelle später von einem manuell korrigierten Ergebnis ab, wird das
+      protokolliert und im Backend am Spiel angezeigt, aber nichts überschrieben
+- [ ] „Korrektur aufheben" stellt den Stand der Datenquelle beim nächsten Abgleich wieder her
+- [ ] Ranglisten, Tabellen und Trends verwenden sofort das korrigierte Ergebnis (gleiche
+      Berechnung wie bei Quellergebnissen, kein Sonderpfad); bereits versandte Ranglisten-Mails
+      werden nicht erneut verschickt (5c)
+- [ ] Tipps bleiben unverändert; nur die Punkte folgen dem korrigierten Ergebnis
+- [ ] Test: korrigiertes Ergebnis → Punkte neu; Abgleich danach ändert das Spiel nicht;
+      nach Aufheben wird der Quellwert übernommen
 
 ---
 
