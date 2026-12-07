@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+namespace Cgoit\TippspielBundle\Controller\ContentElement;
+
+use Cgoit\TippspielBundle\Bonus\BonusPredictionService;
+use Cgoit\TippspielBundle\Prediction\PredictionService;
+use Contao\ContentModel;
+use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
+use Contao\CoreBundle\Twig\FragmentTemplate;
+use Contao\FrontendUser;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+
+/**
+ * Bonusfragen: Tippabgabe bis zum Ende der Frage, danach die Antworten der Mitspieler und die Bonus-Rangliste.
+ */
+#[AsContentElement(category: 'tippspiel')]
+class TippspielBonusController extends AbstractContentElementController
+{
+    public function __construct(
+        private readonly BonusPredictionService $bonus,
+        private readonly PredictionService $predictions,
+    ) {
+    }
+
+    protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
+    {
+        $user = $this->getUser();
+        $season = $this->predictions->season((int) $model->tippspielSeason);
+
+        $template->set('login_required', !$user instanceof FrontendUser);
+        $template->set('no_season', false === $season);
+
+        if (!$user instanceof FrontendUser || false === $season) {
+            return $template->getResponse();
+        }
+
+        $seasonId = (int) $season['id'];
+        $session = $request->getSession();
+        $flashBag = $session instanceof FlashBagAwareSessionInterface ? $session->getFlashBag() : null;
+
+        if ($request->isMethod('POST')) {
+            $result = $this->bonus->save($seasonId, (int) $user->id, $request->request->all('bonus'));
+            $flashBag?->set('tippspiel_bonus', [$result['saved'] + $result['deleted'], $result['rejected']]);
+
+            return new RedirectResponse($request->getUri());
+        }
+
+        $flash = $flashBag?->get('tippspiel_bonus') ?? [];
+
+        $template->set('questions', $this->bonus->questions($seasonId, (int) $user->id));
+        $template->set('clubs', $this->bonus->clubs($seasonId));
+        $template->set('overview', $this->bonus->overview($seasonId, (int) $user->id));
+        $template->set('changed', $flash[0] ?? null);
+        $template->set('rejected', $flash[1] ?? []);
+
+        return $template->getResponse();
+    }
+}

@@ -83,4 +83,11 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'trend_first_loss_after' => 'first defeat after %d games',
     'trend_first_point_after' => 'first point after %d defeats',
     'trend_first_drop_after' => 'first dropped point after %d wins',
+    'bonus_worth' => 'A hit is worth %d points right now.',
+    'bonus_answer_n' => 'Answer %d',
+    'bonus_hidden' => 'Other players\' answers become visible once the matchday of the question has begun.',
+    'bonus_ranking' => 'Bonus ranking',
+    'bonus_reject_closed' => 'Deadline passed.',
+    'bonus_reject_invalid' => 'Invalid answer.',
+    'bonus_reject_duplicate' => 'Each answer may appear only once.',
 ];

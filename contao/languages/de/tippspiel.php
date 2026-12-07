@@ -83,4 +83,11 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'trend_first_loss_after' => 'erste Niederlage nach %d Spielen',
     'trend_first_point_after' => 'erster Punktgewinn nach %d Niederlagen',
     'trend_first_drop_after' => 'erster Punktverlust nach %d Siegen',
+    'bonus_worth' => 'Ein Treffer bringt jetzt %d Punkte.',
+    'bonus_answer_n' => 'Antwort %d',
+    'bonus_hidden' => 'Die Antworten der anderen sind ab Beginn des Verrechnungsspieltags sichtbar.',
+    'bonus_ranking' => 'Bonus-Rangliste',
+    'bonus_reject_closed' => 'Tippschluss vorbei.',
+    'bonus_reject_invalid' => 'Ungültige Antwort.',
+    'bonus_reject_duplicate' => 'Jede Antwort darf nur einmal vorkommen.',
 ];

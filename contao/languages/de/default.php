@@ -19,6 +19,7 @@ $GLOBALS['TL_LANG']['CTE']['tippspiel'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['CTE']['tippspiel_predictions'] = ['Tippabgabe', 'Spieltagsansicht, in der das angemeldete Mitglied seine Tipps abgibt'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_matchday_ranking'] = ['Spieltagsrangliste', 'Punkte und Tipps aller Mitglieder je Spieltag'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_season_ranking'] = ['Saisonrangliste', 'Gesamtwertung der Saison mit Stichtag'];
+$GLOBALS['TL_LANG']['CTE']['tippspiel_bonus'] = ['Bonusfragen', 'Tippabgabe, Antworten der Mitspieler und Bonus-Rangliste'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_table'] = ['Ligatabelle', 'Tabelle der Saison, berechnet aus den Ergebnissen'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_schedule'] = ['Spielplan', 'Spiele und Ergebnisse eines Spieltags'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_members'] = ['Tipperübersicht', 'Alle Tipper mit Meistersternen, Mitglied seit und Saisons'];

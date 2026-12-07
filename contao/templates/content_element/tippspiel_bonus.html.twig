@@ -1,0 +1,68 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        {% if changed %}<p class="tippspiel-notice" role="status">{{ 'tippspiel.saved'|trans }}</p>{% endif %}
+
+        <form method="post" class="tippspiel-bonus">
+            <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+            {% for q in questions %}
+                <fieldset class="{{ q.open ? 'open' : 'closed' }}">
+                    <legend>{{ q.title }}</legend>
+                    {% if rejected[q.id] is defined %}<p class="tippspiel-error" role="alert">{{ ('tippspiel.bonus_reject_' ~ rejected[q.id])|trans }}</p>{% endif %}
+                    {% if q.open %}
+                        <p>{{ 'tippspiel.bonus_worth'|trans([q.worth]) }}</p>
+                    {% endif %}
+                    {% for pos in 1..q.answers %}
+                        {% set a = q.own[pos] ?? null %}
+                        {% if q.open %}
+                            {% if q.type == 'club' %}
+                                <select name="bonus[{{ q.id }}][{{ pos }}]" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}">
+                                    <option value="">&ndash;</option>
+                                    {% for id, name in clubs %}<option value="{{ id }}"{{ a and a.club == id ? ' selected' }}>{{ name }}</option>{% endfor %}
+                                </select>
+                            {% else %}
+                                <input type="text" maxlength="255" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}">
+                            {% endif %}
+                        {% else %}
+                            <span>{% if a %}{{ a.club > 0 ? clubs[a.club]|default('#' ~ a.club) : a.player }}{% else %}&ndash;{% endif %}</span>
+                        {% endif %}
+                    {% endfor %}
+                    {% if not q.open %}<p>{{ 'tippspiel.closed'|trans }}</p>{% endif %}
+                </fieldset>
+            {% endfor %}
+            <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
+        </form>
+
+        {% for q in overview.questions %}
+            <section class="tippspiel-bonus-answers">
+                <h3>{{ q.title }}</h3>
+                {% if not q.visible %}<p>{{ 'tippspiel.bonus_hidden'|trans }}</p>{% endif %}
+                <table>
+                    <tbody>
+                    {% for e in q.entries %}
+                        <tr><th scope="row">{{ e.name }}</th><td>{{ e.answers|join(', ') }}</td>{% if e.points is not null %}<td>{{ e.points }}</td>{% endif %}</tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endfor %}
+
+        {% if overview.ranking %}
+            <h3>{{ 'tippspiel.bonus_ranking'|trans }}</h3>
+            <table class="tippspiel-bonus-ranking">
+                <tbody>
+                {% for r in overview.ranking %}
+                    <tr><th scope="row">{{ r.name }}</th><td>{{ r.points }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}
