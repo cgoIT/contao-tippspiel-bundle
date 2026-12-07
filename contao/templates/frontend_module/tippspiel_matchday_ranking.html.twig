@@ -1,0 +1,61 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
+            {% if previous %}<a href="{{ base_url }}?matchday={{ previous }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([previous]) }}</a>{% endif %}
+            <strong>{{ 'tippspiel.matchday_n'|trans([matchday]) }}</strong>
+            {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
+        </nav>
+
+        {% if rows is empty %}
+            <p class="tippspiel-notice">{{ 'tippspiel.no_ranking'|trans }}</p>
+        {% else %}
+            <table class="tippspiel-ranking">
+                <caption class="invisible">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'tippspiel.place'|trans }}</th>
+                        <th scope="col">{{ 'tippspiel.tipper'|trans }}</th>
+                        {% for f in fixtures %}
+                            <th scope="col" title="{{ f.homeName }} – {{ f.awayName }}">
+                                {{ f.homeName }}<br>{{ f.awayName }}
+                                {% if f.finalHome is not null and f.status == 'finished' %}<br><small>{{ f.finalHome }}:{{ f.finalAway }}</small>{% endif %}
+                            </th>
+                        {% endfor %}
+                        <th scope="col">{{ 'tippspiel.bonus'|trans }}</th>
+                        <th scope="col">{{ 'tippspiel.points'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr{% if row.own %} class="own" aria-current="true"{% endif %}>
+                        <td>{{ row.place ?? '–' }}</td>
+                        <th scope="row">{{ row.name }}</th>
+                        {% for f in fixtures %}
+                            {% set cell = row.cells[f.id] %}
+                            <td>
+                                {% if cell.visible %}
+                                    {{ cell.home }}:{{ cell.away }}{% if cell.points is not null %} <small>({{ cell.points }})</small>{% endif %}
+                                {% elseif cell.hasTip %}
+                                    <span aria-label="{{ 'tippspiel.hidden_tip'|trans }}">●</span>
+                                {% else %}
+                                    –
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                        <td>{{ row.bonus ?: '' }}</td>
+                        <td><strong>{{ row.points }}</strong></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}

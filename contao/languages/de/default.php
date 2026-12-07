@@ -17,3 +17,4 @@ $GLOBALS['TL_LANG']['ERR']['tippspielSameClub'] = 'Heim- und Gastverein dürfen 
 $GLOBALS['TL_LANG']['ERR']['tippspielFinishedWithoutResult'] = 'Ein beendetes Spiel braucht ein Endergebnis.';
 $GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['FMD']['tippspiel_predictions'] = ['Tippabgabe', 'Spieltagsansicht, in der das angemeldete Mitglied seine Tipps abgibt'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_matchday_ranking'] = ['Spieltagsrangliste', 'Punkte und Tipps aller Mitglieder je Spieltag'];

@@ -26,3 +26,4 @@ $GLOBALS['TL_LANG']['ERR']['tippspielSameClub'] = 'The home and away club must n
 $GLOBALS['TL_LANG']['ERR']['tippspielFinishedWithoutResult'] = 'A finished fixture needs a final result.';
 $GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Prediction game';
 $GLOBALS['TL_LANG']['FMD']['tippspiel_predictions'] = ['Predictions', 'Matchday view where the logged-in member submits predictions'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_matchday_ranking'] = ['Matchday ranking', 'Points and predictions of all members per matchday'];

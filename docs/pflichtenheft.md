@@ -540,9 +540,9 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird;
       setzt den Spielplan-Import aus P1.9 voraus (Vereine und Spiele kommen aus der Datenquelle)
 - [x] **P1.4 Regressionstest** (8.1) — Stufe 1 (Referenzergebnisse) Abweichung 0 über 17 Saisons; Stufe 2 (Quellergebnisse) nur dort abweichend, wo sich Ergebnisse unterscheiden; Ranglistenplätze folgen mit P1.6/P1.7; Bonusfragen mit 5a
-- [ ] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
+- [x] **P1.5 Tippabgabe** — Frontend-Modul, an `tl_member` gebunden; Abgabeschluss serverseitig
       erzwungen (Anstoß abzüglich Vorlauf)
-- [ ] **P1.6 Spieltagsrangliste** — Punkte je Spiel, Summe, Platz; fremde Tipps erst nach Tippschluss
+- [x] **P1.6 Spieltagsrangliste** — Punkte je Spiel, Summe, Platz; fremde Tipps erst nach Tippschluss (Plätze gegen alle Altranglisten geprüft, Abweichung 0; Mitglieder ohne gewerteten Tipp stehen ohne Platz am Ende)
       als **Tippübersicht-Matrix** (Tipper × Spiele): je Zelle Tipp und Punkte, Summenspalte, Platz.
       Fremde Tipps erst nach Tippschluss, eigene immer. Die **eigene Zeile** ist hervorgehoben,
       **exakte Ergebnistipps** ebenfalls. Punkte gelten zum aktuellen Spielstand, bei laufenden

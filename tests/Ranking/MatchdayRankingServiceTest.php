@@ -1,0 +1,105 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+namespace Cgoit\TippspielBundle\Tests\Ranking;
+
+use Cgoit\TippspielBundle\Ranking\MatchdayRankingService;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\DriverManager;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Clock\MockClock;
+
+class MatchdayRankingServiceTest extends TestCase
+{
+    private const KICKOFF = 1_800_000_000;
+
+    private Connection $db;
+
+    /**
+     * @var array<string, mixed>
+     */
+    private array $season = [
+        'id' => 1,
+        'closingLeadMinutes' => 5,
+        'scoringMode' => 'goal_deviation',
+        'maxPoints' => 10,
+        'pointsPerDeviation' => 1,
+        'minPoints' => 1,
+        'exactBonus' => 2,
+        'classicExactPoints' => 4,
+        'classicDifferencePoints' => 3,
+        'classicTendencyPoints' => 2,
+        'bonusActive' => 0,
+        'bonusPoints' => 10,
+        'bonusRequiredHits' => 9,
+        'bonusMinimumAccuracy' => 1,
+    ];
+
+    protected function setUp(): void
+    {
+        $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+
+        foreach ([
+            'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT)',
+            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)',
+            'CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER)',
+            'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT)',
+        ] as $sql) {
+            $this->db->executeStatement($sql);
+        }
+
+        $this->db->insert('tl_tippspiel_club', ['id' => 1, 'name' => 'A']);
+        $this->db->insert('tl_tippspiel_club', ['id' => 2, 'name' => 'B']);
+
+        // Spiel 10 beendet 2:0, Spiel 11 noch nicht angestoßen
+        $this->db->insert('tl_tippspiel_fixture', ['id' => 10, 'pid' => 1, 'matchday' => 1, 'kickoff' => self::KICKOFF - 7200, 'homeClub' => 1, 'awayClub' => 2, 'status' => 'finished', 'finalHome' => 2, 'finalAway' => 0]);
+        $this->db->insert('tl_tippspiel_fixture', ['id' => 11, 'pid' => 1, 'matchday' => 1, 'kickoff' => self::KICKOFF + 7200, 'homeClub' => 2, 'awayClub' => 1, 'status' => 'scheduled']);
+
+        foreach ([[7, 'anna'], [8, 'bernd'], [9, 'carla']] as [$id, $name]) {
+            $this->db->insert('tl_member', ['id' => $id, 'username' => $name]);
+        }
+
+        $tips = [[7, 10, 2, 0], [7, 11, 1, 1], [8, 10, 1, 0], [8, 11, 0, 3], [9, 11, 0, 0]];
+
+        foreach ($tips as [$member, $fixture, $home, $away]) {
+            $this->db->insert('tl_tippspiel_prediction', ['member' => $member, 'fixture' => $fixture, 'goalsHome' => $home, 'goalsAway' => $away]);
+        }
+    }
+
+    private function service(): MatchdayRankingService
+    {
+        return new MatchdayRankingService($this->db, new MockClock('@'.self::KICKOFF));
+    }
+
+    public function testRanksByPointsAndHidesOpenForeignTips(): void
+    {
+        $data = $this->service()->build($this->season, 1, 8);
+        $rows = array_column($data['rows'], null, 'member');
+
+        $this->assertSame([7, 8, 9], array_column($data['rows'], 'member'));
+        $this->assertSame([12, 9], [$rows[7]['points'], $rows[8]['points']]);
+        $this->assertSame([1, 2, null], [$rows[7]['place'], $rows[8]['place'], $rows[9]['place']]);
+
+        // Spiel 10 ist angestoßen: Tipps sichtbar; Spiel 11 ist offen: nur eigene Tipps sichtbar
+        $this->assertTrue($rows[7]['cells'][10]['visible']);
+        $this->assertFalse($rows[7]['cells'][11]['visible']);
+        $this->assertTrue($rows[8]['cells'][11]['visible']);
+        $this->assertNull($rows[7]['cells'][11]['home']);
+        $this->assertSame(12, $rows[7]['cells'][10]['points']);
+    }
+
+    public function testDefaultMatchday(): void
+    {
+        $this->assertSame(1, $this->service()->defaultMatchday(1));
+        $this->assertSame(1, $this->service()->defaultMatchday(99));
+    }
+}
