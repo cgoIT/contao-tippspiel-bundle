@@ -1,0 +1,56 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% elseif rows is empty %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_table'|trans }}</p>
+    {% else %}
+        {% if live %}
+            <p class="tippspiel-notice tippspiel-live" role="status">{{ 'tippspiel.live_table_notice'|trans }}</p>
+        {% endif %}
+
+        <table class="tippspiel-table">
+            <caption>{{ 'tippspiel.table_after'|trans([selected]) }}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'tippspiel.place'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.club'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.played_long'|trans }}">{{ 'tippspiel.played'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.won_long'|trans }}">{{ 'tippspiel.won'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.drawn_long'|trans }}">{{ 'tippspiel.drawn'|trans }}</th>
+                    <th scope="col" title="{{ 'tippspiel.lost_long'|trans }}">{{ 'tippspiel.lost'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.goals'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.difference'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.points_short'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+                <tr{% if row.live %} class="live"{% endif %}>
+                    <td>{{ row.place }}.</td>
+                    <th scope="row">{{ row.name }}{% if row.live %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}</th>
+                    <td>{{ row.played }}</td>
+                    <td>{{ row.won }}</td>
+                    <td>{{ row.drawn }}</td>
+                    <td>{{ row.lost }}</td>
+                    <td>{{ row.goalsFor }}:{{ row.goalsAgainst }}</td>
+                    <td>{{ row.difference > 0 ? '+' ~ row.difference : row.difference }}</td>
+                    <td><strong>{{ row.points }}</strong>{% if row.adjustment %} <small title="{{ 'tippspiel.adjustment'|trans }}">({{ row.adjustment > 0 ? '+' ~ row.adjustment : row.adjustment }})</small>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.cutoff'|trans }}">
+            <strong>{{ 'tippspiel.cutoff'|trans }}</strong>
+            <ul>
+            {% for day in matchdays %}
+                <li>{% if day == selected %}<strong aria-current="true">{{ day }}</strong>{% else %}<a href="{{ base_url }}?matchday={{ day }}">{{ day }}</a>{% endif %}</li>
+            {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
+{% endblock %}

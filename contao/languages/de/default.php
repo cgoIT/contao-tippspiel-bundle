@@ -19,3 +19,5 @@ $GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['FMD']['tippspiel_predictions'] = ['Tippabgabe', 'Spieltagsansicht, in der das angemeldete Mitglied seine Tipps abgibt'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_matchday_ranking'] = ['Spieltagsrangliste', 'Punkte und Tipps aller Mitglieder je Spieltag'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_season_ranking'] = ['Saisonrangliste', 'Gesamtwertung der Saison mit Stichtag'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_table'] = ['Ligatabelle', 'Tabelle der Saison, berechnet aus den Ergebnissen'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_schedule'] = ['Spielplan', 'Spiele und Ergebnisse eines Spieltags'];

@@ -28,3 +28,5 @@ $GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Prediction game';
 $GLOBALS['TL_LANG']['FMD']['tippspiel_predictions'] = ['Predictions', 'Matchday view where the logged-in member submits predictions'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_matchday_ranking'] = ['Matchday ranking', 'Points and predictions of all members per matchday'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_season_ranking'] = ['Season ranking', 'Overall standings of the season with cut-off'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_table'] = ['League table', 'Table of the season calculated from the results'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_schedule'] = ['Schedule', 'Matches and results of a matchday'];

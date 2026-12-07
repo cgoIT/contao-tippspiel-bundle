@@ -548,7 +548,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
       **exakte Ergebnistipps** ebenfalls. Punkte gelten zum aktuellen Spielstand, bei laufenden
       Spielen als vorläufig gekennzeichnet (Live-Berechnung gemeinsam mit P1.7)
 - [x] **P1.7 Saisonrangliste** — laufende Tabelle, vorläufiger Live-Stand getrennt ausgewiesen. Spalten Platz mit Vorplatz und Trend, Tipps, E (exakt), T (Tendenz inkl. Differenz), X (Spieltagsbonus), B (Bonusfragen, mit P2.2), Punkte, + (Punkte des letzten Spieltags); Stichtag je Spieltag wählbar; Summenzeile und Legende. Plätze gegen alle Altranglisten geprüft (das Altsystem blendet einzelne Mitglieder in einzelnen Saisons aus, davon ausgenommen). Hinrunde/Rückrunde, Bonus-Rangliste und ewige Rangliste folgen (P3.1, P3.2, P2.2); Meistersterne mit P1.13
-- [ ] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet,
+- [x] **P1.8 Spielplan + Ligatabelle** — Spieltagsnavigation, Tabelle aus Ergebnissen berechnet, (Tabelle gegen die Altsystem-Tabellen aller 12 Spieltage der Saison 2026/27 geprüft, Abweichung 0)
       Korrekturen berücksichtigt
 - [ ] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
       Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)

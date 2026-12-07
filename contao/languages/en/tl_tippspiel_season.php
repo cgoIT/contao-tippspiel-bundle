@@ -62,3 +62,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['show'] = ['Details', 'Details of sea
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['importFixtures'] = ['Import schedule', 'Load schedule and results of season ID %s from the data source'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusActive'] = ['Matchday bonus active', 'Extra points when enough predictions of a matchday are hits.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['rules_legend'] = 'More rules';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['adjustments'] = ['Points adjustments', 'Points adjustments of the league table'];

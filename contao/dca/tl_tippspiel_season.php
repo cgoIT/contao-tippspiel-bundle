@@ -35,7 +35,7 @@ $int = static fn (int $default, string $class = 'w25', int|null $sqlDefault = nu
 $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
-        'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club'],
+        'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club', 'tl_tippspiel_adjustment'],
         'switchToEdit' => true,
         'enableVersioning' => true,
         'sql' => [
@@ -60,6 +60,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'edit',
             'children' => ['href' => 'table=tl_tippspiel_fixture', 'icon' => 'children.svg', 'primary' => true],
             'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'group.svg', 'primary' => true],
+            'adjustments' => ['href' => 'table=tl_tippspiel_adjustment', 'icon' => 'edit.svg'],
             'importFixtures' => ['icon' => 'sync.svg'],
             'copy',
             'delete',

@@ -13,6 +13,8 @@ declare(strict_types=1);
 $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'] = '{title_legend},name,headline,type;{tippspiel_legend},tippspielSeason;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
 $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_matchday_ranking'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
 $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_season_ranking'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
+$GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_table'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
+$GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_schedule'] = $GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_predictions'];
 
 $GLOBALS['TL_DCA']['tl_module']['fields']['tippspielSeason'] = [
     'inputType' => 'select',

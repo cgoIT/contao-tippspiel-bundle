@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Ranking;
 
+use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use Doctrine\DBAL\Connection;
 
@@ -22,6 +23,7 @@ class SeasonRankingService
 {
     public function __construct(
         private readonly Connection $db,
+        private readonly LiveScoreProvider $liveScores,
         private readonly MatchdayScorer $scorer = new MatchdayScorer(),
         private readonly RankingBuilder $builder = new RankingBuilder(),
         private readonly RankingAggregator $aggregator = new RankingAggregator(),
@@ -57,7 +59,7 @@ class SeasonRankingService
                 $final[$matchday][$id] = $combined[$matchday][$id] = new Scoreline((int) $fixture['finalHome'], (int) $fixture['finalAway']);
                 $lastMatchday = max($lastMatchday, $matchday);
             } elseif ('live' === $fixture['status']) {
-                $combined[$matchday][$id] = $this->liveScore($id);
+                $combined[$matchday][$id] = $this->liveScores->score($id);
                 $lastMatchday = max($lastMatchday, $matchday);
                 $live = true;
             }
@@ -145,13 +147,6 @@ class SeasonRankingService
         }
 
         return $rows;
-    }
-
-    private function liveScore(int $fixtureId): Scoreline
-    {
-        $goal = $this->db->fetchAssociative('SELECT scoreHome, scoreAway FROM tl_tippspiel_goal WHERE pid = ? ORDER BY minute DESC, id DESC LIMIT 1', [$fixtureId]);
-
-        return false === $goal ? new Scoreline(0, 0) : new Scoreline((int) $goal['scoreHome'], (int) $goal['scoreAway']);
     }
 
     /**

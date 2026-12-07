@@ -1,0 +1,43 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% else %}
+        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
+            {% if previous %}<a href="{{ base_url }}?matchday={{ previous }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([previous]) }}</a>{% endif %}
+            <strong>{{ 'tippspiel.matchday_n'|trans([matchday]) }}</strong>
+            {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
+        </nav>
+
+        <table class="tippspiel-schedule">
+            <caption class="invisible">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'tippspiel.kickoff'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.match'|trans }}</th>
+                    <th scope="col">{{ 'tippspiel.result'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for f in fixtures %}
+                <tr{% if f.isLive %} class="live"{% endif %}>
+                    <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
+                    <th scope="row">{{ f.homeName }} &ndash; {{ f.awayName }}</th>
+                    <td>
+                        {% if f.isFinished or f.isLive %}
+                            <strong>{{ f.finalHome }}:{{ f.finalAway }}</strong>
+                            {% if f.isLive %}<small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}
+                            {% if f.halftimeHome is not null %}<small>({{ f.halftimeHome }}:{{ f.halftimeAway }})</small>{% endif %}
+                        {% else %}
+                            –
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

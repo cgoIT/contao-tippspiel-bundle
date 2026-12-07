@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Tests\Regression;
 
+use Cgoit\TippspielBundle\League\LeagueTable;
 use Cgoit\TippspielBundle\Ranking\MatchdayScorer;
 use Cgoit\TippspielBundle\Ranking\RankingAggregator;
 use Cgoit\TippspielBundle\Ranking\RankingBuilder;
@@ -137,6 +138,53 @@ final class PointsRegressionTest extends TestCase
             foreach ($rows as $row) {
                 if (($places[$row->stats->memberId] ?? 0) !== $row->place) {
                     $diffs[] = \sprintf('%d/%d: Saisonplatz erwartet %d, berechnet %d', $matchday, $row->stats->memberId, $places[$row->stats->memberId] ?? 0, $row->place);
+                }
+            }
+        }
+
+        $this->assertSame([], $diffs, 'Abweichungen: '.implode('; ', \array_slice($diffs, 0, 10)));
+    }
+
+    public function testLeagueTableMatchesReference(): void
+    {
+        $dir = self::dataDir();
+
+        if (!is_file($dir.'/tables.csv')) {
+            $this->markTestSkipped('Datensatz enthält keine Referenztabellen.');
+        }
+
+        $rows = self::csv($dir.'/tables.csv');
+        $diffs = [];
+
+        foreach (array_unique(array_column($rows, 'season')) as $season) {
+            $clubs = $results = [];
+
+            foreach (self::csv($dir.'/fixtures.csv') as $fx) {
+                if ($fx['season'] === $season && '' !== $fx['home']) {
+                    $clubs[(int) $fx['homeTeam']] = $clubs[(int) $fx['awayTeam']] = true;
+                    $results[(int) $fx['matchday']][] = [(int) $fx['homeTeam'], (int) $fx['awayTeam'], new Scoreline((int) $fx['home'], (int) $fx['away'])];
+                }
+            }
+
+            ksort($results);
+
+            $played = [];
+
+            foreach ($results as $matchday => $day) {
+                $played = array_merge($played, $day);
+                $table = (new LeagueTable())->build(array_keys($clubs), $played, []);
+
+                foreach ($table as $row) {
+                    foreach ($rows as $exp) {
+                        if ($exp['season'] === $season && (int) $exp['matchday'] === $matchday && (int) $exp['team'] === $row->clubId) {
+                            $actual = [$row->place, $row->played, $row->won, $row->drawn, $row->lost, $row->goalsFor, $row->goalsAgainst, $row->points];
+                            $expected = array_map('intval', [$exp['place'], $exp['played'], $exp['won'], $exp['drawn'], $exp['lost'], $exp['goalsFor'], $exp['goalsAgainst'], $exp['points']]);
+
+                            if ($actual !== $expected) {
+                                $diffs[] = \sprintf('%s/%d/Verein %d: erwartet %s, berechnet %s', $season, $matchday, $row->clubId, implode(',', $expected), implode(',', $actual));
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -62,3 +62,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['show'] = ['Details', 'Details der Sa
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['importFixtures'] = ['Spielplan importieren', 'Spielplan und Ergebnisse der Saison ID %s von der Datenquelle laden'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['bonusActive'] = ['Spieltagsbonus aktiv', 'Zusatzpunkte, wenn genug Tipps eines Spieltags Treffer sind.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['rules_legend'] = 'Weitere Regeln';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['adjustments'] = ['Punktkorrekturen', 'Punktkorrekturen der Ligatabelle'];

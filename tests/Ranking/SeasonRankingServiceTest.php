@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Tests\Ranking;
 
+use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -71,7 +72,7 @@ class SeasonRankingServiceTest extends TestCase
 
     public function testRankingWithTrendLastMatchdayAndLivePart(): void
     {
-        $data = (new SeasonRankingService($this->db))->build($this->season, 7);
+        $data = (new SeasonRankingService($this->db, new LiveScoreProvider($this->db)))->build($this->season, 7);
         $rows = array_column($data['rows'], null, 'name');
 
         $this->assertSame(2, $data['lastMatchday']);
@@ -92,12 +93,12 @@ class SeasonRankingServiceTest extends TestCase
 
     public function testCutoffShowsStandingAfterMatchday(): void
     {
-        $data = (new SeasonRankingService($this->db))->build($this->season, 7, 1);
+        $data = (new SeasonRankingService($this->db, new LiveScoreProvider($this->db)))->build($this->season, 7, 1);
         $rows = array_column($data['rows'], null, 'name');
 
         $this->assertFalse($data['live']);
         $this->assertSame([12, 9, 1], [$rows['anna']['points'], $rows['bernd']['points'], $rows['anna']['place']]);
         $this->assertNull($rows['anna']['previousPlace']);
-        $this->assertSame([1, 2], (new SeasonRankingService($this->db))->ratedMatchdays(1));
+        $this->assertSame([1, 2], (new SeasonRankingService($this->db, new LiveScoreProvider($this->db)))->ratedMatchdays(1));
     }
 }

@@ -60,15 +60,6 @@ class TippspielSeasonRankingController extends AbstractFrontendModuleController
         $template->set('matchdays', $rated);
         $template->set('selected', $cutoff ?? ($rated[\count($rated) - 1] ?? 0));
         $template->set('base_url', strtok($request->getUri(), '?'));
-        $template->set('totals', [
-            'tips' => array_sum(array_column($data['rows'], 'tips')),
-            'exact' => array_sum(array_column($data['rows'], 'exact')),
-            'other' => array_sum(array_column($data['rows'], 'other')),
-            'matchdayBonus' => array_sum(array_column($data['rows'], 'matchdayBonus')),
-            'questions' => array_sum(array_column($data['rows'], 'questions')),
-            'points' => array_sum(array_column($data['rows'], 'points')),
-            'last' => array_sum(array_column($data['rows'], 'last')),
-        ]);
 
         return $template->getResponse();
     }
