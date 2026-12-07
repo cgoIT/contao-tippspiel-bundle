@@ -239,6 +239,24 @@ berücksichtigt.
 
 ---
 
+### 5.7 Gleichstand in Ranglisten
+
+Maßgeblich ist die Reihenfolge, in der die Altrangliste jahrelang entschieden hat (an 9542 gespeicherten
+Ranglistenzeilen geprüft, Abweichung 0). Bei gleicher Punktzahl entscheidet in dieser Reihenfolge:
+
+1. mehr Punkte
+2. **weniger abgegebene Tipps** (gleiche Punkte mit weniger Tipps ist besser)
+3. mehr Punkte aus dem Spieltagsbonus
+4. mehr Punkte aus Bonusfragen
+5. mehr Ergebnistipps
+6. mehr Differenztipps
+7. mehr Tendenztipps
+
+Ein gemeinsamer Platz entsteht nur, wenn **alle** Kriterien gleich sind (dann nächster Platz entsprechend
+übersprungen). Das gilt für Spieltags-, Saison- und ewige Rangliste.
+
+- [ ] Test: Reihenfolge und Plätze der gespeicherten Altranglisten werden reproduziert (mit P1.6/P1.7)
+
 ## 5a. Bonusfragen — Punkte nach Abgabezeitpunkt
 
 Für die erreichbare Punktzahl ist der **Abgabezeitpunkt** maßgebend. Wer früh tippt und den
@@ -531,11 +549,14 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
 - [ ] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb
-- [ ] **P1.13 Meistersterne** — Der Admin legt am Saisonende den Meister fest (Backend an der Saison,
-      Mitglied, bei Punktgleichheit auch mehrere). Die ewige Rangliste zeigt je gewonnener Saison einen
-      Stern am Namen: **golden für die zuletzt abgeschlossene Saison, silbern für alle früheren**.
-      Altbestand wird übernommen. Abgeschlossene Saisons werden nachträglich nicht neu bewertet
-      (Altergebnisse des Altbestands gelten unverändert).
+- [ ] **P1.13 Meistersterne** — Der Admin legt am Saisonende den oder die Meister fest (Backend an der
+      Saison, Mitglieder mehrfach wählbar; Vorschlag aus der Abschlussrangliste nach 5.7, ein gemeinsamer
+      Platz 1 ergibt mehrere Meister). Je gewonnener Saison ein Stern am Namen: **golden für die zuletzt
+      abgeschlossene Saison, silbern für alle früheren**. Anzeige in der **ewigen Rangliste** und in der
+      **Tipperübersicht** (P1.14). Altbestand (Meister vergangener Saisons) wird übernommen.
+      Abgeschlossene Saisons werden nachträglich nicht neu bewertet (Altergebnisse gelten unverändert).
+- [ ] **P1.14 Tipperübersicht** — Liste aller Tipper mit Meistersternen (und weiteren Eckdaten wie
+      Mitglied seit, Saisons, Titel); Umfang vor dem Bau abstimmen
 
 ### Phase 2 — Vollbetrieb
 
