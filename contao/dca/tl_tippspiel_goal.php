@@ -38,35 +38,35 @@ $GLOBALS['TL_DCA']['tl_tippspiel_goal'] = [
         'default' => '{goal_legend},minute,scoreHome,scoreAway,scorer,scoringSide;{flags_legend},penalty,ownGoal,overtime;{source_legend},externalId',
     ],
     'fields' => [
-        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
+        'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
         'pid' => [
             'foreignKey' => 'tl_tippspiel_fixture.id',
             'relation' => ['type' => 'belongsTo', 'load' => 'lazy'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
-        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         // Die Datenquelle liefert die Minute nicht immer
         'minute' => [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'tl_class' => 'w25'],
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
-            'sql' => 'smallint(5) unsigned NULL default NULL',
+            'sql' => ['type' => 'smallint', 'unsigned' => true, 'notnull' => false],
         ],
         // Zwischenstand nach diesem Tor
         'scoreHome' => [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'mandatory' => true, 'tl_class' => 'w25'],
-            'sql' => 'smallint(5) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 0],
         ],
         'scoreAway' => [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'mandatory' => true, 'tl_class' => 'w25'],
-            'sql' => 'smallint(5) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 0],
         ],
         'scorer' => [
             'inputType' => 'text',
             'eval' => ['maxlength' => 255, 'tl_class' => 'w50 clr'],
-            'sql' => "varchar(255) NOT NULL default ''",
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
         // Seite, der das Tor gutgeschrieben wird (bei Eigentoren die begünstigte Seite)
         'scoringSide' => [
@@ -74,7 +74,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_goal'] = [
             'options' => ['home', 'away'],
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_goal']['sides'],
             'eval' => ['mandatory' => true, 'tl_class' => 'w25'],
-            'sql' => "varchar(4) NOT NULL default 'home'",
+            'sql' => ['type' => 'string', 'length' => 4, 'default' => 'home'],
         ],
         'penalty' => ['inputType' => 'checkbox', 'eval' => ['tl_class' => 'w25'], 'sql' => ['type' => 'boolean', 'default' => false]],
         'ownGoal' => ['inputType' => 'checkbox', 'eval' => ['tl_class' => 'w25'], 'sql' => ['type' => 'boolean', 'default' => false]],
@@ -83,7 +83,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_goal'] = [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
-            'sql' => 'int(10) unsigned NULL default NULL',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
         ],
     ],
 ];

@@ -38,19 +38,19 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season_club'] = [
         'default' => 'club',
     ],
     'fields' => [
-        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
+        'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
         'pid' => [
             'foreignKey' => 'tl_tippspiel_season.title',
             'relation' => ['type' => 'belongsTo', 'load' => 'lazy'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
-        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'club' => [
             'inputType' => 'select',
             'foreignKey' => 'tl_tippspiel_club.name',
             'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
             'eval' => ['mandatory' => true, 'includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
     ],
 ];

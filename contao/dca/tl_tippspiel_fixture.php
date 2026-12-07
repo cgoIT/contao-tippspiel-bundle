@@ -19,7 +19,7 @@ $score = static fn (): array => [
     'inputType' => 'text',
     'eval' => ['rgxp' => 'natural', 'tl_class' => 'w25'],
     'save_callback' => [static fn ($v) => '' === $v ? null : $v],
-    'sql' => 'smallint(5) unsigned NULL default NULL',
+    'sql' => ['type' => 'smallint', 'unsigned' => true, 'notnull' => false],
 ];
 
 $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
@@ -56,20 +56,20 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
             .'{source_legend},externalId',
     ],
     'fields' => [
-        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
+        'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
         'pid' => [
             'foreignKey' => 'tl_tippspiel_season.title',
             'relation' => ['type' => 'belongsTo', 'load' => 'lazy'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
-        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'matchday' => [
             'inputType' => 'text',
             'default' => 1,
             'filter' => true,
             'sorting' => true,
             'eval' => ['rgxp' => 'natural', 'mandatory' => true, 'tl_class' => 'w25'],
-            'sql' => 'smallint(5) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 0],
         ],
         // Anstoß als Zeitstempel (UTC), die Anzeige übernimmt Contao in der Zeitzone der Installation
         'kickoff' => [
@@ -77,21 +77,21 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
             'default' => time(),
             'sorting' => true,
             'eval' => ['rgxp' => 'datim', 'mandatory' => true, 'datepicker' => true, 'tl_class' => 'w50 wizard'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
         'homeClub' => [
             'inputType' => 'select',
             'foreignKey' => 'tl_tippspiel_club.name',
             'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
             'eval' => ['mandatory' => true, 'includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
         'awayClub' => [
             'inputType' => 'select',
             'foreignKey' => 'tl_tippspiel_club.name',
             'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
             'eval' => ['mandatory' => true, 'includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
-            'sql' => 'int(10) unsigned NOT NULL default 0',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
         'status' => [
             'inputType' => 'select',
@@ -100,7 +100,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
             'options' => array_column(FixtureStatus::cases(), 'value'),
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_fixture']['statuses'],
             'eval' => ['mandatory' => true, 'tl_class' => 'w50 clr'],
-            'sql' => "varchar(16) NOT NULL default 'scheduled'",
+            'sql' => ['type' => 'string', 'length' => 16, 'default' => 'scheduled'],
         ],
         'halftimeHome' => $score(),
         'halftimeAway' => $score(),
@@ -111,7 +111,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
-            'sql' => 'int(10) unsigned NULL default NULL',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
         ],
     ],
 ];

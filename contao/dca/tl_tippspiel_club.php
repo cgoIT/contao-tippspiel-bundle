@@ -41,29 +41,29 @@ $GLOBALS['TL_DCA']['tl_tippspiel_club'] = [
         'default' => '{club_legend},name,shortName,logoUrl;{source_legend},externalId',
     ],
     'fields' => [
-        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
-        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
+        'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'name' => [
             'inputType' => 'text',
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
-            'sql' => "varchar(255) NOT NULL default ''",
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
         'shortName' => [
             'inputType' => 'text',
             'eval' => ['maxlength' => 64, 'tl_class' => 'w50'],
-            'sql' => "varchar(64) NOT NULL default ''",
+            'sql' => ['type' => 'string', 'length' => 64, 'default' => ''],
         ],
         'logoUrl' => [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'url', 'maxlength' => 1024, 'tl_class' => 'long'],
-            'sql' => "varchar(1024) NOT NULL default ''",
+            'sql' => ['type' => 'string', 'length' => 1024, 'default' => ''],
         ],
         'externalId' => [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
-            'sql' => 'int(10) unsigned NULL default NULL',
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
         ],
     ],
 ];

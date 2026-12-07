@@ -64,19 +64,19 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             .'{tipping_legend},closingLeadMinutes',
     ],
     'fields' => [
-        'id' => ['sql' => 'int(10) unsigned NOT NULL auto_increment'],
-        'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
+        'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
+        'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'title' => [
             'inputType' => 'text',
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
-            'sql' => "varchar(255) NOT NULL default ''",
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
         // Kennung der Liga bei der Datenquelle (zum Beispiel „bl1")
         'leagueShortcut' => [
             'inputType' => 'text',
             'eval' => ['mandatory' => true, 'maxlength' => 32, 'tl_class' => 'w25'],
-            'sql' => "varchar(32) NOT NULL default ''",
+            'sql' => ['type' => 'string', 'length' => 32, 'default' => ''],
         ],
         'yearStart' => $int((int) date('Y'), 'w25', 0) + ['filter' => true],
         'yearEnd' => $int((int) date('Y') + 1, 'w25', 0),
@@ -94,7 +94,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'options' => array_column(ScoringMode::cases(), 'value'),
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_season']['scoringModes'],
             'eval' => ['mandatory' => true, 'tl_class' => 'w50'],
-            'sql' => "varchar(32) NOT NULL default 'goal_deviation'",
+            'sql' => ['type' => 'string', 'length' => 32, 'default' => 'goal_deviation'],
         ],
         'maxPoints' => $int(10),
         'pointsPerDeviation' => $int(1),
