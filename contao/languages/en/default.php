@@ -23,6 +23,7 @@ $GLOBALS['TL_LANG']['CTE']['tippspiel_bonus'] = ['Bonus predictions', 'Predictio
 $GLOBALS['TL_LANG']['CTE']['tippspiel_bonus_ranking'] = ['Bonus ranking', 'Overall bonus standings and the players\' answers per question'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_all_time_ranking'] = ['All-time ranking', 'Total of all seasons of the league'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_winners'] = ['Winners', 'Places 1 to 3 of every finished season'];
+$GLOBALS['TL_LANG']['CTE']['tippspiel_matchday_winners'] = ['Matchday winners', 'Winner of each matchday and the highest matchday win of the season'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_table'] = ['League table', 'Table of the season calculated from the results'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_schedule'] = ['Schedule', 'Matches and results of a matchday'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_members'] = ['Members', 'All players with champion stars, member since and seasons'];

@@ -1,0 +1,46 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% elseif not data.matchdays %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_winners'|trans }}</p>
+    {% else %}
+        <section class="tippspiel-highest">
+            <h3>{{ 'tippspiel.highest_matchday'|trans }}</h3>
+            <ul>
+            {% for e in data.highest.entries %}
+                <li{% if e.member == own_id %} class="own"{% endif %}>{{ 'tippspiel.highest_entry'|trans([e.name, data.highest.points, e.matchday]) }}</li>
+            {% endfor %}
+            </ul>
+        </section>
+
+        <h3>{{ 'tippspiel.matchday_wins'|trans }}</h3>
+        <table class="tippspiel-matchday-wins">
+            <thead><tr><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.wins'|trans }}</th></tr></thead>
+            <tbody>
+            {% for w in data.wins %}
+                <tr{% if w.member == own_id %} class="own"{% endif %}><th scope="row">{{ w.name }}</th><td>{{ w.count }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <h3>{{ 'tippspiel.matchday_winners'|trans }}</h3>
+        <table class="tippspiel-matchday-winners">
+            <thead><tr><th scope="col">{{ 'tippspiel.matchday'|trans }}</th><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.points'|trans }}</th></tr></thead>
+            <tbody>
+            {% for m in data.matchdays %}
+                <tr>
+                    <th scope="row">{{ m.matchday }}</th>
+                    <td>{% for w in m.winners %}{{ w.name }}{{ not loop.last ? ', ' }}{% endfor %}</td>
+                    <td>{{ m.points }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

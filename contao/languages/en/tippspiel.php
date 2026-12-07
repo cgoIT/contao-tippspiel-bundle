@@ -100,4 +100,11 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'winners' => 'Winners',
     'season' => 'Season',
     'current_long' => 'Points of the current season',
+    'no_winners' => 'No matchday has been completed yet.',
+    'highest_matchday' => 'Highest matchday win',
+    'highest_entry' => '%s with %d points on matchday %d',
+    'matchday_wins' => 'Matchday wins',
+    'wins' => 'Wins',
+    'matchday_winners' => 'Winners per matchday',
+    'matchday' => 'Matchday',
 ];

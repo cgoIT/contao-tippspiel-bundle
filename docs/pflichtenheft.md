@@ -604,7 +604,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
       Auswertung, Rangliste. Erledigt: (a), (b), (c) mit Regression (277 von 279 Saisonsummen gleich; 2 bewusste Abweichungen durch Erfassungsfehler im Altbestand), Bonuspunkte in der Saisonrangliste (je Frage ab Verrechnungsspieltag), (d) Tippabgabe, Antworten der Mitspieler (sichtbar ab Ende der Frage) und Bonus-Rangliste als Inhaltselement, Backend-Aktion „Fragen der Vorsaison übernehmen“. (f) Spielerfragen: Namensvorschläge aus den Torschützen der letzten drei Saisons, Backend-Aktion „Torschützenkönig ermitteln“ in der Lösungsliste (alle Torschützen mit den meisten Toren, Eigentore zählen nicht, Elfmeter schon; abweichende Schreibweisen wie „Harry Kane“ zu „H. Kane“ werden über Nachname und Anfangsbuchstabe zugeordnet, übrige Namen meldet die Aktion zur manuellen Lösung)
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt; offen ist das Profil (Lieblingsverein, Statistik je Mitspieler, Abo-Einstellungen aus P2.3); Umfang vor dem Bau abstimmen
-- [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison
+- [x] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison. Sieger je vollständig beendetem Spieltag (bei völligem Gleichstand mehrere), Siege je Tipper, höchster Spieltagssieg der Saison (bei Gleichstand alle); in abgeschlossenen Saisons zählt ein Spieltag auch mit einem Spiel ohne Ergebnis. Gegen alle Altsaisons geprüft. Die Geldbeträge folgen mit P2.1
 - [ ] **P2.6 Registrierung mit Freischaltung** (5e)
 
 ### Phase 3 — Historie
