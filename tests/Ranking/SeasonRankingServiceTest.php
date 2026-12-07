@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Tests\Ranking;
 
+use Cgoit\TippspielBundle\Bonus\BonusPointsService;
 use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
 use Doctrine\DBAL\Connection;
@@ -46,10 +47,15 @@ class SeasonRankingServiceTest extends TestCase
         $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
 
         foreach ([
-            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)',
+            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)',
             'CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER)',
             'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER)',
             'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT)',
+            'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY, closingLeadMinutes INTEGER)',
+            'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, active INTEGER, calcMatchday INTEGER)',
+            'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player TEXT)',
+            'CREATE TABLE tl_tippspiel_bonus_tier (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, points INTEGER, untilMatchday INTEGER, untilAt INTEGER)',
+            'CREATE TABLE tl_tippspiel_bonus_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER, question INTEGER, club INTEGER, player TEXT, submittedAt INTEGER)',
         ] as $sql) {
             $this->db->executeStatement($sql);
         }
@@ -70,9 +76,30 @@ class SeasonRankingServiceTest extends TestCase
         }
     }
 
+    private function service(): SeasonRankingService
+    {
+        return new SeasonRankingService($this->db, new LiveScoreProvider($this->db), new BonusPointsService($this->db));
+    }
+
+    public function testBonusQuestionCountsFromItsCalcMatchday(): void
+    {
+        $this->db->insert('tl_tippspiel_season', ['id' => 1, 'closingLeadMinutes' => 0]);
+        $this->db->insert('tl_tippspiel_bonus_question', ['id' => 1, 'pid' => 1, 'active' => 1, 'calcMatchday' => 2]);
+        $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => 1, 'club' => 5, 'player' => '']);
+        $this->db->insert('tl_tippspiel_bonus_tier', ['pid' => 1, 'points' => 50, 'untilAt' => 1000]);
+        $this->db->insert('tl_tippspiel_bonus_prediction', ['member' => 8, 'question' => 1, 'club' => 5, 'player' => '', 'submittedAt' => 10]);
+
+        $rows = array_column($this->service()->build($this->season, 7)['rows'], null, 'name');
+
+        // bernd 21 + 50 überholt anna (32); vor Spieltag 2 zählte die Frage noch nicht
+        $this->assertSame([71, 1, 50], [$rows['bernd']['points'], $rows['bernd']['place'], $rows['bernd']['questions']]);
+        $this->assertSame(2, $rows['bernd']['previousPlace']);
+        $this->assertSame(12, array_column($this->service()->build($this->season, 7, 1)['rows'], null, 'name')['anna']['points']);
+    }
+
     public function testRankingWithTrendLastMatchdayAndLivePart(): void
     {
-        $data = (new SeasonRankingService($this->db, new LiveScoreProvider($this->db)))->build($this->season, 7);
+        $data = $this->service()->build($this->season, 7);
         $rows = array_column($data['rows'], null, 'name');
 
         $this->assertSame(2, $data['lastMatchday']);
@@ -93,12 +120,12 @@ class SeasonRankingServiceTest extends TestCase
 
     public function testCutoffShowsStandingAfterMatchday(): void
     {
-        $data = (new SeasonRankingService($this->db, new LiveScoreProvider($this->db)))->build($this->season, 7, 1);
+        $data = $this->service()->build($this->season, 7, 1);
         $rows = array_column($data['rows'], null, 'name');
 
         $this->assertFalse($data['live']);
         $this->assertSame([12, 9, 1], [$rows['anna']['points'], $rows['bernd']['points'], $rows['anna']['place']]);
         $this->assertNull($rows['anna']['previousPlace']);
-        $this->assertSame([1, 2], (new SeasonRankingService($this->db, new LiveScoreProvider($this->db)))->ratedMatchdays(1));
+        $this->assertSame([1, 2], $this->service()->ratedMatchdays(1));
     }
 }

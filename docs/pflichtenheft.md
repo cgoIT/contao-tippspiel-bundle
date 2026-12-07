@@ -598,7 +598,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 - [ ] **P2.1 Einsätze und Gewinne** (4.3)
 - [ ] **P2.2 Bonusfragen** — Teilschritte: (a) Datenmodell + Backend, (b) Wertungskern, (c) Import Altbestand + Regression, (d) Tippabgabe, (e) Wertung in Saisonrangliste + Bonus-Rangliste, (f) Spielerfragen; Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
-      Auswertung, Rangliste
+      Auswertung, Rangliste. Erledigt: (a), (b), (c) mit Regression (277 von 279 Saisonsummen gleich; 2 bewusste Abweichungen durch Erfassungsfehler im Altbestand), Bonuspunkte in der Saisonrangliste (je Frage ab Verrechnungsspieltag)
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt; offen ist das Profil (Lieblingsverein, Statistik je Mitspieler, Abo-Einstellungen aus P2.3); Umfang vor dem Bau abstimmen
 - [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison

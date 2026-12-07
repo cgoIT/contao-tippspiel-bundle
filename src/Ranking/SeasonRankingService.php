@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Ranking;
 
+use Cgoit\TippspielBundle\Bonus\BonusPointsService;
 use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use Doctrine\DBAL\Connection;
@@ -24,6 +25,7 @@ class SeasonRankingService
     public function __construct(
         private readonly Connection $db,
         private readonly LiveScoreProvider $liveScores,
+        private readonly BonusPointsService $bonus,
         private readonly MatchdayScorer $scorer = new MatchdayScorer(),
         private readonly RankingBuilder $builder = new RankingBuilder(),
         private readonly RankingAggregator $aggregator = new RankingAggregator(),
@@ -91,8 +93,9 @@ class SeasonRankingService
             $finalByMatchday[$matchday] = $this->scorer->score($final[$matchday] ?? [], $predictions[$matchday] ?? [], $rules, $bonus)['stats'];
         }
 
-        $now = $this->rank($this->aggregator->sum($combinedByMatchday));
-        $previous = $this->rank($this->aggregator->sum(array_filter($finalByMatchday, static fn (int $matchday): bool => $matchday < $lastMatchday, ARRAY_FILTER_USE_KEY)));
+        $seasonId = (int) $season['id'];
+        $now = $this->rank($this->aggregator->sum($combinedByMatchday, $this->bonus->totals($seasonId, $lastMatchday)));
+        $previous = $this->rank($this->aggregator->sum(array_filter($finalByMatchday, static fn (int $matchday): bool => $matchday < $lastMatchday, ARRAY_FILTER_USE_KEY), $this->bonus->totals($seasonId, $lastMatchday - 1)));
 
         $lastPoints = [];
 
@@ -102,7 +105,7 @@ class SeasonRankingService
 
         $finalTotals = [];
 
-        foreach ($this->aggregator->sum($finalByMatchday) as $stats) {
+        foreach ($this->aggregator->sum($finalByMatchday, $this->bonus->totals($seasonId, $lastMatchday)) as $stats) {
             $finalTotals[$stats->memberId] = $stats->points;
         }
 
