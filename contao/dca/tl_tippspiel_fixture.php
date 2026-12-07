@@ -46,7 +46,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
         ],
         'label' => [
             'fields' => ['matchday', 'kickoff', 'homeClub', 'awayClub', 'finalHome', 'finalAway'],
-            'format' => '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]',
+            'format' => '%s '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp;·'%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp; %s '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp; %s – %s '%s. Spieltag &nbsp; %s &nbsp; %s – %s &nbsp; [%s:%s]'nbsp; [%s:%s]',
         ],
         'operations' => ['edit', 'children', 'copy', 'delete', 'show'],
     ],
@@ -65,6 +65,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
         'tstamp' => ['sql' => 'int(10) unsigned NOT NULL default 0'],
         'matchday' => [
             'inputType' => 'text',
+            'default' => 1,
             'filter' => true,
             'sorting' => true,
             'eval' => ['rgxp' => 'natural', 'mandatory' => true, 'tl_class' => 'w25'],
@@ -73,6 +74,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
         // Anstoß als Zeitstempel (UTC), die Anzeige übernimmt Contao in der Zeitzone der Installation
         'kickoff' => [
             'inputType' => 'text',
+            'default' => time(),
             'sorting' => true,
             'eval' => ['rgxp' => 'datim', 'mandatory' => true, 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql' => 'int(10) unsigned NOT NULL default 0',

@@ -512,7 +512,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 ### Phase 1 — spielbar
 
-- [ ] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
+- [x] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
       Regelwerk; Spiele von Hand anlegbar und korrigierbar
 - [x] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
 - [ ] **P1.3 Datenimport** (siehe 8.2) — früh, damit ab hier mit echten Daten entwickelt wird

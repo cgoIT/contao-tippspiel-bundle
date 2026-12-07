@@ -60,9 +60,11 @@ class DcaTest extends TestCase
     }
 
     #[DataProvider('tableProvider')]
-    public function testEveryTableHasLanguageFile(string $table): void
+    public function testEveryTableHasGermanAndEnglishLanguageFile(string $table): void
     {
-        $this->assertFileExists(__DIR__.'/../../contao/languages/de/'.$table.'.php');
+        foreach (['de', 'en'] as $language) {
+            $this->assertFileExists(__DIR__.'/../../contao/languages/'.$language.'/'.$table.'.php');
+        }
     }
 
     public function testSeasonDefaultsMatchScoringRulesDefaults(): void
