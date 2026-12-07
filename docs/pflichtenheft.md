@@ -632,6 +632,21 @@ nicht eingechecktes Arbeitsdokument; dieses Pflichtenheft beschreibt nur die Anf
 
 ---
 
+### 8.3 Passwort-Start der migrierten Mitglieder
+
+Importierte Mitglieder haben ein unbrauchbares Passwort und setzen sich vor der ersten Anmeldung
+selbst eines. Verfahren: Standard-Funktion „Passwort vergessen“ von Contao, keine eigenen
+Einmal-Links und keine Übernahme alter Passwort-Hashes.
+
+- [ ] Login-Seite enthält das Modul „Passwort vergessen“ und einen Link darauf
+- [ ] Prüfen, ob das Zurücksetzen mit Benutzername und/oder E-Mail-Adresse funktioniert
+- [ ] Mailversand auf dem Live-System geprüft (Absender, SPF/DKIM), Probelauf mit eigener Adresse
+- [ ] Rundmail am Starttag an alle aktiven Mitglieder: Hinweis auf den Umzug, Benutzername, Link zum
+      Passwort-Setzen (Versand über 5c, bis dahin manuell)
+- [ ] Abgelaufener Link: neuer Link jederzeit über die Login-Seite
+- [ ] Gesperrte Altkonten bleiben gesperrt; auf Wunsch schaltet der Admin sie frei
+- [ ] Test-Mitglied samt Testtipps vor dem Start löschen
+
 ## 9. Datenquelle
 
 **OpenLigaDB** (`api.openligadb.de`): kostenlos, ohne Schlüssel. Genutzt werden:
