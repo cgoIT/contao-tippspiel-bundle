@@ -26,3 +26,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['tiers'] = ['Punktstaffeln', 
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['solutions'] = ['Richtige Antworten', 'Richtige Antworten der Frage ID %s'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['edit'] = ['Bearbeiten', 'ID %s bearbeiten'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['delete'] = ['Löschen', 'ID %s löschen'];
+$GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['copyPrevious'] = ['Fragen der Vorsaison übernehmen', 'Fragen mit Staffeln aus der Vorsaison kopieren; Spieltage bleiben, feste Datumsangaben rücken um ein Jahr'];

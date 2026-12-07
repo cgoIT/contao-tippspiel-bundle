@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+namespace Cgoit\TippspielBundle\Controller;
+
+use Cgoit\TippspielBundle\Bonus\BonusCopyService;
+use Contao\CoreBundle\Framework\ContaoFramework;
+use Contao\Message;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+
+/**
+ * Backend-Aktion „Fragen der Vorsaison übernehmen“ in der Liste der Bonusfragen einer Saison.
+ */
+#[Route('/contao/tippspiel/saison/{id}/bonus-kopieren', name: 'cgoit_tippspiel_copy_bonus', requirements: ['id' => '\d+'], defaults: ['_scope' => 'backend'], methods: ['GET'])]
+class CopyBonusQuestionsController
+{
+    public function __construct(
+        private readonly BonusCopyService $copier,
+        private readonly RouterInterface $router,
+        private readonly ContaoFramework $framework,
+        #[Autowire(service: 'contao.csrf.token_manager')]
+        private readonly CsrfTokenManagerInterface $csrfTokenManager,
+        #[Autowire(param: 'contao.csrf_token_name')]
+        private readonly string $csrfTokenName,
+    ) {
+    }
+
+    public function __invoke(Request $request, int $id): RedirectResponse
+    {
+        if (!$this->csrfTokenManager->isTokenValid(new CsrfToken($this->csrfTokenName, (string) $request->query->get('rt')))) {
+            throw new BadRequestHttpException('Ungültiges Anfrage-Token.');
+        }
+
+        $this->framework->initialize();
+        $count = $this->copier->copyFromPrevious($id);
+
+        match (true) {
+            $count < 0 => Message::addError('Die Saison hat schon Bonusfragen; es wurde nichts übernommen.'),
+            0 === $count => Message::addError('Keine Vorsaison mit Bonusfragen gefunden.'),
+            default => Message::addConfirmation(\sprintf('%d Bonusfragen mit Staffeln übernommen; bitte Zeitpunkte prüfen.', $count)),
+        };
+
+        return new RedirectResponse($this->router->generate('contao_backend', ['do' => 'tippspiel_season', 'table' => 'tl_tippspiel_bonus_question', 'id' => $id]));
+    }
+}

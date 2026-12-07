@@ -54,4 +54,13 @@ class SeasonOperationListener
             'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
         ]));
     }
+
+    #[AsCallback('tl_tippspiel_bonus_question', 'list.global_operations.copyPrevious.button')]
+    public function copyBonusQuestions(DataContainerOperation $operation): void
+    {
+        $operation->setUrl($this->router->generate('cgoit_tippspiel_copy_bonus', [
+            'id' => (int) $this->requestStack->getCurrentRequest()?->query->get('id'),
+            'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
+        ]));
+    }
 }

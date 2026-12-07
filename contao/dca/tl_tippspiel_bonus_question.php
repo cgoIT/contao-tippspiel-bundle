@@ -41,6 +41,9 @@ $GLOBALS['TL_DCA']['tl_tippspiel_bonus_question'] = [
             'fields' => ['title', 'calcMatchday'],
             'format' => '%s <span class="tl_gray">(wirksam ab Spieltag %s)</span>',
         ],
+        'global_operations' => [
+            'copyPrevious' => ['icon' => 'copy.svg', 'primary' => true],
+        ],
         'operations' => [
             'edit',
             'tiers' => ['href' => 'table=tl_tippspiel_bonus_tier', 'icon' => 'children.svg', 'primary' => true],

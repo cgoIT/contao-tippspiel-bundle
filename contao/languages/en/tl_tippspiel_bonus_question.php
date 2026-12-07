@@ -26,3 +26,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['tiers'] = ['Point tiers', 'P
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['solutions'] = ['Correct answers', 'Correct answers of question ID %s'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['edit'] = ['Edit', 'Edit ID %s'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['delete'] = ['Delete', 'Delete ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_bonus_question']['copyPrevious'] = ['Copy questions of previous season', 'Copy questions with tiers from the previous season; matchdays stay, fixed dates move by one year'];
