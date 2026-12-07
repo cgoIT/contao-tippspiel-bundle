@@ -1,0 +1,21 @@
+# Composer
+/composer.lock
+/vendor/
+
+# PhpUnit
+/.phpunit.result.cache
+/phpunit.xml
+/build/
+
+# Tools
+/tools/*/vendor
+
+# PHPStorm
+.idea/
+.tool-versions
+
+# Mac
+.DS_Store
+
+# lokale Arbeitsnotizen
+CLAUDE.md

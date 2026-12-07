@@ -1,0 +1,9 @@
+services:
+    _defaults:
+        autoconfigure: true
+        autowire: true
+        public: false
+
+    Cgoit\TippspielBundle\:
+        resource: ../src/*
+        exclude: ../src/{CgoitTippspielBundle.php,ContaoManager,DependencyInjection}
