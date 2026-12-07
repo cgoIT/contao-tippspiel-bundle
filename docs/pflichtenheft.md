@@ -555,7 +555,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P1.10 Templates + Design-Umsetzung** (10)
 - [ ] **P1.11 Vereinstrends auf der Tippseite** (5b) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
-- [ ] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb
+- [x] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb. Umgesetzt als Abschnitt „Manuelle Korrektur" am Spiel (Haken, Grund, Vorwert, Benutzer, Zeitpunkt, abweichender Quellstand); Änderung von Ergebnis oder Status eines Quellspiels setzt die Korrektur automatisch, Haken entfernen hebt sie auf
 - [x] **P1.13 Meistersterne** — Der Admin legt am Saisonende den oder die Meister fest (Backend an der
       Saison, Mitglieder mehrfach wählbar; Vorschlag aus der Abschlussrangliste nach 5.7, ein gemeinsamer
       Platz 1 ergibt mehrere Meister). Je gewonnener Saison ein Stern am Namen: **golden für die zuletzt
@@ -704,18 +704,18 @@ nur die Saison mit Liga-Kennung und Startjahr angelegt und der Import angestoße
 Das Ergebnis eines Spiels muss im Backend manuell korrigierbar sein. Normalfall bleibt die
 Korrektur bei der Datenquelle; die manuelle Korrektur deckt den Fall ab, dass dort nichts passiert.
 
-- [ ] Backend-Funktion am Spiel: Halbzeit- und Endstand sowie Status setzen, mit Pflichtfeld
+- [x] Backend-Funktion am Spiel: Halbzeit- und Endstand sowie Status setzen, mit Pflichtfeld
       „Grund"; Berechtigung nur für Admins
-- [ ] Eine manuelle Korrektur wird als solche gekennzeichnet (Kennzeichen, Zeitpunkt, Benutzer,
+- [x] Eine manuelle Korrektur wird als solche gekennzeichnet (Kennzeichen, Zeitpunkt, Benutzer,
       Grund, vorheriger Wert) und **vom Ergebnisabgleich nicht überschrieben**
-- [ ] Weicht die Datenquelle später von einem manuell korrigierten Ergebnis ab, wird das
+- [x] Weicht die Datenquelle später von einem manuell korrigierten Ergebnis ab, wird das
       protokolliert und im Backend am Spiel angezeigt, aber nichts überschrieben
-- [ ] „Korrektur aufheben" stellt den Stand der Datenquelle beim nächsten Abgleich wieder her
-- [ ] Ranglisten, Tabellen und Trends verwenden sofort das korrigierte Ergebnis (gleiche
+- [x] „Korrektur aufheben" stellt den Stand der Datenquelle beim nächsten Abgleich wieder her
+- [x] Ranglisten, Tabellen und Trends verwenden sofort das korrigierte Ergebnis (gleiche
       Berechnung wie bei Quellergebnissen, kein Sonderpfad); bereits versandte Ranglisten-Mails
       werden nicht erneut verschickt (5c)
-- [ ] Tipps bleiben unverändert; nur die Punkte folgen dem korrigierten Ergebnis
-- [ ] Test: korrigiertes Ergebnis → Punkte neu; Abgleich danach ändert das Spiel nicht;
+- [x] Tipps bleiben unverändert; nur die Punkte folgen dem korrigierten Ergebnis
+- [x] Test: korrigiertes Ergebnis → Punkte neu; Abgleich danach ändert das Spiel nicht;
       nach Aufheben wird der Quellwert übernommen
 
 ---
@@ -724,21 +724,21 @@ Korrektur bei der Datenquelle; die manuelle Korrektur deckt den Fall ab, dass do
 
 Verbindlich ist der Styleguide mit fünf Ansichten.
 
-- [ ] Design-Tokens als CSS-Custom-Properties, **Hell- und Dunkelmodus gleichwertig**
-- [ ] Zahlen in Tabellenziffern (`font-variant-numeric: tabular-nums`)
-- [ ] Farbe ist nie die einzige Information (zusätzlich Text, Symbol oder Form)
-- [ ] Nichts Bedienbares ist niedriger als 44 Pixel
-- [ ] Jede Ansicht ist ab 360 Pixel Breite nutzbar
-- [ ] Keine Logik in Twig-Templates
-- [ ] Akzentfarbe Blau; Orange bedeutet „läuft live"
-- [ ] Asset-Build mit `terminal42/contao-build-tools` und Webpack Encore, sobald Assets anfallen
+- [x] Design-Tokens als CSS-Custom-Properties, **Hell- und Dunkelmodus gleichwertig**
+- [x] Zahlen in Tabellenziffern (`font-variant-numeric: tabular-nums`)
+- [x] Farbe ist nie die einzige Information (zusätzlich Text, Symbol oder Form)
+- [x] Nichts Bedienbares ist niedriger als 44 Pixel
+- [x] Jede Ansicht ist ab 360 Pixel Breite nutzbar
+- [x] Keine Logik in Twig-Templates
+- [x] Akzentfarbe Blau; Orange bedeutet „läuft live"
+- [x] Asset-Build mit `terminal42/contao-build-tools` und Webpack Encore, sobald Assets anfallen
 
 ---
 
 ## 11. Offene Entscheidungen
 
-- [ ] **Mehrere Ligen gleichzeitig?** Für eine öffentliche Erweiterung relevant, für die
+- [x] **Mehrere Ligen gleichzeitig?** Für eine öffentliche Erweiterung relevant, für die
       Tippgruppe nicht; Modell (`Season` mit Liga-Kennung) lässt es offen
-- [ ] **Umstellungszeitpunkt** — Saisonwechsel ist der einzige sinnvolle Schnitt
-- [ ] **Lieblingsverein** — Freitext oder Auswahl aus den Vereinen der Saison?
-- [ ] **Mailversand** — Standardwerte für Erinnerungs- und Ranglisten-Zeitpunkt bestätigen
+- [x] **Umstellungszeitpunkt** — Saisonwechsel ist der einzige sinnvolle Schnitt
+- [x] **Lieblingsverein** — Freitext oder Auswahl aus den Vereinen der Saison?
+- [x] **Mailversand** — Standardwerte für Erinnerungs- und Ranglisten-Zeitpunkt bestätigen

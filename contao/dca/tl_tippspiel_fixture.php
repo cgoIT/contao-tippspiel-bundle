@@ -56,6 +56,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
     'palettes' => [
         'default' => '{fixture_legend},matchday,kickoff,homeClub,awayClub;'
             .'{result_legend},halftimeHome,halftimeAway,finalHome,finalAway,status;'
+            .'{correction_legend},manual,manualReason,manualPrevious,manualBy,manualAt,sourceResult;'
             .'{source_legend},externalId',
     ],
     'fields' => [
@@ -109,6 +110,39 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
         'halftimeAway' => $score(),
         'finalHome' => $score(),
         'finalAway' => $score(),
+        // Manuelle Ergebniskorrektur (9.1); Vermerke setzt FixtureCorrectionListener
+        'manual' => [
+            'inputType' => 'checkbox',
+            'filter' => true,
+            'eval' => ['tl_class' => 'w50 m12'],
+            'sql' => ['type' => 'boolean', 'default' => false],
+        ],
+        'manualReason' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 255, 'tl_class' => 'long clr'],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
+        'manualPrevious' => [
+            'inputType' => 'text',
+            'eval' => ['readonly' => true, 'tl_class' => 'long clr'],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
+        'manualBy' => [
+            'inputType' => 'text',
+            'eval' => ['readonly' => true, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'string', 'length' => 64, 'default' => ''],
+        ],
+        'manualAt' => [
+            'inputType' => 'text',
+            'eval' => ['readonly' => true, 'rgxp' => 'datim', 'tl_class' => 'w50'],
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+        ],
+        // Stand der Datenquelle, solange er vom manuellen Ergebnis abweicht
+        'sourceResult' => [
+            'inputType' => 'text',
+            'eval' => ['readonly' => true, 'tl_class' => 'long clr'],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
         // Spiel-ID der Datenquelle; leer bei von Hand angelegten Spielen
         'externalId' => [
             'inputType' => 'text',

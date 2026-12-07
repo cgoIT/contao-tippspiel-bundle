@@ -21,6 +21,7 @@ final class ImportReport
     public private(set) int $fixturesUpdated = 0;
     public private(set) int $fixturesUnchanged = 0;
     public private(set) int $fixturesMissingInSource = 0;
+    public private(set) int $fixturesDeviatingFromManual = 0;
     public private(set) int $goalsWritten = 0;
 
     public function hasChanges(): bool
@@ -61,6 +62,11 @@ final class ImportReport
     public function fixtureMissingInSource(): void
     {
         ++$this->fixturesMissingInSource;
+    }
+
+    public function fixtureDeviatesFromManual(): void
+    {
+        ++$this->fixturesDeviatingFromManual;
     }
 
     public function goalWritten(): void

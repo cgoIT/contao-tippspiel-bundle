@@ -22,3 +22,5 @@ $GLOBALS['TL_LANG']['CTE']['tippspiel_season_ranking'] = ['Saisonrangliste', 'Ge
 $GLOBALS['TL_LANG']['CTE']['tippspiel_table'] = ['Ligatabelle', 'Tabelle der Saison, berechnet aus den Ergebnissen'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_schedule'] = ['Spielplan', 'Spiele und Ergebnisse eines Spieltags'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_members'] = ['Tipperübersicht', 'Alle Tipper mit Meistersternen, Mitglied seit und Saisons'];
+$GLOBALS['TL_LANG']['ERR']['tippspielCorrectionReason'] = 'Bitte einen Grund für die Korrektur angeben.';
+$GLOBALS['TL_LANG']['ERR']['tippspielCorrectionAdminOnly'] = 'Ergebnisse dürfen nur Administratoren korrigieren.';

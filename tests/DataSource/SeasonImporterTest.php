@@ -43,7 +43,7 @@ class SeasonImporterTest extends TestCase
             'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY AUTOINCREMENT, leagueShortcut TEXT, yearStart INTEGER, active INTEGER)',
             'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, name TEXT, shortName TEXT, logoUrl TEXT, externalId INTEGER)',
             'CREATE TABLE tl_tippspiel_season_club (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER)',
-            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, halftimeHome INTEGER, halftimeAway INTEGER, finalHome INTEGER, finalAway INTEGER, externalId INTEGER)',
+            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, halftimeHome INTEGER, halftimeAway INTEGER, finalHome INTEGER, finalAway INTEGER, externalId INTEGER, manual INTEGER DEFAULT 0, sourceResult TEXT DEFAULT \'\')',
             'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER, scorer TEXT, scoringSide TEXT, penalty INTEGER, ownGoal INTEGER, overtime INTEGER, externalId INTEGER)',
         ] as $sql) {
             $this->db->executeStatement($sql);
@@ -120,6 +120,29 @@ class SeasonImporterTest extends TestCase
         $this->assertSame(1, $report->fixturesUnchanged);
         $this->assertSame(2, (int) $this->db->fetchOne('SELECT matchday FROM tl_tippspiel_fixture WHERE externalId = 1002'));
         $this->assertSame(2, (int) $this->db->fetchOne('SELECT finalAway FROM tl_tippspiel_fixture WHERE externalId = 1002'));
+    }
+
+    public function testManualCorrectionSurvivesImportAndIsRestoredOnRevoke(): void
+    {
+        $this->importer()->import(1);
+
+        // Admin korrigiert 1:0 zu 3:0; die Datenquelle meldet weiterhin 1:0
+        $this->db->update('tl_tippspiel_fixture', ['finalHome' => 3, 'manual' => 1], ['externalId' => 1001]);
+
+        $report = $this->importer()->import(1);
+
+        $this->assertSame(3, (int) $this->db->fetchOne('SELECT finalHome FROM tl_tippspiel_fixture WHERE externalId = 1001'));
+        $this->assertSame('1:0 (HZ 1:0), finished', $this->db->fetchOne('SELECT sourceResult FROM tl_tippspiel_fixture WHERE externalId = 1001'));
+        $this->assertSame(1, $report->fixturesDeviatingFromManual);
+
+        // gleicher Abgleich noch einmal: weiter nichts überschrieben, Abweichung nicht erneut gemeldet
+        $this->assertSame(0, $this->importer()->import(1)->fixturesDeviatingFromManual);
+
+        $this->db->update('tl_tippspiel_fixture', ['manual' => 0, 'sourceResult' => ''], ['externalId' => 1001]);
+
+        $this->importer()->import(1);
+
+        $this->assertSame(1, (int) $this->db->fetchOne('SELECT finalHome FROM tl_tippspiel_fixture WHERE externalId = 1001'));
     }
 
     public function testDryRunWritesNothing(): void

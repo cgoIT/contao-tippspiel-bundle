@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\DataSource;
 
 use Cgoit\TippspielBundle\Fixture\FixtureStatusResolver;
+use Cgoit\TippspielBundle\Fixture\ResultLabel;
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
@@ -178,6 +179,10 @@ class SeasonImporter
             } else {
                 $fixtureId = (int) $row['id'];
 
+                if (!empty($row['manual'])) {
+                    $data = $this->keepManualResult($data, $row, $report);
+                }
+
                 if ($this->normalize($data) !== $this->normalize(array_intersect_key($row, $data))) {
                     $this->connection->update('tl_tippspiel_fixture', $data + ['tstamp' => $now->getTimestamp()], ['id' => $fixtureId]);
                     $report->fixtureUpdated();
@@ -193,6 +198,33 @@ class SeasonImporter
             $this->logger->warning(\sprintf('Spiel %d (ID %d) ist in der Datenquelle nicht mehr vorhanden und bleibt unverändert.', $externalId, $row['id']));
             $report->fixtureMissingInSource();
         }
+    }
+
+    /**
+     * Manuell korrigierte Spiele behalten Ergebnis und Status; weicht die Datenquelle ab, wird das vermerkt und protokolliert (9.1).
+     *
+     * @param array<string, mixed> $data
+     * @param array<string, mixed> $row
+     *
+     * @return array<string, mixed>
+     */
+    private function keepManualResult(array $data, array $row, ImportReport $report): array
+    {
+        $source = ResultLabel::ofRow($data);
+        $differs = $source !== ResultLabel::ofRow($row);
+
+        foreach (['status', 'halftimeHome', 'halftimeAway', 'finalHome', 'finalAway'] as $field) {
+            unset($data[$field]);
+        }
+
+        $data['sourceResult'] = $differs ? $source : '';
+
+        if ($differs && $source !== (string) $row['sourceResult']) {
+            $this->logger->warning(\sprintf('Spiel %d (ID %d): Die Datenquelle weicht vom manuell korrigierten Ergebnis ab (%s).', $row['externalId'], $row['id'], $source));
+            $report->fixtureDeviatesFromManual();
+        }
+
+        return $data;
     }
 
     /**

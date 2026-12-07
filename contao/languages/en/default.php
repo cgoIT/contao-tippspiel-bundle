@@ -31,3 +31,5 @@ $GLOBALS['TL_LANG']['CTE']['tippspiel_season_ranking'] = ['Season ranking', 'Ove
 $GLOBALS['TL_LANG']['CTE']['tippspiel_table'] = ['League table', 'Table of the season calculated from the results'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_schedule'] = ['Schedule', 'Matches and results of a matchday'];
 $GLOBALS['TL_LANG']['CTE']['tippspiel_members'] = ['Members', 'All players with champion stars, member since and seasons'];
+$GLOBALS['TL_LANG']['ERR']['tippspielCorrectionReason'] = 'Please enter a reason for the correction.';
+$GLOBALS['TL_LANG']['ERR']['tippspielCorrectionAdminOnly'] = 'Only administrators may correct results.';
