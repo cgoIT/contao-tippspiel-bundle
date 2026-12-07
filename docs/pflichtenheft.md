@@ -573,17 +573,17 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P2.2 Bonusfragen** — Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
       Auswertung, Rangliste
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
-- [ ] **P2.4 Mitspielerliste und Profil** — Lieblingsverein, Statistik je Mitspieler
+- [ ] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt; offen ist das Profil (Lieblingsverein, Statistik je Mitspieler, Abo-Einstellungen aus P2.3); Umfang vor dem Bau abstimmen
 - [ ] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison
 - [ ] **P2.6 Registrierung mit Freischaltung** (5e)
 
 ### Phase 3 — Historie
 
 - [ ] **P3.1 Ewige Rangliste** über alle Saisons
-- [ ] **P3.2 Hinrunde/Rückrunde**, Zeitraumvergleiche
-- [ ] **P3.3 Statistiken** — Erfolgsquote je Verein, beste/schlechteste Spieltage, längste Serien
+- [ ] **P3.2 Hinrunde/Rückrunde**, Zeitraumvergleiche — *zurückgestellt, zum Start nicht nötig*
+- [ ] **P3.3 Statistiken** *(zurückgestellt, zum Start nicht nötig)* — Erfolgsquote je Verein, beste/schlechteste Spieltage, längste Serien
       über die Saison (nutzt `Trend/` im Saisonmodus)
-- [ ] **P3.4 Direktvergleich** zweier Mitspieler
+- [ ] **P3.4 Direktvergleich** zweier Mitspieler — *zurückgestellt, zum Start nicht nötig*
 - [ ] **P3.5 Siegerliste** der abgeschlossenen Saisons
 
 ---
