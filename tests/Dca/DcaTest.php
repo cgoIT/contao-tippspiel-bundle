@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 
 class DcaTest extends TestCase
 {
-    private const TABLES = ['club', 'season', 'season_club', 'fixture', 'goal'];
+    private const TABLES = ['club', 'season', 'season_club', 'fixture', 'goal', 'prediction'];
 
     /**
      * @return iterable<string, array{0: string}>
