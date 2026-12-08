@@ -92,6 +92,24 @@ class BonusPredictionServiceTest extends TestCase
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_bonus_prediction'));
     }
 
+    public function testInputIsLockedAfterLastTierDeadlineEvenBeforeQuestionEnds(): void
+    {
+        $this->db->insert('tl_tippspiel_bonus_question', ['id' => 2, 'pid' => 1, 'title' => 'Meister', 'type' => 'club', 'answers' => 1, 'active' => 1, 'endsAt' => self::T0 + 1000, 'calcMatchday' => 1, 'sorting' => 2]);
+        $this->db->insert('tl_tippspiel_bonus_tier', ['pid' => 2, 'points' => 30, 'untilAt' => self::T0 + 100]);
+        $this->db->insert('tl_tippspiel_bonus_prediction', ['member' => 7, 'question' => 2, 'position' => 1, 'club' => 1, 'player' => '', 'submittedAt' => self::T0]);
+
+        $question = $this->service()->questions(1, 7)[1];
+        $this->assertTrue($question['open']);
+        $this->assertSame(self::T0 + 100, $question['until']);
+        $this->assertSame(30, $question['own'][1]['worth']);
+
+        $this->clock->sleep(100);
+        $question = $this->service()->questions(1, 7)[1];
+        $this->assertFalse($question['open']);
+        $this->assertSame([2 => 'closed'], $this->service()->save(1, 7, [2 => [1 => '2']])['rejected']);
+        $this->assertSame(30, $question['own'][1]['worth']);
+    }
+
     public function testEmptyAnswerWithdrawsAndOthersAreHiddenUntilQuestionEnded(): void
     {
         $this->service()->save(1, 7, [1 => [1 => '1', 2 => '']]);

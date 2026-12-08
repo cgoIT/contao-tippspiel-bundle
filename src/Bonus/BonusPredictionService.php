@@ -53,9 +53,15 @@ class BonusPredictionService
 
             $own = [];
 
-            foreach ($this->db->fetchAllAssociative('SELECT position, club, player FROM tl_tippspiel_bonus_prediction WHERE question = ? AND member = ?', [$id, $memberId]) as $a) {
+            foreach ($this->db->fetchAllAssociative('SELECT position, club, player, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question = ? AND member = ?', [$id, $memberId]) as $a) {
+                $a['worth'] = $this->scorer->pointsPerHit($tiers, (int) $a['submittedAt']);
                 $own[(int) $a['position']] = $a;
             }
+
+            // Nach dem letzten Stichtag bringt kein neuer Tipp mehr Punkte: Eingabe gesperrt, auch vor dem Ende der Frage
+            $deadlines = array_column($tiers, 0);
+            $editable = null !== $ends && $ends > $now && ([] === $deadlines || max($deadlines) > $now);
+            $later = array_filter($deadlines, static fn (int $d): bool => $d > $now);
 
             $result[] = [
                 'id' => $id,
@@ -63,7 +69,8 @@ class BonusPredictionService
                 'type' => $q['type'],
                 'answers' => max(1, (int) $q['answers']),
                 'ends' => $ends,
-                'open' => null !== $ends && $ends > $now,
+                'open' => $editable,
+                'until' => [] === $later ? null : min($later),
                 'worth' => $this->scorer->pointsPerHit($tiers, $now),
                 'own' => $own,
             ];

@@ -309,7 +309,9 @@ Migration als Spieltag übernommen. Beim Kopieren aus dem Vorjahr bleiben Spielt
 ### Tippschluss, Sichtbarkeit, Verrechnung
 
 - **Ende der Frage** ist der Tippschluss. Danach sind neue Tipps und Änderungen für diese Frage unmöglich.
-  Tipps nach dem letzten Stichtag der Staffeln bringen 0 Punkte (siehe oben).
+  Schon **nach dem letzten Stichtag der Staffeln** ist die Eingabe gesperrt (ein neuer Tipp brächte 0 Punkte);
+  die Frage bleibt bis zu ihrem Ende ohne Antworten der anderen sichtbar. Je Antwort zeigt die Seite Abgabezeit und
+  Wert, an der Frage den Wert eines neuen oder geänderten Tipps samt Stichtag.
 - **Wirksam ab Spieltag:** Ab diesem Spieltag zählen die Punkte der Frage in Saison- und Bonus-Rangliste.
   Der Wert ist im Backend jederzeit änderbar (zum Beispiel bei „erste Trainerentlassung").
 - **Sichtbarkeit:** In der Bonus-Rangliste sieht man die Antworten der anderen je Frage erst mit dem

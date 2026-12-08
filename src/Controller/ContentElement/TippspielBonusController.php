@@ -16,6 +16,7 @@ use Cgoit\TippspielBundle\Bonus\BonusPredictionService;
 use Cgoit\TippspielBundle\Bonus\TopScorerService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\ContentModel;
+use Contao\Date;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
@@ -63,7 +64,21 @@ class TippspielBonusController extends AbstractContentElementController
 
         $flash = $flashBag?->get('tippspiel_bonus') ?? [];
 
-        $template->set('questions', $this->bonus->questions($seasonId, (int) $user->id));
+        $questions = $this->bonus->questions($seasonId, (int) $user->id);
+
+        foreach ($questions as &$question) {
+            $question['until_label'] = null === $question['until'] ? '' : Date::parse('d.m.Y', (int) $question['until']);
+
+            foreach ($question['own'] as &$answer) {
+                $answer['at_label'] = Date::parse('d.m.Y, H:i', (int) $answer['submittedAt']);
+            }
+
+            unset($answer);
+        }
+
+        unset($question);
+
+        $template->set('questions', $questions);
         $template->set('players', $this->scorers->suggestions());
         $template->set('clubs', $this->bonus->clubs($seasonId));
         $template->set('changed', $flash[0] ?? null);

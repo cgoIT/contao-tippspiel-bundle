@@ -17,7 +17,7 @@
                     <legend>{{ q.title }}</legend>
                     {% if rejected[q.id] is defined %}<p class="tippspiel-error" role="alert">{{ ('tippspiel.bonus_reject_' ~ rejected[q.id])|trans }}</p>{% endif %}
                     {% if q.open %}
-                        <p class="tippspiel-bonus__worth">{{ 'tippspiel.bonus_worth'|trans([q.worth]) }}</p>
+                        <p class="tippspiel-bonus__worth">{{ (q.until_label ? 'tippspiel.bonus_worth_until' : 'tippspiel.bonus_worth')|trans([q.worth, q.until_label]) }}</p>
                     {% endif %}
                     {% for pos in 1..q.answers %}
                         {% set a = q.own[pos] ?? null %}
@@ -30,11 +30,13 @@
                         {% else %}
                             <input type="text" maxlength="255" list="tippspiel-players" autocomplete="off" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}"{{ off|raw }}>
                         {% endif %}
+                        {% if a %}<small class="tippspiel-bonus__meta">{{ 'tippspiel.bonus_submitted_at'|trans([a.at_label, a.worth]) }}</small>{% endif %}
                     {% endfor %}
                     {% if not q.open %}<p class="tippspiel-bonus__closed">{{ 'tippspiel.closed'|trans }}</p>{% endif %}
                 </fieldset>
             {% endfor %}
             <datalist id="tippspiel-players">{% for p in players %}<option value="{{ p }}">{% endfor %}</datalist>
+            <p class="tippspiel-bonus__note">{{ 'tippspiel.bonus_change_note'|trans }}</p>
             <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
         </form>
     {% endif %}
