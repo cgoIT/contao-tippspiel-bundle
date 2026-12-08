@@ -13,3 +13,4 @@ declare(strict_types=1);
 $GLOBALS['TL_LANG']['tl_module']['tippspielSeason'] = ['Saison', 'Die Saison, deren Spieltag angezeigt wird; ohne Angabe die aktive Saison.'];
 $GLOBALS['TL_LANG']['tl_module']['tippspiel_legend'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['tl_module']['tippspielMatchdays'] = ['Anzahl Spieltage', 'Wie viele der zuletzt beendeten Spieltage angezeigt werden; 0 = alle.'];
+$GLOBALS['TL_LANG']['tl_module']['tippspielStakeText'] = ['Hinweistext', 'Die Meldung, die ein angemeldetes Mitglied sieht, solange sein Einsatz offen ist.'];

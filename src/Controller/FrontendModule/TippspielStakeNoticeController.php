@@ -10,23 +10,23 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-namespace Cgoit\TippspielBundle\Controller\ContentElement;
+namespace Cgoit\TippspielBundle\Controller\FrontendModule;
 
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Cgoit\TippspielBundle\Prize\PrizeService;
-use Contao\ContentModel;
-use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
-use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
+use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\FrontendUser;
+use Contao\ModuleModel;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Hinweis „Einsatz noch nicht bezahlt“: zeigt den konfigurierten Text nur dem angemeldeten Mitglied, das den Einsatz schuldet.
+ * Hinweis „Einsatz noch nicht bezahlt“, zum Beispiel als Banner im Layout: zeigt den Text nur dem angemeldeten Mitglied, das den Einsatz schuldet.
  */
-#[AsContentElement(category: 'tippspiel')]
-class TippspielStakeNoticeController extends AbstractContentElementController
+#[AsFrontendModule(category: 'tippspiel')]
+class TippspielStakeNoticeController extends AbstractFrontendModuleController
 {
     public function __construct(
         private readonly PredictionService $predictions,
@@ -34,7 +34,7 @@ class TippspielStakeNoticeController extends AbstractContentElementController
     ) {
     }
 
-    protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
+    protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
     {
         $user = $this->getUser();
         $season = $this->predictions->season((int) $model->tippspielSeason);
@@ -43,7 +43,7 @@ class TippspielStakeNoticeController extends AbstractContentElementController
             return new Response();
         }
 
-        $template->set('message', (string) $model->text);
+        $template->set('message', (string) $model->tippspielStakeText);
         $template->set('stake', (float) $season['stakeAmount']);
 
         return $template->getResponse();

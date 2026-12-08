@@ -1,0 +1,5 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% block content %}
+    <div class="tippspiel-stake-notice rte" role="status">{{ message|sanitize_html('contao')|insert_tag_raw }}</div>
+{% endblock %}
