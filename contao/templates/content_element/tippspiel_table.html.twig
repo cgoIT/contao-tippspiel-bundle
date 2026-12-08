@@ -38,7 +38,7 @@
             {% for row in rows %}
                 {% set zone = rows|length >= 18 ? (row.place <= 4 ? 'cl' : (row.place == 5 ? 'el' : (row.place == 6 ? 'ecl' : (row.place == rows|length - 2 ? 'rel' : (row.place > rows|length - 2 ? 'down' : ''))))) : '' %}
                 <tr class="{{ row.live ? 'live' : '' }}{{ zone ? ' zone zone--' ~ zone : '' }}">
-                    <td>{{ row.place }}.</td>
+                    <td>{{ row.place }}.{% if row.shift is not null %} <small class="shift shift--{{ row.shift > 0 ? 'up' : (row.shift < 0 ? 'down' : 'same') }}" title="{{ ('tippspiel.shift_' ~ (row.shift > 0 ? 'up' : (row.shift < 0 ? 'down' : 'same')))|trans([row.shift|abs]) }}"><span aria-hidden="true">{{ row.shift > 0 ? '▲' : (row.shift < 0 ? '▼' : '►') }}</span>{% if row.shift != 0 %} {{ row.shift|abs }}{% endif %}<span class="invisible"> {{ ('tippspiel.shift_' ~ (row.shift > 0 ? 'up' : (row.shift < 0 ? 'down' : 'same')))|trans([row.shift|abs]) }}</span></small>{% endif %}</td>
                     <th scope="row">{% if row.logo %}<img class="club-logo" src="/{{ row.logo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ row.name }}{% if row.live %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}</th>
                     <td>{{ row.played }}</td>
                     <td>{{ row.won }}</td>

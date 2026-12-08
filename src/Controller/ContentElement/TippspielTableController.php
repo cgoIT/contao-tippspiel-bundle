@@ -49,12 +49,21 @@ class TippspielTableController extends AbstractContentElementController
 
         $data = 0 < $selected ? $this->league->table($season, $selected) : ['rows' => [], 'live' => false];
 
+        // Platzverschiebung zum vorherigen Spieltag; der erste Spieltag hat keinen Vergleich
+        $index = array_search($selected, $rated, true);
+        $before = false !== $index && isset($rated[$index - 1]) ? $rated[$index - 1] : null;
+        $previous = null === $before ? [] : array_column($this->league->table($season, $before)['rows'], 'place', 'club');
+
+        foreach ($data['rows'] as &$row) {
+            $row['shift'] = isset($previous[$row['club']]) ? $previous[$row['club']] - $row['place'] : null;
+        }
+
+        unset($row);
+
         $template->set('season', $season);
         $template->set('rows', $data['rows']);
         $template->set('live', $data['live']);
         $template->set('matchdays', $rated);
-        $index = array_search($selected, $rated, true);
-
         $template->set('selected', $selected);
         $template->set('prev', false !== $index ? ($rated[$index - 1] ?? null) : null);
         $template->set('next', false !== $index ? ($rated[$index + 1] ?? null) : null);
