@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Ranking;
 
+use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
 use Cgoit\TippspielBundle\Prediction\PredictionWindow;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use Doctrine\DBAL\Connection;
@@ -25,6 +26,7 @@ class MatchdayRankingService
     public function __construct(
         private readonly Connection $db,
         private readonly ClockInterface $clock,
+        private readonly LiveScoreProvider $liveScores,
         private readonly MatchdayScorer $scorer = new MatchdayScorer(),
         private readonly RankingBuilder $builder = new RankingBuilder(),
     ) {
@@ -45,7 +47,7 @@ class MatchdayRankingService
      *
      * @return array{fixtures: list<array<string, mixed>>, rows: list<array<string, mixed>>}
      */
-    public function build(array $season, int $matchday, int $viewerId): array
+    public function build(array $season, int $matchday, int $viewerId, bool $withLive = false): array
     {
         $window = new PredictionWindow((int) $season['closingLeadMinutes']);
         $now = $this->clock->now();
@@ -65,8 +67,18 @@ class MatchdayRankingService
         foreach ($fixtures as &$fixture) {
             $fixture['open'] = $window->isOpen((int) $fixture['kickoff'], $now);
 
+            $fixture['isLive'] = $withLive && 'live' === $fixture['status'];
+            $fixture['scoreHome'] = $fixture['scoreAway'] = null;
+
             if ('finished' === $fixture['status'] && null !== $fixture['finalHome'] && null !== $fixture['finalAway']) {
                 $results[(int) $fixture['id']] = new Scoreline((int) $fixture['finalHome'], (int) $fixture['finalAway']);
+            } elseif ($fixture['isLive']) {
+                $results[(int) $fixture['id']] = $this->liveScores->score((int) $fixture['id']);
+            }
+
+            if (isset($results[(int) $fixture['id']])) {
+                $fixture['scoreHome'] = $results[(int) $fixture['id']]->home;
+                $fixture['scoreAway'] = $results[(int) $fixture['id']]->away;
             }
         }
 
@@ -114,6 +126,7 @@ class MatchdayRankingService
                     'home' => $visible ? (int) $tip['goalsHome'] : null,
                     'away' => $visible ? (int) $tip['goalsAway'] : null,
                     'points' => $scored['points'][$member][$id] ?? null,
+                    'exact' => $visible && isset($results[$id]) && $results[$id]->home === (int) $tip['goalsHome'] && $results[$id]->away === (int) $tip['goalsAway'],
                 ];
             }
 

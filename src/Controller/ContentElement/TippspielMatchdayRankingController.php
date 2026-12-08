@@ -56,13 +56,15 @@ class TippspielMatchdayRankingController extends AbstractContentElementControlle
         }
 
         $index = array_search($matchday, $matchdays, true);
-        $data = $this->ranking->build($season, $matchday, (int) $user->id);
+        $data = $this->ranking->build($season, $matchday, (int) $user->id, true);
 
         $template->set('matchday', $matchday);
         $template->set('previous', false !== $index && isset($matchdays[$index - 1]) ? $matchdays[$index - 1] : null);
         $template->set('next', false !== $index && isset($matchdays[$index + 1]) ? $matchdays[$index + 1] : null);
         $template->set('fixtures', $data['fixtures']);
         $template->set('rows', $data['rows']);
+        $template->set('has_bonus', [] !== array_filter($data['rows'], static fn (array $r): bool => 0 !== $r['bonus']));
+        $template->set('has_live', [] !== array_filter($data['fixtures'], static fn (array $f): bool => $f['isLive']));
         $template->set('stars', $this->champions->stars());
         $template->set('base_url', strtok($request->getUri(), '?'));
 

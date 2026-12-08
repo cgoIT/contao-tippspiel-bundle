@@ -24,12 +24,12 @@
                         <th scope="col">{{ 'tippspiel.place'|trans }}</th>
                         <th scope="col">{{ 'tippspiel.tipper'|trans }}</th>
                         {% for f in fixtures %}
-                            <th scope="col" title="{{ f.homeName }} – {{ f.awayName }}">
+                            <th scope="col" class="game{% if f.isLive %} game--live{% endif %}" title="{{ f.homeName }} – {{ f.awayName }}">
                                 {% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="18" height="18" loading="lazy">{% endif %} {{ f.homeAbbr }}<br>{% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="18" height="18" loading="lazy">{% endif %} {{ f.awayAbbr }}
-                                {% if f.finalHome is not null and f.status == 'finished' %}<br><small>{{ f.finalHome }}:{{ f.finalAway }}</small>{% endif %}
+                                {% if f.scoreHome is not null %}<span class="game__result">{{ f.scoreHome }}:{{ f.scoreAway }}{% if f.isLive %} <small>{{ 'tippspiel.live'|trans }}</small>{% endif %}</span>{% endif %}
                             </th>
                         {% endfor %}
-                        <th scope="col">{{ 'tippspiel.bonus'|trans }}</th>
+                        {% if has_bonus %}<th scope="col">{{ 'tippspiel.bonus'|trans }}</th>{% endif %}
                         <th scope="col">{{ 'tippspiel.points'|trans }}</th>
                     </tr>
                 </thead>
@@ -40,9 +40,9 @@
                         <th scope="row">{{ row.name }}{% for star in stars[row.member]|default([]) %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
                         {% for f in fixtures %}
                             {% set cell = row.cells[f.id] %}
-                            <td>
+                            <td{% set cls = [cell.exact ? 'exact' : (cell.points ? 'hit'), f.isLive ? 'live']|filter(c => c)|join(' ') %}{% if cls %} class="{{ cls }}"{% endif %}>
                                 {% if cell.visible %}
-                                    {{ cell.home }}:{{ cell.away }}{% if cell.points is not null %} <small>({{ cell.points }})</small>{% endif %}
+                                    {{ cell.home }}:{{ cell.away }}{% if cell.points is not null %}<sup>{{ cell.points }}</sup>{% endif %}
                                 {% elseif cell.hasTip %}
                                     <span aria-label="{{ 'tippspiel.hidden_tip'|trans }}">●</span>
                                 {% else %}
@@ -50,12 +50,13 @@
                                 {% endif %}
                             </td>
                         {% endfor %}
-                        <td>{{ row.bonus ?: '' }}</td>
+                        {% if has_bonus %}<td>{{ row.bonus ?: '' }}</td>{% endif %}
                         <td><strong>{{ row.points }}</strong></td>
                     </tr>
                 {% endfor %}
                 </tbody>
             </table>
+            {% if has_live %}<p class="tippspiel-matchday-note"><span class="tippspiel-live">{{ 'tippspiel.live'|trans }}</span> {{ 'tippspiel.live_notice'|trans }}</p>{% endif %}
         {% endif %}
     {% endif %}
 {% endblock %}

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Tests\Ranking;
 
+use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
 use Cgoit\TippspielBundle\Ranking\MatchdayRankingService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -52,6 +53,7 @@ class MatchdayRankingServiceTest extends TestCase
             'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT, shortName TEXT, abbreviation TEXT, logo TEXT)',
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)',
             'CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER)',
+            'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER)',
             'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT)',
         ] as $sql) {
             $this->db->executeStatement($sql);
@@ -77,7 +79,7 @@ class MatchdayRankingServiceTest extends TestCase
 
     private function service(): MatchdayRankingService
     {
-        return new MatchdayRankingService($this->db, new MockClock('@'.self::KICKOFF));
+        return new MatchdayRankingService($this->db, new MockClock('@'.self::KICKOFF), new LiveScoreProvider($this->db));
     }
 
     public function testRanksByPointsAndHidesOpenForeignTips(): void
@@ -94,6 +96,24 @@ class MatchdayRankingServiceTest extends TestCase
         $this->assertFalse($rows[7]['cells'][11]['visible']);
         $this->assertTrue($rows[8]['cells'][11]['visible']);
         $this->assertNull($rows[7]['cells'][11]['home']);
+        $this->assertSame(12, $rows[7]['cells'][10]['points']);
+    }
+
+    public function testLiveFixtureCountsProvisionallyOnlyWhenRequested(): void
+    {
+        $this->db->update('tl_tippspiel_fixture', ['status' => 'live', 'kickoff' => self::KICKOFF - 60], ['id' => 11]);
+        $this->db->insert('tl_tippspiel_goal', ['pid' => 11, 'minute' => 5, 'scoreHome' => 1, 'scoreAway' => 1]);
+
+        $plain = array_column($this->service()->build($this->season, 1, 8)['rows'], null, 'member');
+        $this->assertNull($plain[7]['cells'][11]['points']);
+
+        $data = $this->service()->build($this->season, 1, 8, true);
+        $rows = array_column($data['rows'], null, 'member');
+
+        $this->assertTrue($data['fixtures'][1]['isLive']);
+        $this->assertSame([1, 1], [$data['fixtures'][1]['scoreHome'], $data['fixtures'][1]['scoreAway']]);
+        $this->assertTrue($rows[7]['cells'][11]['exact']);
+        $this->assertFalse($rows[8]['cells'][11]['exact']);
         $this->assertSame(12, $rows[7]['cells'][10]['points']);
     }
 
