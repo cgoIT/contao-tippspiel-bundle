@@ -8,11 +8,12 @@
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
-        <table class="tippspiel-members">
+        <table class="tippspiel-members tippspiel-ranking">
             <caption class="invisible">{{ 'tippspiel.members'|trans }}</caption>
             <thead>
                 <tr>
                     <th scope="col">{{ 'tippspiel.member'|trans }}</th>
+                    {% if show_real_name %}<th scope="col">{{ 'tippspiel.real_name'|trans }}</th>{% endif %}
                     <th scope="col">{{ 'tippspiel.member_since'|trans }}</th>
                     <th scope="col">{{ 'tippspiel.seasons'|trans }}</th>
                 </tr>
@@ -20,7 +21,8 @@
             <tbody>
                 {% for m in members %}
                     <tr>
-                        <th scope="row">{{ m.name }}{% if show_real_name and m.realName %} <small>({{ m.realName }})</small>{% endif %}{% for star in m.stars %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
+                        <th scope="row">{{ m.name }}{% for star in m.stars %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
+                        {% if show_real_name %}<td>{{ m.realName }}</td>{% endif %}
                         <td>{{ m.since ? m.since|date('d.m.Y') : '–' }}</td>
                         <td>{{ m.seasons }}</td>
                     </tr>

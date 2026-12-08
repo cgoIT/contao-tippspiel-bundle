@@ -10,7 +10,11 @@
     {% elseif inactive %}
         <p class="tippspiel-notice">{{ 'tippspiel.prizes_inactive'|trans }}</p>
     {% else %}
-        <p>{{ 'tippspiel.prizes_intro'|trans([data.payers, data.stake|number_format(2, ',', '.'), data.pot|number_format(2, ',', '.')]) }}</p>
+        <dl class="tippspiel-facts">
+            <div><dt>{{ 'tippspiel.prizes_players'|trans }}</dt><dd>{{ data.payers }}</dd></div>
+            <div><dt>{{ 'tippspiel.prizes_stake'|trans }}</dt><dd>{{ data.stake|number_format(2, ',', '.') }} €</dd></div>
+            <div><dt>{{ 'tippspiel.prizes_pot'|trans }}</dt><dd>{{ data.pot|number_format(2, ',', '.') }} €</dd></div>
+        </dl>
 
         {% if data.errors %}
             {% for error in data.errors %}<p class="tippspiel-error" role="alert">{{ ('tippspiel.prizes_error_' ~ error)|trans }}</p>{% endfor %}
@@ -22,13 +26,13 @@
             </ul>
 
             <h3>{{ 'tippspiel.prizes_places'|trans }}</h3>
-            <table class="tippspiel-prizes">
+            <table class="tippspiel-ranking tippspiel-prizes">
                 <thead><tr><th scope="col">{{ 'tippspiel.place'|trans }}</th><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.prizes_amount'|trans }}</th></tr></thead>
                 <tbody>
                 {% for p in data.places %}
                     {% for m in p.members %}
                         <tr{% if m.member == own_id %} class="own" aria-current="true"{% endif %}>
-                            <td>{{ p.place }}.</td>
+                            <td class="place{% if p.place <= 3 %} place--{{ p.place }}{% endif %}"><span class="place__n">{{ p.place }}.</span></td>
                             <th scope="row">{{ m.name }}</th>
                             <td>{{ p.amount|number_format(2, ',', '.') }} €</td>
                         </tr>
@@ -39,7 +43,7 @@
 
             {% if data.matchdayWins %}
                 <h3>{{ 'tippspiel.matchday_wins'|trans }}</h3>
-                <table class="tippspiel-prizes-matchday">
+                <table class="tippspiel-ranking tippspiel-prizes-matchday">
                     <thead><tr><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.wins'|trans }}</th><th scope="col">{{ 'tippspiel.prizes_amount'|trans }}</th></tr></thead>
                     <tbody>
                     {% for w in data.matchdayWins %}
