@@ -12,6 +12,14 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_reminder'] = ['Tippspiel: Tipperinnerung', 'Erinnerung an offene Tipps vor dem Spieltag.'];
 $GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_ranking'] = ['Tippspiel: Rangliste', 'Rangliste nach Spieltagsende.'];
+$GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_admin_registration'] = ['Tippspiel: Neue Registrierung', 'Hinweis an den Admin, dass ein Tipper auf Freischaltung wartet.'];
+$GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_member_approved'] = ['Tippspiel: Konto freigeschaltet', 'Mail an den Tipper nach der Freischaltung.'];
+
+foreach (['tippspiel_admin_registration', 'tippspiel_member_approved'] as $type) {
+    foreach (['recipient_email' => 'E-Mail-Adresse des Empfängers', 'site_name' => 'Name der Seite', 'member_username' => 'Benutzername', 'member_name' => 'Anredename (Vorname, sonst Benutzername)', 'member_fullname' => 'Vor- und Nachname', 'member_email' => 'E-Mail-Adresse des Mitglieds'] as $token => $label) {
+        $GLOBALS['TL_LANG']['nc_tokens'][$type][$token] = $label;
+    }
+}
 
 $common = [
     'recipient_email' => 'E-Mail-Adresse des Tippers',

@@ -16,8 +16,8 @@ use Cgoit\TippspielBundle\Member\RegistrationConfirmationService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\RawMessage;
+use Terminal42\NotificationCenterBundle\NotificationCenter;
+use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
 class RegistrationConfirmationServiceTest extends TestCase
 {
@@ -32,14 +32,19 @@ class RegistrationConfirmationServiceTest extends TestCase
 
     public function testLocksAccountMarksPendingAndMailsAdmin(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->once())
-            ->method('send')
-            ->with($this->isInstanceOf(RawMessage::class))
+            ->method('sendNotification')
+            ->with(
+                5,
+                $this->callback(static fn (array $t): bool => 'admin@example.com' === $t['recipient_email'] && 'Max Muster' === $t['member_fullname']),
+                'de',
+            )
+            ->willReturn($this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]))
         ;
 
-        $this->assertSame('notified', (new RegistrationConfirmationService($this->db, $mailer))->confirm(1, 'admin@example.com', 'Tippspiel'));
+        $this->assertSame('notified', (new RegistrationConfirmationService($this->db, $mailer))->confirm(1, 5, 'admin@example.com', 'Tippspiel'));
 
         $row = $this->db->fetchAssociative('SELECT * FROM tl_member WHERE id = 1');
         $this->assertSame([1, 1], [(int) $row['disable'], (int) $row['tippspielPending']]);
@@ -47,10 +52,10 @@ class RegistrationConfirmationServiceTest extends TestCase
 
     public function testStaysLockedWithoutAdminAddress(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->never())
-            ->method('send')
+            ->method('sendNotification')
         ;
 
         $this->assertSame('notified_no_mail', (new RegistrationConfirmationService($this->db, $mailer))->confirm(1));
@@ -59,12 +64,12 @@ class RegistrationConfirmationServiceTest extends TestCase
 
     public function testUnknownMember(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->never())
-            ->method('send')
+            ->method('sendNotification')
         ;
 
-        $this->assertSame('unknown', (new RegistrationConfirmationService($this->db, $mailer))->confirm(9, 'admin@example.com'));
+        $this->assertSame('unknown', (new RegistrationConfirmationService($this->db, $mailer))->confirm(9, 5, 'admin@example.com'));
     }
 }

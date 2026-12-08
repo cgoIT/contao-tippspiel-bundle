@@ -13,11 +13,11 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\EventListener;
 
 use Cgoit\TippspielBundle\Member\RegistrationConfirmationService;
+use Cgoit\TippspielBundle\Twig\SiteNameExtension;
 use Contao\Config;
 use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
-use Contao\Environment;
 use Contao\MemberModel;
 use Contao\StringUtil;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -31,6 +31,7 @@ class RegistrationListener
 {
     public function __construct(
         private readonly RegistrationConfirmationService $confirmation,
+        private readonly SiteNameExtension $site,
         private readonly RouterInterface $router,
         #[Autowire(service: 'contao.csrf.token_manager')]
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
@@ -45,8 +46,8 @@ class RegistrationListener
     #[AsHook('activateAccount')]
     public function markPending(MemberModel $member): void
     {
-        [$name, $address] = StringUtil::splitFriendlyEmail((string) Config::get('adminEmail'));
-        $this->confirmation->confirm((int) $member->id, $address, '' !== $name ? $name : Environment::get('host'));
+        [, $address] = StringUtil::splitFriendlyEmail((string) Config::get('adminEmail'));
+        $this->confirmation->confirm((int) $member->id, (int) Config::get('tippspielNotificationAdminRegistration'), $address, $this->site->siteName());
     }
 
     /**

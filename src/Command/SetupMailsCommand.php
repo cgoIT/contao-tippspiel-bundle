@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Command;
 
+use Cgoit\TippspielBundle\NotificationType\AdminRegistrationNotificationType;
+use Cgoit\TippspielBundle\NotificationType\MemberApprovedNotificationType;
 use Cgoit\TippspielBundle\NotificationType\RankingNotificationType;
 use Cgoit\TippspielBundle\NotificationType\ReminderNotificationType;
 use Contao\Config;
@@ -23,10 +25,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Legt die Standard-Benachrichtigungen (nur Inhalt, HTML mit automatischem Text-Fallback; Kopf und Fuß kommen aus dem Mail-Template mail_default) im Notification Center an und trägt sie in den Einstellungen ein.
+ * Legt die Standard-Benachrichtigungen (Tipperinnerung, Rangliste, Registrierung, Freischaltung) (nur Inhalt, HTML mit automatischem Text-Fallback; Kopf und Fuß kommen aus dem Mail-Template mail_default) im Notification Center an und trägt sie in den Einstellungen ein.
  * Vorhandenes wird nicht verändert; Texte und Gestaltung lassen sich danach im Notification Center anpassen.
  */
-#[AsCommand(name: 'cgoit:tippspiel:setup-mails', description: 'Legt die Standard-Benachrichtigungen für Tipperinnerung und Ranglisten-Mail an')]
+#[AsCommand(name: 'cgoit:tippspiel:setup-mails', description: 'Legt die Standard-Benachrichtigungen (Tipperinnerung, Rangliste, Registrierung, Freischaltung) für Tipperinnerung und Ranglisten-Mail an')]
 class SetupMailsCommand extends Command
 {
     public function __construct(
@@ -47,27 +49,61 @@ class SetupMailsCommand extends Command
             $gateway = $this->db->lastInsertId();
         }
 
+        // Mail zur E-Mail-Bestätigung: Typ des Notification Centers, im Registrierungsmodul unter „Benachrichtigung“ auswählen (kein Eintrag in den Einstellungen)
         $definitions = [
+            'member_registration' => [
+                'setting' => null,
+                'title' => 'Registrierung: E-Mail-Adresse bestätigen',
+                'subject' => '##domain##: Bitte bestätige deine Registrierung',
+                'greeting' => 'Hallo ##member_firstname##,',
+                'intro' => 'schön, dass du beim Tippspiel mitmachen willst. Bitte bestätige zuerst deine E-Mail-Adresse. Danach schaltet der Admin dein Konto frei.',
+                'body' => '',
+                'cta' => ['E-Mail-Adresse bestätigen', 'link'],
+                'sender' => '##domain##',
+                'recipient' => '##member_email##',
+            ],
+            AdminRegistrationNotificationType::NAME => [
+                'setting' => 'tippspielNotificationAdminRegistration',
+                'title' => 'Admin: neue Registrierung',
+                'subject' => '##site_name##: Neue Registrierung wartet auf Freischaltung',
+                'greeting' => 'Hallo,',
+                'intro' => '##member_fullname## (##member_username##, ##member_email##) hat seine E-Mail-Adresse bestätigt und wartet auf Freischaltung im Backend unter Mitglieder.',
+                'body' => '',
+                'cta' => null,
+            ],
+            MemberApprovedNotificationType::NAME => [
+                'setting' => 'tippspielNotificationApproved',
+                'title' => 'Tipper: Konto freigeschaltet',
+                'subject' => '##site_name##: Dein Konto ist freigeschaltet',
+                'greeting' => 'Hallo ##member_name##,',
+                'intro' => 'dein Konto wurde freigeschaltet. Du kannst dich ab sofort anmelden und tippen.',
+                'body' => '',
+                'cta' => null,
+            ],
             ReminderNotificationType::NAME => [
                 'setting' => 'tippspielNotificationReminder',
                 'title' => 'Tipperinnerung',
                 'subject' => '##site_name##: Tippabgabe für den ##matchday##. Spieltag',
+                'greeting' => 'Hallo ##member_name##,',
                 'intro' => 'für den ##matchday##. Spieltag fehlen dir noch ##open_count## Tipp(s). Tippschluss ist am ##closing## Uhr.',
-                'cta' => 'Jetzt tippen',
                 'body' => '',
+                'cta' => ['Jetzt tippen', 'link_main'],
             ],
             RankingNotificationType::NAME => [
                 'setting' => 'tippspielNotificationRanking',
                 'title' => 'Ranglisten-Mail',
                 'subject' => '##site_name##: Rangliste nach dem ##matchday##. Spieltag',
+                'greeting' => 'Hallo ##member_name##,',
                 'intro' => 'am ##matchday##. Spieltag hast du ##own_points## Punkte geholt. In der Saisonrangliste stehst du auf Platz ##own_place## mit ##season_points## Punkten.',
-                'cta' => 'Zur Rangliste',
                 'body' => '<p style="margin:16px 0 4px;font-weight:bold">Die Spitze</p>##ranking_top_html##',
+                'cta' => ['Zur Rangliste', 'link_main'],
             ],
         ];
 
         foreach ($definitions as $type => $d) {
-            if ((int) Config::get($d['setting']) > 0) {
+            $configured = null !== $d['setting'] && (int) Config::get($d['setting']) > 0;
+
+            if ($configured) {
                 $output->writeln(\sprintf('%s: bereits eingestellt', $d['title']));
 
                 continue;
@@ -86,8 +122,8 @@ class SetupMailsCommand extends Command
                     'tstamp' => time(),
                     'language' => 'de',
                     'fallback' => 1,
-                    'recipients' => '##recipient_email##',
-                    'email_sender_name' => '##site_name##',
+                    'recipients' => $d['recipient'] ?? '##recipient_email##',
+                    'email_sender_name' => $d['sender'] ?? '##site_name##',
                     'email_sender_address' => (string) Config::get('adminEmail'),
                     'email_subject' => $d['subject'],
                     'email_mode' => 'htmlAndAutoText',
@@ -95,12 +131,14 @@ class SetupMailsCommand extends Command
                 ]);
             }
 
-            Config::persist($d['setting'], (int) $notification);
+            if (null !== $d['setting']) {
+                Config::persist($d['setting'], (int) $notification);
+            }
 
             $output->writeln(\sprintf('%s: angelegt (Benachrichtigung %d)', $d['title'], $notification));
         }
 
-        $output->writeln('Absenderadresse, Texte und die Seiten für die Links unter System > Einstellungen > Tippspiel prüfen.');
+        $output->writeln('Absenderadresse und Texte im Notification Center, Benachrichtigungen und Seiten unter System > Einstellungen > Tippspiel prüfen. Die Registrierungsmail im Registrierungsmodul als Benachrichtigung auswählen.');
 
         return Command::SUCCESS;
     }
@@ -108,15 +146,22 @@ class SetupMailsCommand extends Command
     /**
      * Nur der Inhalt; Kopf und Fuß liefert das Mail-Template (mail_default), den Text-Fallback erzeugt das Notification Center daraus.
      *
-     * @param array<string, string> $d
+     * @param array<string, mixed> $d
      */
     private function html(array $d): string
     {
+        $button = '';
+
+        if (null !== $d['cta']) {
+            [$label, $token] = $d['cta'];
+            $button = \sprintf('{if %1$s!=""}<p style="margin-top:20px"><a class="button" href="##%1$s##">%2$s</a></p>{endif}', $token, $label);
+        }
+
         return <<<HTML
-            <p>Hallo ##member_name##,</p>
+            <p>{$d['greeting']}</p>
             <p>{$d['intro']}</p>
             {$d['body']}
-            {if link_main!=""}<p style="margin-top:20px"><a class="button" href="##link_main##">{$d['cta']}</a></p>{endif}
+            {$button}
             HTML;
     }
 }

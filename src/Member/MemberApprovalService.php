@@ -13,9 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Member;
 
 use Doctrine\DBAL\Connection;
-use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\Address;
-use Symfony\Component\Mime\Email;
+use Terminal42\NotificationCenterBundle\NotificationCenter;
 
 /**
  * Schaltet ein selbst registriertes Mitglied frei: Konto aktivieren, Gruppe „Tipper" sicherstellen, Mail an das Mitglied.
@@ -24,16 +22,16 @@ class MemberApprovalService
 {
     public function __construct(
         private readonly Connection $db,
-        private readonly MailerInterface $mailer,
+        private readonly NotificationCenter $notifications,
     ) {
     }
 
     /**
      * @return 'approved'|'approved_no_mail'|'not_pending'
      */
-    public function approve(int $memberId, string $senderAddress = '', string $siteName = ''): string
+    public function approve(int $memberId, int $notification = 0, string $siteName = ''): string
     {
-        $member = $this->db->fetchAssociative('SELECT id, username, email, `groups` FROM tl_member WHERE id = ? AND tippspielPending = 1', [$memberId]);
+        $member = $this->db->fetchAssociative('SELECT id, username, firstname, lastname, email, `groups` FROM tl_member WHERE id = ? AND tippspielPending = 1', [$memberId]);
 
         if (false === $member) {
             return 'not_pending';
@@ -52,22 +50,16 @@ class MemberApprovalService
 
         $this->db->update('tl_member', $update, ['id' => $memberId]);
 
-        if ('' === (string) $member['email'] || '' === $senderAddress) {
+        if ('' === (string) $member['email'] || $notification <= 0) {
             return 'approved_no_mail';
         }
 
         try {
-            $this->mailer->send(
-                (new Email())
-                    ->from(new Address($senderAddress, $siteName))
-                    ->to((string) $member['email'])
-                    ->subject(\sprintf('Dein Konto bei %s ist freigeschaltet', $siteName))
-                    ->text(\sprintf("Hallo %s,\n\ndein Konto bei %s wurde freigeschaltet. Du kannst dich ab sofort anmelden und tippen.\n", $member['username'], $siteName)),
-            );
+            $receipts = $this->notifications->sendNotification($notification, MemberTokens::create($member, (string) $member['email'], $siteName), 'de');
         } catch (\Throwable) {
             return 'approved_no_mail';
         }
 
-        return 'approved';
+        return $receipts->count() > 0 && $receipts->wereAllDelivered() ? 'approved' : 'approved_no_mail';
     }
 }

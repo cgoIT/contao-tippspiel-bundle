@@ -16,8 +16,8 @@ use Cgoit\TippspielBundle\Member\MemberApprovalService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\RawMessage;
+use Terminal42\NotificationCenterBundle\NotificationCenter;
+use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
 class MemberApprovalServiceTest extends TestCase
 {
@@ -26,7 +26,7 @@ class MemberApprovalServiceTest extends TestCase
     protected function setUp(): void
     {
         $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $this->db->executeStatement('CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, email TEXT, `groups` TEXT, disable INTEGER, tippspielPending INTEGER, tstamp INTEGER)');
+        $this->db->executeStatement('CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, firstname TEXT, lastname TEXT, email TEXT, `groups` TEXT, disable INTEGER, tippspielPending INTEGER, tstamp INTEGER)');
         $this->db->executeStatement('CREATE TABLE tl_member_group (id INTEGER PRIMARY KEY, name TEXT, disable TEXT)');
         $this->db->insert('tl_member_group', ['id' => 4, 'name' => 'Tipper', 'disable' => 0]);
         $this->db->insert('tl_member', ['id' => 1, 'username' => 'neu', 'email' => 'neu@example.com', 'groups' => null, 'disable' => 1, 'tippspielPending' => 1]);
@@ -35,14 +35,19 @@ class MemberApprovalServiceTest extends TestCase
 
     public function testApprovesPendingMemberAndSendsMail(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->once())
-            ->method('send')
-            ->with($this->isInstanceOf(RawMessage::class))
+            ->method('sendNotification')
+            ->with(
+                6,
+                $this->callback(static fn (array $t): bool => 'neu@example.com' === $t['recipient_email']),
+                'de',
+            )
+            ->willReturn($this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]))
         ;
 
-        $this->assertSame('approved', (new MemberApprovalService($this->db, $mailer))->approve(1, 'admin@example.com', 'Tippspiel'));
+        $this->assertSame('approved', (new MemberApprovalService($this->db, $mailer))->approve(1, 6, 'Tippspiel'));
 
         $row = $this->db->fetchAssociative('SELECT * FROM tl_member WHERE id = 1');
         $this->assertSame([0, 0, 'a:1:{i:0;s:1:"4";}'], [(int) $row['disable'], (int) $row['tippspielPending'], $row['groups']]);
@@ -50,22 +55,22 @@ class MemberApprovalServiceTest extends TestCase
 
     public function testIgnoresMembersNotWaiting(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->never())
-            ->method('send')
+            ->method('sendNotification')
         ;
 
-        $this->assertSame('not_pending', (new MemberApprovalService($this->db, $mailer))->approve(2, 'admin@example.com', 'Tippspiel'));
+        $this->assertSame('not_pending', (new MemberApprovalService($this->db, $mailer))->approve(2, 6, 'Tippspiel'));
         $this->assertSame(1, (int) $this->db->fetchOne('SELECT disable FROM tl_member WHERE id = 2'));
     }
 
     public function testMemberIsApprovedEvenWithoutSenderAddress(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->never())
-            ->method('send')
+            ->method('sendNotification')
         ;
 
         $this->assertSame('approved_no_mail', (new MemberApprovalService($this->db, $mailer))->approve(1));

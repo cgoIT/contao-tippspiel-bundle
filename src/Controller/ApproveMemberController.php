@@ -13,10 +13,10 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Controller;
 
 use Cgoit\TippspielBundle\Member\MemberApprovalService;
+use Cgoit\TippspielBundle\Twig\SiteNameExtension;
 use Contao\Config;
 use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\Message;
-use Contao\StringUtil;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,6 +34,7 @@ class ApproveMemberController
 {
     public function __construct(
         private readonly MemberApprovalService $approval,
+        private readonly SiteNameExtension $site,
         private readonly RouterInterface $router,
         private readonly ContaoFramework $framework,
         #[Autowire(service: 'contao.csrf.token_manager')]
@@ -50,8 +51,7 @@ class ApproveMemberController
         }
 
         $this->framework->initialize();
-        [$name, $address] = StringUtil::splitFriendlyEmail((string) Config::get('adminEmail'));
-        $result = $this->approval->approve($id, $address, '' !== $name ? $name : $request->getHost());
+        $result = $this->approval->approve($id, (int) Config::get('tippspielNotificationApproved'), $this->site->siteName());
 
         match ($result) {
             'approved' => Message::addConfirmation('Das Mitglied wurde freigeschaltet und per E-Mail benachrichtigt.'),
