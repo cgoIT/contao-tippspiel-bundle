@@ -51,7 +51,7 @@ class TippspielBonusRankingController extends AbstractContentElementController
         $ids = array_column($overview['questions'], 'id');
 
         $selected = $request->query->getInt('frage');
-        $selected = \in_array($selected, $ids, true) ? $selected : ($ids[0] ?? 0);
+        $selected = \in_array($selected, $ids, true) ? $selected : 0;
 
         $questions = $overview['questions'];
 

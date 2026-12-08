@@ -108,6 +108,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'bonus_change_note' => 'Nur geänderte Antworten zählen als neue Abgabe und bekommen die aktuelle Punktzahl; unveränderte behalten ihre Abgabezeit. Nach dem letzten Stichtag sind keine Änderungen mehr möglich.',
     'bonus_submitted_at' => 'Abgegeben am %s: %d Punkte je richtigem Tipp',
     'bonus_answer_n' => 'Antwort %d',
+    'bonus_overall' => 'Gesamtwertung',
     'bonus_ranking' => 'Bonus-Rangliste',
     'bonus_reject_closed' => 'Tippschluss vorbei.',
     'bonus_reject_invalid' => 'Ungültige Antwort.',

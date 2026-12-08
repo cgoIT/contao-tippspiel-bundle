@@ -108,6 +108,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'bonus_change_note' => 'Only changed answers count as a new submission and get the current points; unchanged answers keep their submission time. After the last deadline, no more changes are possible.',
     'bonus_submitted_at' => 'Submitted on %s: %d points per hit',
     'bonus_answer_n' => 'Answer %d',
+    'bonus_overall' => 'Overall standing',
     'bonus_ranking' => 'Bonus ranking',
     'bonus_reject_closed' => 'Deadline passed.',
     'bonus_reject_invalid' => 'Invalid answer.',
