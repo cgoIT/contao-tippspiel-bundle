@@ -17,7 +17,8 @@
 
         {% set open_games = fixtures|filter(f => f.open) %}
         {% set missing = open_games|filter(f => f.tipHome is null)|length %}
-        {% set show_result = fixtures|filter(f => f.finalHome is not null or not f.open)|length > 0 %}
+        {% set show_result = fixtures|filter(f => f.scoreHome is not null or not f.open)|length > 0 %}
+        {% set show_points = fixtures|filter(f => f.points is not null)|length > 0 %}
 
         <form method="post" class="tippspiel-predictions">
             <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
@@ -35,6 +36,7 @@
                         <th scope="col">{{ 'tippspiel.match'|trans }}</th>
                         <th scope="col">{{ 'tippspiel.your_tip'|trans }}</th>
                         {% if show_result %}<th scope="col">{{ 'tippspiel.result'|trans }}</th>{% endif %}
+                        {% if show_points %}<th scope="col">{{ 'tippspiel.points'|trans }}</th>{% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -44,7 +46,7 @@
                     {% set day = f.kickoff|date('Y-m-d') %}
                     {% set time = f.kickoff|date('H:i') %}
                     {% if day != last_day %}
-                        <tr class="day-row"><th colspan="{{ show_result ? 4 : 3 }}">{{ ('tippspiel.weekday_' ~ f.kickoff|date('N'))|trans }}, {{ f.kickoff|date('d.m.Y') }}</th></tr>
+                        <tr class="day-row"><th colspan="{{ 3 + (show_result ? 1 : 0) + (show_points ? 1 : 0) }}">{{ ('tippspiel.weekday_' ~ f.kickoff|date('N'))|trans }}, {{ f.kickoff|date('d.m.Y') }}</th></tr>
                         {% set last_time = '' %}
                     {% endif %}
                     <tr class="{{ f.open ? 'open' : 'closed' }}{{ time != last_time ? ' time-start' : '' }}">
@@ -70,7 +72,8 @@
                                 <span aria-label="{{ 'tippspiel.no_tip'|trans }}">&ndash;</span>
                             {% endif %}
                         </td>
-                        {% if show_result %}<td>{% if f.finalHome is not null %}{{ f.finalHome }}:{{ f.finalAway }}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>{% endif %}
+                        {% if show_result %}<td>{% if f.scoreHome is not null %}{{ f.scoreHome }}:{{ f.scoreAway }}{% if f.isLive %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>{% endif %}
+                        {% if show_points %}<td{% if f.exact %} class="exact"{% endif %}>{% if f.points is not null %}<strong>{{ f.points }}</strong>{% if f.isLive %} <small class="tippspiel-live">*</small>{% endif %}{% endif %}</td>{% endif %}
                     </tr>
                     {% set last_day = day %}
                     {% set last_time = time %}
@@ -84,8 +87,15 @@
                     <p>{{ 'tippspiel.status_closing'|trans }} <strong>{{ min(open_games|map(f => f.closesAt))|date('d.m. H:i') }}</strong></p>
                     <p class="tippspiel-predictions__hint">{{ 'tippspiel.predict_hint'|trans([season.closingLeadMinutes]) }}</p>
                     <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
+                {% elseif summary %}
+                    <p class="tippspiel-predictions__status">{{ 'tippspiel.matchday_summary'|trans([summary.points]) }}</p>
+                    {% if summary.place %}<p>{{ 'tippspiel.matchday_place'|trans([summary.place]) }}</p>{% endif %}
                 {% else %}
                     <p class="tippspiel-predictions__status">{{ 'tippspiel.predict_closed'|trans }}</p>
+                {% endif %}
+                {% if points_sum is not null and not summary %}
+                    <p>{{ 'tippspiel.points_so_far'|trans([points_sum]) }}</p>
+                    {% if fixtures|filter(f => f.isLive)|length %}<p class="tippspiel-predictions__hint">* {{ 'tippspiel.live_part_note'|trans }}</p>{% endif %}
                 {% endif %}
             </aside>
         </form>
