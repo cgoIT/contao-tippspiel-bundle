@@ -21,6 +21,10 @@
             <p class="tippspiel-notice tippspiel-error" role="alert">{{ 'tippspiel.rejected'|trans }}</p>
         {% endif %}
 
+        {% set open_games = fixtures|filter(f => f.open) %}
+        {% set missing = open_games|filter(f => f.tipHome is null)|length %}
+        {% set show_result = fixtures|filter(f => f.finalHome is not null or not f.open)|length > 0 %}
+
         <form method="post" class="tippspiel-predictions">
             <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
             <table>
@@ -30,7 +34,7 @@
                         <th scope="col">{{ 'tippspiel.kickoff'|trans }}</th>
                         <th scope="col">{{ 'tippspiel.match'|trans }}</th>
                         <th scope="col">{{ 'tippspiel.your_tip'|trans }}</th>
-                        <th scope="col">{{ 'tippspiel.result'|trans }}</th>
+                        {% if show_result %}<th scope="col">{{ 'tippspiel.result'|trans }}</th>{% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -58,12 +62,21 @@
                                 <span aria-label="{{ 'tippspiel.no_tip'|trans }}">&ndash;</span>
                             {% endif %}
                         </td>
-                        <td>{% if f.finalHome is not null %}{{ f.finalHome }}:{{ f.finalAway }}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>
+                        {% if show_result %}<td>{% if f.finalHome is not null %}{{ f.finalHome }}:{{ f.finalAway }}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>{% endif %}
                     </tr>
                 {% endfor %}
                 </tbody>
             </table>
-            <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
+            <aside class="tippspiel-predictions__aside">
+                {% if open_games %}
+                    <p class="tippspiel-predictions__status">{% if missing %}{{ 'tippspiel.status_missing'|trans([missing, open_games|length]) }}{% else %}{{ 'tippspiel.status_done'|trans }}{% endif %}</p>
+                    <p>{{ 'tippspiel.status_closing'|trans }} <strong>{{ min(open_games|map(f => f.closesAt))|date('d.m. H:i') }}</strong></p>
+                    <p class="tippspiel-predictions__hint">{{ 'tippspiel.predict_hint'|trans([season.closingLeadMinutes]) }}</p>
+                    <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
+                {% else %}
+                    <p class="tippspiel-predictions__status">{{ 'tippspiel.predict_closed'|trans }}</p>
+                {% endif %}
+            </aside>
         </form>
     {% endif %}
 {% endblock %}
