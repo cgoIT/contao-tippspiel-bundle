@@ -61,7 +61,12 @@ class TippspielSeasonRankingController extends AbstractContentElementController
         $template->set('last_matchday', $data['lastMatchday']);
         $template->set('live', $data['live']);
         $template->set('matchdays', $rated);
-        $template->set('selected', $cutoff ?? ($rated[\count($rated) - 1] ?? 0));
+        $selected = $cutoff ?? ($rated[\count($rated) - 1] ?? 0);
+        $index = array_search($selected, $rated, true);
+
+        $template->set('selected', $selected);
+        $template->set('prev', false !== $index ? ($rated[$index - 1] ?? null) : null);
+        $template->set('next', false !== $index ? ($rated[$index + 1] ?? null) : null);
         $template->set('base_url', strtok($request->getUri(), '?'));
 
         return $template->getResponse();

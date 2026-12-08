@@ -16,7 +16,20 @@
             <p class="tippspiel-notice tippspiel-live" role="status">{{ 'tippspiel.live_notice'|trans }}</p>
         {% endif %}
 
-        <table class="tippspiel-ranking">
+        <dl class="tippspiel-legend tippspiel-legend--inline">
+            <dt>E</dt><dd>{{ 'tippspiel.exact_long'|trans }}</dd>
+            <dt>T</dt><dd>{{ 'tippspiel.tendency_long'|trans }}</dd>
+            <dt>X</dt><dd>{{ 'tippspiel.extra_long'|trans }}</dd>
+            <dt>B</dt><dd>{{ 'tippspiel.questions_long'|trans }}</dd>
+        </dl>
+
+        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
+            {% if prev %}<a href="{{ base_url }}?matchday={{ prev }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([prev]) }}</a>{% endif %}
+            <strong>{{ 'tippspiel.cutoff_after'|trans([selected]) }}</strong>
+            {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
+        </nav>
+
+        <table class="tippspiel-ranking tippspiel-ranking--season">
             <caption class="invisible">{{ 'tippspiel.season_ranking'|trans([season.title]) }}</caption>
             <thead>
                 <tr>
@@ -34,8 +47,8 @@
             <tbody>
             {% for row in rows %}
                 <tr{% if row.own %} class="own" aria-current="true"{% endif %}>
-                    <td>
-                        {{ row.place }}.
+                    <td class="place{% if row.place <= 3 %} place--{{ row.place }}{% endif %}">
+                        <span class="place__n">{{ row.place }}.</span>
                         {% if row.previousPlace is not null %}
                             <small class="trend trend-{{ row.trend > 0 ? 'up' : (row.trend < 0 ? 'down' : 'same') }}">
                                 <span aria-hidden="true">{{ row.trend > 0 ? '▲' : (row.trend < 0 ? '▼' : '►') }}</span>
@@ -57,12 +70,6 @@
             </tbody>
         </table>
 
-        <dl class="tippspiel-legend">
-            <dt>E</dt><dd>{{ 'tippspiel.exact_long'|trans }}</dd>
-            <dt>T</dt><dd>{{ 'tippspiel.tendency_long'|trans }}</dd>
-            <dt>X</dt><dd>{{ 'tippspiel.extra_long'|trans }}</dd>
-            <dt>B</dt><dd>{{ 'tippspiel.questions_long'|trans }}</dd>
-        </dl>
         <p>{{ 'tippspiel.bonus_included'|trans }}</p>
 
         <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.cutoff'|trans }}">

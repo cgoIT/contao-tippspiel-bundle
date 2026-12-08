@@ -33,6 +33,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'login_required' => 'Please log in to place your predictions.',
     'no_season' => 'There is no season running at the moment.',
     'matchday_nav' => 'Choose matchday',
+    'cutoff_after' => 'Standing after matchday %d',
     'matchday_n' => 'Matchday %d',
     'saved' => 'Your predictions have been saved.',
     'rejected' => 'Not all predictions could be saved.',

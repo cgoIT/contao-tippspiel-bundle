@@ -33,6 +33,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'login_required' => 'Bitte melde dich an, um zu tippen.',
     'no_season' => 'Zurzeit läuft keine Saison.',
     'matchday_nav' => 'Spieltag wählen',
+    'cutoff_after' => 'Stand nach dem %d. Spieltag',
     'matchday_n' => '%d. Spieltag',
     'saved' => 'Deine Tipps wurden gespeichert.',
     'rejected' => 'Nicht alle Tipps konnten gespeichert werden.',
