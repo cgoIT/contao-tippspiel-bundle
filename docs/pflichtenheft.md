@@ -607,6 +607,10 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison. Sieger je vollständig beendetem Spieltag (bei völligem Gleichstand mehrere), Siege je Tipper, höchster Spieltagssieg der Saison (bei Gleichstand alle); in abgeschlossenen Saisons zählt ein Spieltag auch mit einem Spiel ohne Ergebnis. Gegen alle Altsaisons geprüft. Zusätzlich das kompakte **Frontend-Modul** „Spieltagssieger (kompakt)" für Startseite und Layout-Spalten (Sieger des zuletzt beendeten Spieltags); es ist das einzige Modul, alles andere sind Inhaltselemente. Die Geldbeträge folgen mit P2.1
 - [ ] **P2.6 Registrierung mit Freischaltung** (5e)
 
+### Abschluss — Livegang
+
+- [ ] **P4.1 Livegang-Plan** (zuletzt, nach P1.10) — Die Dev-Seiten, -Artikel und -Elemente gibt es nur in der Dev-Datenbank und dürfen nicht von Hand im Live-System nachgebaut werden. Der Plan muss klären: (a) Seitenstruktur, Artikel, Inhaltselemente, Module und Layout reproduzierbar übertragen (z. B. Export/Import oder Skript/Migration); (b) Testdaten entfernen (Testmitglied, Staging-Schema des Altbestands); (c) Datenübernahme als wiederholbarer Lauf: kurz vor dem Umschalten Tipps, Bonusantworten, Mitglieder und Zahlungen noch einmal aus dem Altsystem übernehmen (Delta-Import, Probelauf mit Regressionsvergleich); (d) Umschalt-Ablauf mit Tippsperre/Wartungsfenster, Passwort-Start der Mitglieder, Cron-Abgleich, Rückfallplan.
+
 ### Phase 3 — Historie
 
 - [x] **P3.1 Ewige Rangliste** über alle Saisons der Liga einschließlich der laufenden (Saisons, Tipps, E, T, X, B, Punkte; Reihenfolge nach 5.7; Meistersterne). Summen gegen das Altsystem geprüft, Abweichungen nur durch die bekannten Altbestandsfälle (ausgeblendete Mitglieder, Absteiger-Frage 2015/16)
