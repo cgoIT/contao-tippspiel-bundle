@@ -85,17 +85,21 @@
                 {% if open_games %}
                     <p class="tippspiel-predictions__status">{% if missing %}{{ 'tippspiel.status_missing'|trans([missing, open_games|length]) }}{% else %}{{ 'tippspiel.status_done'|trans }}{% endif %}</p>
                     <p>{{ 'tippspiel.status_closing'|trans }} <strong>{{ min(open_games|map(f => f.closesAt))|date('d.m. H:i') }}</strong></p>
+                    {% if points_sum is not null %}
+                        <p><strong>{{ 'tippspiel.points_so_far'|trans([points_sum]) }}</strong>{% if fixtures|filter(f => f.isLive)|length %} *{% endif %}</p>
+                    {% endif %}
                     <p class="tippspiel-predictions__hint">{{ 'tippspiel.predict_hint'|trans([season.closingLeadMinutes]) }}</p>
+                    {% if fixtures|filter(f => f.isLive)|length %}<p class="tippspiel-predictions__hint">* {{ 'tippspiel.live_part_note'|trans }}</p>{% endif %}
                     <button type="submit">{{ 'tippspiel.submit'|trans }}</button>
                 {% elseif summary %}
                     <p class="tippspiel-predictions__status">{{ 'tippspiel.matchday_summary'|trans([summary.points]) }}</p>
                     {% if summary.place %}<p>{{ 'tippspiel.matchday_place'|trans([summary.place]) }}</p>{% endif %}
                 {% else %}
                     <p class="tippspiel-predictions__status">{{ 'tippspiel.predict_closed'|trans }}</p>
-                {% endif %}
-                {% if points_sum is not null and not summary %}
-                    <p>{{ 'tippspiel.points_so_far'|trans([points_sum]) }}</p>
+                    {% if points_sum is not null %}
+                        <p>{{ 'tippspiel.points_so_far'|trans([points_sum]) }}</p>
                     {% if fixtures|filter(f => f.isLive)|length %}<p class="tippspiel-predictions__hint">* {{ 'tippspiel.live_part_note'|trans }}</p>{% endif %}
+                {% endif %}
                 {% endif %}
             </aside>
         </form>
