@@ -120,4 +120,10 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'prizes_error_pot_too_small' => 'The matchday prizes exceed the pot; please check the prize distribution of the season.',
     'prizes_error_percentage_sum' => 'The percentages do not add up to 100 %; please check the prize distribution of the season.',
     'prizes_error_fixed_sum' => 'The fixed amounts do not equal the pot minus special prizes; please check the prize distribution of the season.',
+    'show' => 'Show',
+    'stats_exact' => 'Exact hits',
+    'stats_other' => 'Hits by difference or tendency',
+    'stats_matchday_bonus' => 'Matchday bonus',
+    'stats_wins' => 'Matchday wins',
+    'stats_none' => 'This tipper has no score in this season yet.',
 ];

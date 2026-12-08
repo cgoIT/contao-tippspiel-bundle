@@ -29,10 +29,20 @@ $GLOBALS['TL_DCA']['tl_member']['fields']['tippspielPending'] = [
     'sql' => ['type' => 'boolean', 'default' => false],
 ];
 
+// Mail-Abos (5c): Standard ja, der Tipper ändert sie selbst im Profil; der Versand folgt mit P2.3
+foreach (['tippspielMailReminder', 'tippspielMailRanking'] as $field) {
+    $GLOBALS['TL_DCA']['tl_member']['fields'][$field] = [
+        'inputType' => 'checkbox',
+        'default' => true,
+        'eval' => ['feEditable' => true, 'feGroup' => 'personal', 'tl_class' => 'w50 m12'],
+        'sql' => ['type' => 'boolean', 'default' => true],
+    ];
+}
+
 $GLOBALS['TL_DCA']['tl_member']['list']['operations']['tippspielApprove'] = ['icon' => 'ok.svg', 'primary' => true];
 
 PaletteManipulator::create()
     ->addLegend('tippspiel_legend', 'account_legend', PaletteManipulator::POSITION_AFTER)
-    ->addField(['tippspielPending', 'tippspielPaysStake'], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
+    ->addField(['tippspielPending', 'tippspielPaysStake', 'tippspielMailReminder', 'tippspielMailRanking'], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
     ->applyToPalette('default', 'tl_member')
 ;

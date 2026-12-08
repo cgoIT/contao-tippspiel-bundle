@@ -120,4 +120,10 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'prizes_error_pot_too_small' => 'Die Spieltagspreise übersteigen den Pott; bitte die Gewinnverteilung der Saison prüfen.',
     'prizes_error_percentage_sum' => 'Die Prozentsätze ergeben nicht 100 %; bitte die Gewinnverteilung der Saison prüfen.',
     'prizes_error_fixed_sum' => 'Die Festbeträge ergeben nicht den Pott abzüglich der Sonderpreise; bitte die Gewinnverteilung der Saison prüfen.',
+    'show' => 'Anzeigen',
+    'stats_exact' => 'Exakte Treffer',
+    'stats_other' => 'Treffer mit Differenz oder Tendenz',
+    'stats_matchday_bonus' => 'Spieltagsbonus',
+    'stats_wins' => 'Spieltagssiege',
+    'stats_none' => 'Für diesen Tipper gibt es in dieser Saison noch keine Wertung.',
 ];
