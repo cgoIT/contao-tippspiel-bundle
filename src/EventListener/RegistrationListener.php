@@ -12,21 +12,25 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\EventListener;
 
+use Cgoit\TippspielBundle\Member\RegistrationConfirmationService;
+use Contao\Config;
 use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
-use Doctrine\DBAL\Connection;
+use Contao\Environment;
+use Contao\MemberModel;
+use Contao\StringUtil;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /**
- * Registrierung mit Freischaltung (5e): neue Konten sind deaktiviert (Contao) und werden hier als „wartet auf Freischaltung" markiert.
+ * Registrierung mit Freischaltung (5e): neue Konten sind deaktiviert (Contao); nach der Bestätigung der E-Mail-Adresse werden sie hier als „wartet auf Freischaltung" markiert.
  */
 class RegistrationListener
 {
     public function __construct(
-        private readonly Connection $db,
+        private readonly RegistrationConfirmationService $confirmation,
         private readonly RouterInterface $router,
         #[Autowire(service: 'contao.csrf.token_manager')]
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
@@ -35,10 +39,14 @@ class RegistrationListener
     ) {
     }
 
-    #[AsHook('createNewUser')]
-    public function markPending(int $userId): void
+    /**
+     * Contao aktiviert das Konto nach dem Klick auf den Bestätigungslink; die Freischaltung bleibt beim Admin.
+     */
+    #[AsHook('activateAccount')]
+    public function markPending(MemberModel $member): void
     {
-        $this->db->update('tl_member', ['tippspielPending' => 1], ['id' => $userId]);
+        [$name, $address] = StringUtil::splitFriendlyEmail((string) Config::get('adminEmail'));
+        $this->confirmation->confirm((int) $member->id, $address, '' !== $name ? $name : Environment::get('host'));
     }
 
     /**
