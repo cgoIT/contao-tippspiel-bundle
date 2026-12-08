@@ -49,7 +49,7 @@
                         {% set mine = m.winners|filter(w => w.member == own_id)|length > 0 %}
                         <tr{% if mine %} class="own"{% endif %}>
                             <th scope="row">{{ m.matchday }}.</th>
-                            <td>{% for w in m.winners %}<span class="winner{{ w.member == own_id ? ' winner--own' : '' }}">{{ w.name }}</span>{% endfor %}</td>
+                            <td>{% for w in m.winners %}{{ w.name }}{{ not loop.last ? ', ' }}{% endfor %}</td>
                             <td><strong>{{ m.points }}</strong></td>
                         </tr>
                     {% endfor %}
