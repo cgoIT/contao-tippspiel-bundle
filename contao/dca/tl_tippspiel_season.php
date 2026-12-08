@@ -67,6 +67,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'stakes' => ['href' => 'table=tl_tippspiel_stake', 'icon' => 'chart.svg'],
             'adjustments' => ['href' => 'table=tl_tippspiel_adjustment', 'icon' => 'edit.svg'],
             'importFixtures' => ['icon' => 'sync.svg'],
+            'sendRanking' => ['icon' => 'resend.svg'],
             'copy',
             'delete',
             'show',

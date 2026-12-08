@@ -49,6 +49,17 @@ class SeasonOperationListener
         $this->setImportUrl($operation, (int) $this->requestStack->getCurrentRequest()?->query->get('id'));
     }
 
+    #[AsCallback('tl_tippspiel_season', 'list.operations.sendRanking.button')]
+    public function sendRanking(DataContainerOperation $operation): void
+    {
+        $operation->setUrl($this->router->generate('cgoit_tippspiel_send_ranking_mail', [
+            'id' => (int) $operation->getRecord()['id'],
+            'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
+        ]));
+
+        $operation['attributes']->set('onclick', "return confirm('Ranglisten-Mail für den letzten gewerteten Spieltag jetzt an alle Empfänger senden, die sie noch nicht bekommen haben?')");
+    }
+
     #[AsCallback('tl_tippspiel_mailing', 'list.operations.send.button')]
     public function sendMailing(DataContainerOperation $operation): void
     {

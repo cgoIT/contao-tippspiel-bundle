@@ -446,8 +446,8 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
       Saisonrangliste mit Veränderung zum Vorspieltag, Link zur Rangliste (Anzahl Plätze: Einstellung, Standard 10)
 - [x] Idempotent: je Tipper und Spieltag genau eine Mail; ein später korrigiertes Ergebnis
       löst keine zweite Mail aus
-- [ ] Unvollständige Spieltage (verlegte Spiele) lösen **keine** Mail aus, bis alle Spiele
-      beendet sind; Admin kann den Versand manuell anstoßen
+- [x] Unvollständige Spieltage (verlegte Spiele) lösen **keine** Mail aus, bis alle Spiele
+      beendet sind; Admin kann den Versand manuell anstoßen (Schaltfläche an der Saison, für den letzten gewerteten Spieltag)
 
 ### Gemeinsame Abnahmekriterien
 

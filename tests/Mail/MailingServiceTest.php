@@ -62,7 +62,7 @@ class MailingServiceTest extends TestCase
                     $tokens[$t['member_username']] = $t;
 
                     return $this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]);
-                }
+                },
             )
         ;
 
