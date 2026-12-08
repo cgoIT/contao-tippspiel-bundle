@@ -32,7 +32,7 @@ abstract class AbstractTippspielNotificationType implements NotificationTypeInte
         $name = $this->getName();
         $definitions = [$this->factory->create(EmailTokenDefinition::class, 'recipient_email', $name.'.recipient_email')];
 
-        foreach (['member_name', 'member_username', 'site_name', 'season', 'matchday', 'link_main', 'link_imprint', 'link_privacy', 'link_profile', ...$this->textTokens()] as $token) {
+        foreach (['member_name', 'member_username', 'site_name', 'season', 'matchday', 'link_main', ...$this->textTokens()] as $token) {
             $definitions[] = $this->factory->create(TextTokenDefinition::class, $token, $name.'.'.$token);
         }
 

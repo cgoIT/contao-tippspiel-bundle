@@ -21,9 +21,6 @@ $common = [
     'season' => 'Saison',
     'matchday' => 'Spieltag',
     'link_main' => 'Link zur Seite der Mail (Tippen bzw. Rangliste)',
-    'link_imprint' => 'Link zum Impressum (leer, wenn nicht eingestellt)',
-    'link_privacy' => 'Link zum Datenschutz (leer, wenn nicht eingestellt)',
-    'link_profile' => 'Link zum Profil (leer, wenn nicht eingestellt)',
 ];
 
 foreach ([

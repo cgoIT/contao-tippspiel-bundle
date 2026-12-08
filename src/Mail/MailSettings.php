@@ -20,7 +20,7 @@ final readonly class MailSettings
     /**
      * @param list<int>             $reminderHours Vorlauf der Erinnerungen vor dem ersten offenen Anstoß, in Stunden
      * @param string                $rankingTime   Uhrzeit „HH:MM“ am Folgetag
-     * @param array<string, string> $links         main, tipping, ranking, imprint, privacy, profile (leer = nicht gesetzt)
+     * @param array<string, string> $links         tipping, ranking (leer = nicht gesetzt)
      */
     public function __construct(
         public int $reminderNotification,

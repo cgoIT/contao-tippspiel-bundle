@@ -232,9 +232,6 @@ class MailService
             'season' => (string) ($season['title'] ?? ''),
             'matchday' => (string) $matchday,
             'link_main' => $settings->links[$link] ?? '',
-            'link_imprint' => $settings->links['imprint'] ?? '',
-            'link_privacy' => $settings->links['privacy'] ?? '',
-            'link_profile' => $settings->links['profile'] ?? '',
         ];
 
         try {

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Mail;
 
+use Cgoit\TippspielBundle\Twig\SiteNameExtension;
 use Contao\Config;
 use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\CoreBundle\Routing\ContentUrlGenerator;
@@ -23,11 +24,12 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  */
 class MailSettingsFactory
 {
-    private const PAGES = ['tipping' => 'tippspielPageTipping', 'ranking' => 'tippspielPageRanking', 'imprint' => 'tippspielPageImprint', 'privacy' => 'tippspielPagePrivacy', 'profile' => 'tippspielPageProfile'];
+    private const PAGES = ['tipping' => 'tippspielPageTipping', 'ranking' => 'tippspielPageRanking'];
 
     public function __construct(
         private readonly ContaoFramework $framework,
         private readonly ContentUrlGenerator $urls,
+        private readonly SiteNameExtension $site,
     ) {
     }
 
@@ -37,7 +39,6 @@ class MailSettingsFactory
 
         $hours = array_values(array_filter(array_map('intval', preg_split('/\D+/', (string) Config::get('tippspielReminderHours'), -1, PREG_SPLIT_NO_EMPTY) ?: []), static fn (int $h): bool => $h > 0));
         $time = (string) Config::get('tippspielRankingTime');
-        $root = PageModel::findOneBy(['type=?', 'fallback=?'], ['root', '1']);
 
         $links = [];
 
@@ -53,7 +54,7 @@ class MailSettingsFactory
             'immediate' === Config::get('tippspielRankingMode'),
             1 === preg_match('/^([01]?\d|2[0-3]):[0-5]\d$/', $time) ? $time : '08:00',
             $links,
-            null === $root ? '' : ('' !== (string) $root->pageTitle ? (string) $root->pageTitle : (string) $root->title),
+            $this->site->siteName(),
         );
     }
 }

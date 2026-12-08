@@ -19,6 +19,3 @@ $GLOBALS['TL_LANG']['tl_settings']['tippspielRankingModes'] = ['nextday' => 'Fol
 $GLOBALS['TL_LANG']['tl_settings']['tippspielRankingTime'] = ['Ranglisten-Mail: Uhrzeit', 'Uhrzeit am Folgetag im Format HH:MM (Standard: 08:00).'];
 $GLOBALS['TL_LANG']['tl_settings']['tippspielPageTipping'] = ['Seite Tippen', 'Ziel des Links in der Tipperinnerung.'];
 $GLOBALS['TL_LANG']['tl_settings']['tippspielPageRanking'] = ['Seite Rangliste', 'Ziel des Links in der Ranglisten-Mail.'];
-$GLOBALS['TL_LANG']['tl_settings']['tippspielPageImprint'] = ['Seite Impressum', 'Link im Fuß der Mails.'];
-$GLOBALS['TL_LANG']['tl_settings']['tippspielPagePrivacy'] = ['Seite Datenschutz', 'Link im Fuß der Mails.'];
-$GLOBALS['TL_LANG']['tl_settings']['tippspielPageProfile'] = ['Seite Profil', 'Link im Fuß der Mails; dort lassen sich die Mails abbestellen.'];

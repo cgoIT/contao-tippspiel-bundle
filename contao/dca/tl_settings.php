@@ -13,7 +13,7 @@ declare(strict_types=1);
 use Contao\CoreBundle\DataContainer\PaletteManipulator;
 
 /** Einstellungen des Tippspiels, die nicht an eine Saison gebunden sind (System > Einstellungen). */
-$pages = ['tippspielPageTipping', 'tippspielPageRanking', 'tippspielPageImprint', 'tippspielPagePrivacy', 'tippspielPageProfile'];
+$pages = ['tippspielPageTipping', 'tippspielPageRanking'];
 
 foreach ($pages as $field) {
     $GLOBALS['TL_DCA']['tl_settings']['fields'][$field] = [
