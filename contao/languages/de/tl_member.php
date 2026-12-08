@@ -12,3 +12,5 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_member']['tippspiel_legend'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['tl_member']['tippspielPaysStake'] = ['Muss Einsatz zahlen', 'Abwählen für Mitglieder, die nicht mitzahlen (zum Beispiel Admin). Wirkt, sobald in der Saison Einsätze und Gewinne aktiv sind.'];
+$GLOBALS['TL_LANG']['tl_member']['tippspielPending'] = ['Wartet auf Freischaltung', 'Selbst registriert, vom Admin noch nicht freigeschaltet. Das Konto bleibt deaktiviert, bis es freigeschaltet wird.'];
+$GLOBALS['TL_LANG']['tl_member']['tippspielApprove'] = ['Freischalten', 'Mitglied ID %s freischalten'];

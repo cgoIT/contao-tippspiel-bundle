@@ -21,8 +21,18 @@ $GLOBALS['TL_DCA']['tl_member']['fields']['tippspielPaysStake'] = [
     'sql' => ['type' => 'boolean', 'default' => true],
 ];
 
+// Selbst registriert und noch nicht freigeschaltet (5e); RegistrationListener setzt es, ApproveMemberController löscht es
+$GLOBALS['TL_DCA']['tl_member']['fields']['tippspielPending'] = [
+    'inputType' => 'checkbox',
+    'filter' => true,
+    'eval' => ['doNotCopy' => true, 'tl_class' => 'w50 m12'],
+    'sql' => ['type' => 'boolean', 'default' => false],
+];
+
+$GLOBALS['TL_DCA']['tl_member']['list']['operations']['tippspielApprove'] = ['icon' => 'ok.svg', 'primary' => true];
+
 PaletteManipulator::create()
     ->addLegend('tippspiel_legend', 'account_legend', PaletteManipulator::POSITION_AFTER)
-    ->addField('tippspielPaysStake', 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
+    ->addField(['tippspielPending', 'tippspielPaysStake'], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
     ->applyToPalette('default', 'tl_member')
 ;
