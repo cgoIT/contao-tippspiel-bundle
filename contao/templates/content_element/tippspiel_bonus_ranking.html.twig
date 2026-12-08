@@ -8,52 +8,67 @@
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
-        {% if ranking %}
-            <h3>{{ 'tippspiel.bonus_ranking'|trans }}</h3>
-            <table class="tippspiel-bonus-ranking">
-                <tbody>
-                {% for r in ranking %}
-                    <tr{% if r.member == own_id %} class="own"{% endif %}><th scope="row">{{ r.name }}</th><td>{{ r.points }}</td></tr>
-                {% endfor %}
-                </tbody>
-            </table>
-        {% endif %}
-
-        <nav class="tippspiel-bonus-nav" aria-label="{{ 'tippspiel.bonus_question_nav'|trans }}">
-            <ul>
-            {% for q in questions %}
-                <li>{% if q.id == selected %}<strong>{{ q.title }}</strong>{% else %}<a href="{{ base_url }}?frage={{ q.id }}">{{ q.title }}</a>{% endif %}</li>
-            {% endfor %}
-            </ul>
-        </nav>
-
-        {% for q in questions %}{% if q.id == selected %}
-            <section class="tippspiel-bonus-answers">
-                <h3>{{ q.title }}</h3>
-                {% if q.ends %}
-                    <p>{{ (q.visible ? 'tippspiel.bonus_ended' : 'tippspiel.bonus_ends')|trans([q.ends|date('d.m.y'), q.ends|date('H:i')]) }}</p>
-                {% endif %}
-                <table>
+        <div class="tippspiel-bonus-page">
+            {% if ranking %}
+                <table class="tippspiel-ranking tippspiel-bonus-ranking">
+                    <caption class="invisible">{{ 'tippspiel.bonus_ranking'|trans }}</caption>
                     <thead>
                         <tr>
-                            <th scope="col">{{ 'tippspiel.bonus_tipper'|trans }}</th>
-                            <th scope="col">{{ 'tippspiel.bonus_answer'|trans }}</th>
-                            <th scope="col">{{ 'tippspiel.bonus_submitted'|trans }}</th>
-                            <th scope="col">{{ 'tippspiel.bonus_points'|trans }}</th>
+                            <th scope="col">{{ 'tippspiel.place'|trans }}</th>
+                            <th scope="col">{{ 'tippspiel.tipper'|trans }}</th>
+                            <th scope="col">{{ 'tippspiel.points'|trans }}</th>
                         </tr>
                     </thead>
                     <tbody>
-                    {% for e in q.entries %}
-                        <tr{% if e.member == own_id %} class="own"{% endif %}>
-                            <th scope="row">{{ e.name }}</th>
-                            <td>{{ e.answers|join(', ') }}</td>
-                            <td>{{ e.at|date('d.m.y H:i') }}</td>
-                            <td>{{ e.points is not null ? e.points : '–' }}</td>
+                    {% for r in ranking %}
+                        <tr{% if r.member == own_id %} class="own" aria-current="true"{% endif %}>
+                            <td class="place{% if r.place <= 3 and r.points > 0 %} place--{{ r.place }}{% endif %}"><span class="place__n">{{ r.place }}.</span></td>
+                            <th scope="row">{{ r.name }}</th>
+                            <td><strong>{{ r.points }}</strong></td>
                         </tr>
                     {% endfor %}
                     </tbody>
                 </table>
-            </section>
-        {% endif %}{% endfor %}
+            {% endif %}
+
+            <div class="tippspiel-bonus-page__main">
+                <nav class="tippspiel-bonus-nav" aria-label="{{ 'tippspiel.bonus_question_nav'|trans }}">
+                    <ul>
+                    {% for q in questions %}
+                        <li>{% if q.id == selected %}<strong aria-current="true" title="{{ q.title }}">{{ loop.index }}</strong>{% else %}<a href="{{ base_url }}?frage={{ q.id }}" title="{{ q.title }}">{{ loop.index }}</a>{% endif %}</li>
+                    {% endfor %}
+                    </ul>
+                </nav>
+
+                {% for q in questions %}{% if q.id == selected %}
+                    <section class="tippspiel-bonus-answers">
+                        <h3>{{ q.title }}</h3>
+                        {% if q.ends %}
+                            <p class="tippspiel-matchday-note">{{ (q.visible ? 'tippspiel.bonus_ended' : 'tippspiel.bonus_ends')|trans([q.ends_date, q.ends_time]) }}</p>
+                        {% endif %}
+                        <table class="tippspiel-bonus-entries">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ 'tippspiel.bonus_tipper'|trans }}</th>
+                                    <th scope="col">{{ 'tippspiel.bonus_answer'|trans }}</th>
+                                    <th scope="col">{{ 'tippspiel.bonus_submitted'|trans }}</th>
+                                    <th scope="col">{{ 'tippspiel.bonus_points'|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for e in q.entries %}
+                                <tr{% if e.member == own_id %} class="own"{% endif %}>
+                                    <th scope="row">{{ e.name }}</th>
+                                    <td>{{ e.answers|join(', ') }}</td>
+                                    <td>{{ e.at_label }}</td>
+                                    <td>{% if e.points is null %}<span class="badge badge--open">–</span>{% else %}<span class="badge{{ e.points > 0 ? ' badge--hit' : '' }}">{{ e.points }}</span>{% endif %}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </section>
+                {% endif %}{% endfor %}
+            </div>
+        </div>
     {% endif %}
 {% endblock %}

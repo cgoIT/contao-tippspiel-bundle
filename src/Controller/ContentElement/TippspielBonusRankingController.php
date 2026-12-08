@@ -15,6 +15,7 @@ namespace Cgoit\TippspielBundle\Controller\ContentElement;
 use Cgoit\TippspielBundle\Bonus\BonusPredictionService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\ContentModel;
+use Contao\Date;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
@@ -52,8 +53,34 @@ class TippspielBonusRankingController extends AbstractContentElementController
         $selected = $request->query->getInt('frage');
         $selected = \in_array($selected, $ids, true) ? $selected : ($ids[0] ?? 0);
 
-        $template->set('questions', $overview['questions']);
-        $template->set('ranking', $overview['ranking']);
+        $questions = $overview['questions'];
+
+        foreach ($questions as &$question) {
+            $question['ends_date'] = $question['ends'] ? Date::parse('d.m.Y', (int) $question['ends']) : '';
+            $question['ends_time'] = $question['ends'] ? Date::parse('H:i', (int) $question['ends']) : '';
+
+            foreach ($question['entries'] as &$entry) {
+                $entry['at_label'] = Date::parse('d.m.Y, H:i', (int) $entry['at']);
+            }
+
+            unset($entry);
+        }
+
+        unset($question);
+
+        // Plätze mit Gleichstand: gleiche Punkte, gleicher Platz
+        $ranking = $overview['ranking'];
+        $place = 0;
+
+        foreach ($ranking as $i => &$row) {
+            $place = 0 < $i && $row['points'] === $ranking[$i - 1]['points'] ? $place : $i + 1;
+            $row['place'] = $place;
+        }
+
+        unset($row);
+
+        $template->set('questions', $questions);
+        $template->set('ranking', $ranking);
         $template->set('selected', $selected);
         $template->set('own_id', (int) $user->id);
         $template->set('base_url', strtok($request->getUri(), '?'));
