@@ -50,7 +50,7 @@ class MailSettingsFactory
         return new MailSettings(
             (int) Config::get('tippspielNotificationReminder'),
             (int) Config::get('tippspielNotificationRanking'),
-            [] === $hours ? [24, 2] : $hours,
+            [] === $hours ? [24] : $hours,
             'immediate' === Config::get('tippspielRankingMode'),
             1 === preg_match('/^([01]?\d|2[0-3]):[0-5]\d$/', $time) ? $time : '08:00',
             $links,

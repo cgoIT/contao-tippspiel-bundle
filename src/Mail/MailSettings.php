@@ -25,7 +25,7 @@ final readonly class MailSettings
     public function __construct(
         public int $reminderNotification,
         public int $rankingNotification,
-        public array $reminderHours = [24, 2],
+        public array $reminderHours = [24],
         public bool $rankingImmediate = false,
         public string $rankingTime = '08:00',
         public array $links = [],
