@@ -8,12 +8,6 @@
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
-        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
-            {% if previous %}<a href="{{ base_url }}?matchday={{ previous }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([previous]) }}</a>{% endif %}
-            <strong>{{ 'tippspiel.matchday_n'|trans([matchday]) }}</strong>
-            {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
-        </nav>
-
         {% if changed %}
             <p class="tippspiel-notice" role="status">{{ 'tippspiel.saved'|trans }}</p>
         {% endif %}
@@ -27,6 +21,12 @@
 
         <form method="post" class="tippspiel-predictions">
             <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+            <div class="tippspiel-predictions__main">
+            <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
+                {% if previous %}<a href="{{ base_url }}?matchday={{ previous }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([previous]) }}</a>{% endif %}
+                <strong>{{ 'tippspiel.matchday_n'|trans([matchday]) }}</strong>
+                {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
+            </nav>
             <table>
                 <caption class="invisible">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</caption>
                 <thead>
@@ -77,6 +77,7 @@
                 {% endfor %}
                 </tbody>
             </table>
+            </div>
             <aside class="tippspiel-predictions__aside">
                 {% if open_games %}
                     <p class="tippspiel-predictions__status">{% if missing %}{{ 'tippspiel.status_missing'|trans([missing, open_games|length]) }}{% else %}{{ 'tippspiel.status_done'|trans }}{% endif %}</p>
