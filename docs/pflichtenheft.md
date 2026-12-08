@@ -142,11 +142,11 @@ Vorbelegung: Einsatz 20 €, sechs Gewinnränge, prozentual 35 / 20 / 15 / 12,5 
 
 **Abnahmekriterien**
 
-- [ ] Backend-Liste je Saison: wer hat wie viel bezahlt, Summe, offene Posten
-- [ ] Plausibilitätsprüfung: Prozentsätze ergeben 100 %, Festbeträge ergeben die Einnahmen
+- [x] Backend-Liste je Saison: wer hat wie viel bezahlt, Summe, offene Posten
+- [x] Plausibilitätsprüfung: Prozentsätze ergeben 100 %, Festbeträge ergeben die Einnahmen
       abzüglich Sonderpreise — mit verständlicher Fehlermeldung, nie stillschweigend falsch
-- [ ] Inhaltselement: Gewinnverteilung nach aktuellem Stand, eingeloggtes Mitglied hervorgehoben
-- [ ] Historie: abgeschlossene Saisons behalten ihre Verteilung, auch wenn sich das Schema ändert
+- [x] Inhaltselement: Gewinnverteilung nach aktuellem Stand, eingeloggtes Mitglied hervorgehoben
+- [x] Historie: abgeschlossene Saisons behalten ihre Verteilung, auch wenn sich das Schema ändert
 
 ---
 
@@ -234,10 +234,10 @@ berücksichtigt.
 
 **Abnahmekriterien**
 
-- [ ] `Scoring/` ohne Framework-Abhängigkeit; Eingabe: Ergebnis, Tipp, Regelwerk; Ausgabe: Punkte und Tippart
-- [ ] Alle vier Berechnungsarten umgesetzt
-- [ ] Regelwerk je Saison konfigurierbar, nicht global
-- [ ] Regressionstest grün (siehe 8)
+- [x] `Scoring/` ohne Framework-Abhängigkeit; Eingabe: Ergebnis, Tipp, Regelwerk; Ausgabe: Punkte und Tippart
+- [x] Alle vier Berechnungsarten umgesetzt
+- [x] Regelwerk je Saison konfigurierbar, nicht global
+- [x] Regressionstest grün (siehe 8)
 
 ---
 
@@ -260,7 +260,7 @@ zählen sie als Tendenztipps (so hat es das Altsystem gewertet).
 Ein gemeinsamer Platz entsteht nur, wenn **alle** Kriterien gleich sind (dann nächster Platz entsprechend
 übersprungen). Das gilt für Spieltags-, Saison- und ewige Rangliste.
 
-- [ ] Test: Reihenfolge und Plätze der gespeicherten Altranglisten werden reproduziert (mit P1.6/P1.7)
+- [x] Test: Reihenfolge und Plätze der gespeicherten Altranglisten werden reproduziert (mit P1.6/P1.7)
 
 ## 5a. Bonusfragen — Punkte nach Abgabezeitpunkt
 
@@ -327,10 +327,10 @@ Migration als Spieltag übernommen. Beim Kopieren aus dem Vorjahr bleiben Spielt
 
 ### Abnahmekriterien
 
-- [ ] Tipp vor dem ersten Stichtag → höchste Staffel; zwischen zwei Stichtagen → die spätere;
+- [x] Tipp vor dem ersten Stichtag → höchste Staffel; zwischen zwei Stichtagen → die spätere;
       nach dem letzten Stichtag → 0 Punkte
-- [ ] Frage ohne jede Punktstaffel → 0 Punkte, keine Exception
-- [ ] Änderung der Antwort setzt den Zeitstempel neu, Speichern ohne Änderung nicht
+- [x] Frage ohne jede Punktstaffel → 0 Punkte, keine Exception
+- [x] Änderung der Antwort setzt den Zeitstempel neu, Speichern ohne Änderung nicht
 - [ ] Der Regressionsdatensatz (8) enthält mindestens eine Bonusfrage mit mehreren Staffeln
       und Tipps aus verschiedenen Staffeln
 
@@ -409,12 +409,7 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
 - *Teilnahme an einer Saison:* Ein Tipper nimmt teil, solange sein Konto nicht deaktiviert ist
   (auch während der Saison deaktivierbar, etwa wenn er den Einsatz nicht zahlt). Für Einsätze
   und Pott zählt zusätzlich, wer schon bezahlt hat, auch wenn er später deaktiviert wurde.
-- *Aktiver Tipper:* Vor Saisonstart (noch kein Tipp in der neuen Saison) ist aktiv, wer an der
-  Vorsaison teilgenommen hat. Sobald in der laufenden Saison getippt wurde, gilt die Teilnahme
-  an der laufenden Saison; wer schon getippt hat, bleibt auch ohne Vorsaison aktiv.
-  Deaktivierte Konten sind nie aktiv.
-- *Ausnahme:* Der Admin kann ein Mitglied je Saison manuell als aktiv markieren (zum Beispiel
-  Neuling vor dem ersten Tipp).
+- *Aktiver Tipper:* Wer vom Admin freigeschaltet wurde: Konto nicht deaktiviert, nicht „wartet auf Freischaltung" und mit E-Mail-Adresse. Neue Tipper ohne bisherigen Tipp sind damit aktiv und bekommen die Erinnerung. Die Teilnahme an einer Saison (Tipps in Vorsaison/laufender Saison) spielt für die Mails keine Rolle.
 - *Alle Tipper:* alle nicht deaktivierten Mitglieder mit Tipper-Rolle.
 
 ### a) Mail des Admins an Tipper
@@ -429,38 +424,38 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
 
 ### b) Tipperinnerung
 
-- [ ] Nur **aktive Tipper** erhalten die Erinnerung, und nur, wenn sie für den bevorstehenden
+- [x] Nur **aktive Tipper** erhalten die Erinnerung, und nur, wenn sie für den bevorstehenden
       Spieltag noch nicht vollständig getippt haben
-- [ ] Jeder Tipper kann im Profil festlegen, ob er die Erinnerung **per Mail** erhält
+- [x] Jeder Tipper kann im Profil festlegen, ob er die Erinnerung **per Mail** erhält
       (Standard: ja)
-- [ ] Der Versandzeitpunkt ist **zentral konfigurierbar** als Vorlauf vor dem ersten Anstoß des
+- [x] Der Versandzeitpunkt ist **zentral konfigurierbar** als Vorlauf vor dem ersten Anstoß des
       Spieltags (Standard: 24 Stunden); mehrere Zeitpunkte sind möglich (zum Beispiel 24 h und 2 h)
-- [ ] Inhalt: Spieltag, Tippschluss, Zahl der offenen Spiele, Link zur Tippseite
-- [ ] Idempotent: je Tipper, Spieltag und Zeitpunkt höchstens eine Mail, auch bei mehrfach
+- [x] Inhalt: Spieltag, Tippschluss, Zahl der offenen Spiele, Link zur Tippseite
+- [x] Idempotent: je Tipper, Spieltag und Zeitpunkt höchstens eine Mail, auch bei mehrfach
       laufendem Cron
-- [ ] Verlegte Spiele: Maßgeblich ist der aktuell früheste noch offene Anstoß des Spieltags
+- [x] Verlegte Spiele: Maßgeblich ist der aktuell früheste noch offene Anstoß des Spieltags
 
 ### c) Ranglisten-Mail nach Spieltagsende
 
-- [ ] Auslöser: alle Spiele des Spieltags sind `Finished`
-- [ ] Jeder Tipper kann festlegen, ob er die Ranglisten-Mail erhält (Standard: ja);
+- [x] Auslöser: alle Spiele des Spieltags sind `Finished`
+- [x] Jeder Tipper kann festlegen, ob er die Ranglisten-Mail erhält (Standard: ja);
       Empfänger sind aktive Tipper mit dieser Einstellung
-- [ ] Der Versandzeitpunkt ist **zentral** wählbar (nicht je Tipper): sofort nach Spieltagsende
+- [x] Der Versandzeitpunkt ist **zentral** wählbar (nicht je Tipper): sofort nach Spieltagsende
       oder zu einer festen Uhrzeit des Folgetags (Standard: Folgetag 08:00)
 - [ ] Inhalt: Spieltagsplatz und -punkte des Empfängers, Spieltagsrangliste (obere Plätze),
       Saisonrangliste mit Veränderung zum Vorspieltag, Link zur Rangliste
-- [ ] Idempotent: je Tipper und Spieltag genau eine Mail; ein später korrigiertes Ergebnis
+- [x] Idempotent: je Tipper und Spieltag genau eine Mail; ein später korrigiertes Ergebnis
       löst keine zweite Mail aus
 - [ ] Unvollständige Spieltage (verlegte Spiele) lösen **keine** Mail aus, bis alle Spiele
       beendet sind; Admin kann den Versand manuell anstoßen
 
 ### Gemeinsame Abnahmekriterien
 
-- [ ] Abmeldung je Mailart im Mitgliederprofil, wirksam für den nächsten Lauf
-- [ ] Kein Versand an Mitglieder, die die jeweilige Mailart abgewählt haben (Test)
+- [x] Abmeldung je Mailart im Mitgliederprofil, wirksam für den nächsten Lauf
+- [x] Kein Versand an Mitglieder, die die jeweilige Mailart abgewählt haben (Test)
 - [ ] Versandlogik (wer bekommt wann was) frameworkfrei und ohne Datenbank testbar
-- [ ] Pflichttests für „aktiver Tipper": Vorsaison getippt, nicht deaktiviert → aktiv; Vorsaison getippt, deaktiviert → nicht aktiv; Neuling ohne Tipp → nicht aktiv, mit Tipp oder Markierung → aktiv
-- [ ] Mailversand lässt sich im Entwicklungsbetrieb ohne Zustellung prüfen (Mail-Catcher)
+- [x] Pflichttests für „aktiver Tipper": freigeschaltet mit offenen Tipps → bekommt Mail (auch ohne bisherigen Tipp); deaktiviert oder wartend → nie
+- [x] Mailversand lässt sich im Entwicklungsbetrieb ohne Zustellung prüfen (Mail-Catcher)
 
 ---
 
@@ -490,14 +485,14 @@ liefert die Freischalt-Regel.
 
 - [ ] Öffentliche Seite „Registrieren" in der Installation (Contao-Registrierungsmodul), mit
       Spamschutz; öffentlich bleiben damit nur Anmelden, Registrieren, Impressum, Datenschutz
-- [ ] Neue Konten sind **deaktiviert** und können sich nicht anmelden, bis ein Admin sie im
+- [x] Neue Konten sind **deaktiviert** und können sich nicht anmelden, bis ein Admin sie im
       Backend aktiviert
-- [ ] Der Admin wird bei jeder Registrierung benachrichtigt (Notification Center)
-- [ ] Backend-Filter „wartet auf Freischaltung" in der Mitgliederliste; Freischalten ist ein
+- [x] Der Admin wird bei jeder Registrierung benachrichtigt (Notification Center)
+- [x] Backend-Filter „wartet auf Freischaltung" in der Mitgliederliste; Freischalten ist ein
       Klick (Konto aktivieren, Gruppe „Tipper" zuweisen)
-- [ ] Der neue Tipper erhält bei der Freischaltung eine Mail; bei Ablehnung wird das Konto
+- [x] Der neue Tipper erhält bei der Freischaltung eine Mail; bei Ablehnung wird das Konto
       gelöscht, ohne dass Tipps oder Ranglisten betroffen sind
-- [ ] Nicht freigeschaltete Konten zählen nicht als „aktive Tipper" (5c) und tauchen in keiner
+- [x] Nicht freigeschaltete Konten zählen nicht als „aktive Tipper" (5c) und tauchen in keiner
       Rangliste auf
 - [ ] Test: registriertes Konto kann sich nicht anmelden; nach Freischaltung kann es
 
@@ -581,6 +576,8 @@ Reihenfolge = Abarbeitungsreihenfolge.
       Korrekturen berücksichtigt
 - [x] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
       Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)
+- [ ] **P1.15 Seitenstruktur und Navigation** (vor P1.10) — Der Seitenbaum der Installation ist flach (rund 20 Seiten auf einer Ebene); mit Hauptnavigation, Unterseiten und Pflege-Seiten (Profil bearbeiten, Registrierung) wird die Navigation unübersichtlich. Vorschlag erarbeiten: Gruppen wie Tippen, Ranglisten, Spielplan/Tabelle, Bonus und Einsätze, Profil, Informationen (Spielregeln, Kontakt), sichtbare und versteckte Seiten, Navigationsebenen, Pfade; danach als reproduzierbarer Aufbau für P4.1 festhalten
+- [ ] **P2.7 Pflichtseiten der Installation** — Modul „Passwort vergessen" auf der Login-Seite (Voraussetzung für den Passwort-Start der Altmitglieder, 8.3), Kontaktformular (5d), Spamschutz der Registrierung (5e)
 - [ ] **P1.10 Templates + Design-Umsetzung** (10) — u. a. Platz und Optik des Einsatz-Hinweises festlegen (Banner in der Kopfzeile oder oben im Inhaltsbereich), Spieltagssieger-Modul, Meistersterne, Navigation mit Bildern
 - [x] **P1.11 Vereinstrends auf der Tippseite** (5b; erstes Saisonereignis erst nach so vielen Spielen ohne dieses Ergebnis wie die Trendwende-Schwelle, sonst stünde nach Spieltag 1 bei allen „erster Saisonsieg"; Schwellen je Saison im Backend) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
@@ -602,7 +599,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P2.1 Einsätze und Gewinne** (4.3) — Saison: Gewinne aktiv, Einsatz, Verteilung (prozentual/fest, je Platz ein Eintrag unter der Saison; Beträge im Backend deutsch formatiert), Spieltags- und Höchstspieltagspreis (aus dem Pott vorab), Plausibilitätsprüfung. Mitglied: Checkbox „muss Einsatz zahlen" (Standard ja). Zahlung je Saison: unter der Saison stehen alle Zahlungspflichtigen, bezahlt wird per Symbol umgeschaltet (Datum = heute, änderbar; Notiz), keine Teilzahlungen; neue Saison = alle wieder offen. Inhaltselement „Einsätze und Gewinne" und Modul „Einsatz-Hinweis" (konfigurierbare Meldung, solange ein angemeldetes Mitglied offen ist; als Banner im Layout nutzbar). Nicht gebaut: Zahlstatus in der Mitgliederansicht
 - [x] **P2.2 Bonusfragen** — Teilschritte: (a) Datenmodell + Backend, (b) Wertungskern, (c) Import Altbestand + Regression, (d) Tippabgabe, (e) Wertung in Saisonrangliste + Bonus-Rangliste, (f) Spielerfragen; Verwaltung, Tippabgabe im Zeitfenster, Punktstaffeln (5a),
       Auswertung, Rangliste. Erledigt: (a), (b), (c) mit Regression (277 von 279 Saisonsummen gleich; 2 bewusste Abweichungen durch Erfassungsfehler im Altbestand), Bonuspunkte in der Saisonrangliste (je Frage ab Verrechnungsspieltag), (d) Tippabgabe, Antworten der Mitspieler (sichtbar ab Ende der Frage) und Bonus-Rangliste als Inhaltselement, Backend-Aktion „Fragen der Vorsaison übernehmen“. (f) Spielerfragen: Namensvorschläge aus den Torschützen der letzten drei Saisons, Backend-Aktion „Torschützenkönig ermitteln“ in der Lösungsliste (alle Torschützen mit den meisten Toren, Eigentore zählen nicht, Elfmeter schon; abweichende Schreibweisen wie „Harry Kane“ zu „H. Kane“ werden über Nachname und Anfangsbuchstabe zugeordnet, übrige Namen meldet die Aktion zur manuellen Lösung)
-- [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil. Erledigt: Versand über das **Notification Center** (Pflichtabhängigkeit, eigene Typen „Tippspiel: Tipperinnerung" und „Tippspiel: Rangliste" mit Platzhaltern), Befehl `cgoit:tippspiel:setup-mails` legt die Standard-Benachrichtigungen an (nur der Inhalt, HTML mit automatischem Text-Fallback; Kopf, Fuß und Gestaltung gehören ins Mail-Template der Installation `templates/mail_default.html.twig`, das Bundle liefert keins. Den Seitennamen liefert die Twig-Funktion `site_name()` (Startseite der Installation, auch ohne Seitenaufruf), die Fußlinks sind Einfügemarken auf Seiten-Aliase wie `{{link_url::impressum}}`, die beim Versand zu absoluten Links werden). **Einstellungen** unter System > Einstellungen > Tippspiel (saisonunabhängig): Benachrichtigungen, Vorlauf der Erinnerungen in Stunden (Standard eine Erinnerung 24 Stunden vorher, mehrere möglich), Ranglisten-Mail sofort oder Folgetag zur Uhrzeit, Seiten für die Links (Tippen, Rangliste). Aktiv ist, wer vom Admin freigeschaltet wurde (Konto nicht deaktiviert, nicht wartend); die Erinnerung geht an Aktive mit offenen Tipps und Abo, die Ranglisten-Mail an Aktive mit Wertung am zuletzt vollständig beendeten Spieltag. Cron alle 10 Minuten, Versandprotokoll `tl_tippspiel_mail_dispatch` (je Tipper, Mailart, Spieltag, Zeitpunkt eine Mail; Fehlschlag wird wiederholt). Der Versand läuft über die Contao-Warteschlange (Messenger-Worker nötig). Absolute Links brauchen die Domain an der Startseite (Feld „Domainname"). Auch die Mails der Registrierung laufen über das Notification Center: Bestätigungsmail (Typ „Mitglied: Registrierung" des Notification Centers, im Registrierungsmodul als Benachrichtigung zu wählen), Admin-Hinweis „Tippspiel: Neue Registrierung" und Mail „Konto freigeschaltet" an den Tipper (beide in den Einstellungen zu wählen); der Befehl legt alle Standardtexte an. Offen: Admin-Rundmail mit Vorschau (a), manuelle Aktiv-Markierung des Admins, Tippbestätigung, Prüfung mit echtem Mailversand (bisher nur Mail-Catcher)
+- [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil. Erledigt: Versand über das **Notification Center** (Pflichtabhängigkeit, eigene Typen „Tippspiel: Tipperinnerung" und „Tippspiel: Rangliste" mit Platzhaltern), Befehl `cgoit:tippspiel:setup-mails` legt die Standard-Benachrichtigungen an (nur der Inhalt, HTML mit automatischem Text-Fallback; Kopf, Fuß und Gestaltung gehören ins Mail-Template der Installation `templates/mail_default.html.twig`, das Bundle liefert keins. Den Seitennamen liefert die Twig-Funktion `site_name()` (Startseite der Installation, auch ohne Seitenaufruf), die Fußlinks sind Einfügemarken auf Seiten-Aliase wie `{{link_url::impressum}}`, die beim Versand zu absoluten Links werden). **Einstellungen** unter System > Einstellungen > Tippspiel (saisonunabhängig): Benachrichtigungen, Vorlauf der Erinnerungen in Stunden (Standard eine Erinnerung 24 Stunden vorher, mehrere möglich), Ranglisten-Mail sofort oder Folgetag zur Uhrzeit, Seiten für die Links (Tippen, Rangliste). Aktiv ist, wer vom Admin freigeschaltet wurde (Konto nicht deaktiviert, nicht wartend); die Erinnerung geht an Aktive mit offenen Tipps und Abo, die Ranglisten-Mail an Aktive mit Wertung am zuletzt vollständig beendeten Spieltag. Cron alle 10 Minuten, Versandprotokoll `tl_tippspiel_mail_dispatch` (je Tipper, Mailart, Spieltag, Zeitpunkt eine Mail; Fehlschlag wird wiederholt). Der Versand läuft über die Contao-Warteschlange (Messenger-Worker nötig). Absolute Links brauchen die Domain an der Startseite (Feld „Domainname"). Auch die Mails der Registrierung laufen über das Notification Center: Bestätigungsmail (Typ „Mitglied: Registrierung" des Notification Centers, im Registrierungsmodul als Benachrichtigung zu wählen), Admin-Hinweis „Tippspiel: Neue Registrierung" und Mail „Konto freigeschaltet" an den Tipper (beide in den Einstellungen zu wählen); der Befehl legt alle Standardtexte an. Offen: Admin-Rundmail mit Vorschau (a), Tippbestätigung, Prüfung mit echtem Mailversand (bisher nur Mail-Catcher)
 - [x] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt. Profil: Das Element Mein Profil zeigt dem angemeldeten Tipper nur seine eigene Statistik der Saison (Platz, Punkte, Tipps, Treffer, Bonus, Spieltagssiege) und seine gespeicherten Daten; ein Link führt zur Bearbeitungsseite mit dem Contao-Modul Persönliche Daten (Name, E-Mail; das Passwort darf dort ab Contao 6 nicht mehr stehen) und darunter dem Modul Passwort ändern, dazu zwei Häkchen Tipperinnerung per Mail und Ranglisten-Mail (Standard ja; der Versand folgt mit P2.3). Statistiken anderer Tipper gibt es nicht. Bewusst nicht gebaut: Lieblingsverein. Offen: Speichern des Profils im Browser nicht durchgespielt
 - [x] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison. Sieger je vollständig beendetem Spieltag (bei völligem Gleichstand mehrere), Siege je Tipper, höchster Spieltagssieg der Saison (bei Gleichstand alle); in abgeschlossenen Saisons zählt ein Spieltag auch mit einem Spiel ohne Ergebnis. Gegen alle Altsaisons geprüft. Zusätzlich das kompakte **Frontend-Modul** „Spieltagssieger (kompakt)" für Startseite und Layout-Spalten (Sieger der zuletzt beendeten Spieltage, Anzahl im Modul einstellbar, 0 = alle); es ist das einzige Modul, alles andere sind Inhaltselemente. Die Geldbeträge folgen mit P2.1
 - [x] **P2.6 Registrierung mit Freischaltung** (5e) — Contao-Registrierungsmodul mit Benutzername, Vor- und Nachname, E-Mail und Passwort. Ablauf: Der Tipper bestätigt zuerst seine E-Mail-Adresse über einen Link; erst danach bleibt das Konto deaktiviert als „Wartet auf Freischaltung" stehen (Filter in der Mitgliederliste) und der Admin bekommt eine Mail. Das Symbol Freischalten aktiviert das Konto, stellt die Gruppe sicher und schickt dem Tipper eine Mail; Ablehnen = Mitglied löschen, ohne Nachricht an den Tipper. Nicht bestätigte oder nicht freigeschaltete Konten sind deaktiviert und zählen damit nirgends. Offen: Spamschutz (das Registrierungsmodul bringt in Contao 5 kein Captcha mit), eigene Mailtexte mit P2.3, Mailversand im Echtbetrieb noch nicht geprüft
@@ -629,10 +626,10 @@ Reihenfolge = Abarbeitungsreihenfolge.
 Maßstab ist ein Datensatz mit bekannten Ergebnissen: Spiele, Tipps und die dafür
 unabhängig ermittelten Punkte und Platzierungen. Er umfasst mehrere vollständige Saisons.
 
-- [ ] Fixture aus dem Datensatz erzeugen (Ergebnis, Tipp, erwartete Punkte)
-- [ ] Neue Engine über alle Saisons laufen lassen
-- [ ] **Abweichung = 0** als Testbedingung
-- [ ] Jede Abweichung einzeln klären und benennen (Fehler der Engine oder Fehler im Datensatz);
+- [x] Fixture aus dem Datensatz erzeugen (Ergebnis, Tipp, erwartete Punkte)
+- [x] Neue Engine über alle Saisons laufen lassen
+- [x] **Abweichung = 0** als Testbedingung
+- [x] Jede Abweichung einzeln klären und benennen (Fehler der Engine oder Fehler im Datensatz);
       nicht wegdiskutieren
 - [ ] Der Datensatz enthält mindestens: einen Spieltag mit 8 und einen mit 9 Treffern (5.4),
       eine Bonusfrage mit mehreren Staffeln (5a), ein Remis mit abweichender Höhe (5.2)
@@ -661,10 +658,10 @@ nicht eingechecktes Arbeitsdokument; dieses Pflichtenheft beschreibt nur die Anf
 ### 8.3 Laufende Qualitätssicherung
 
 - [ ] `vendor/bin/phpunit` — `Scoring/`, `Ranking/` und `Trend/` mit echter Abdeckung
-- [ ] `phpstan` auf hoher Stufe, ohne Fehler
-- [ ] `ecs` ohne Fehler
+- [x] `phpstan` auf hoher Stufe, ohne Fehler
+- [x] `ecs` ohne Fehler
 - [ ] Keine Logik in Twig-Templates
-- [ ] CI-Matrix: unterstützte PHP- und Contao-Versionen
+- [x] CI-Matrix: unterstützte PHP- und Contao-Versionen
 
 ---
 
@@ -713,24 +710,24 @@ Beobachtungen am Datenbestand (Bundesliga 2024 bis 2026, geprüft Dezember 2026)
 Saison, Vereine, Vereinszugehörigkeit und Spielplan kommen aus der Datenquelle; im Backend wird
 nur die Saison mit Liga-Kennung und Startjahr angelegt und der Import angestoßen.
 
-- [ ] Backend-Aktion an der Saison „Spielplan importieren" und gleichwertiger Symfony-Command
-- [ ] Legt Vereine an bzw. aktualisiert sie (Schlüssel: Vereins-ID der Quelle) und ordnet sie
+- [x] Backend-Aktion an der Saison „Spielplan importieren" und gleichwertiger Symfony-Command
+- [x] Legt Vereine an bzw. aktualisiert sie (Schlüssel: Vereins-ID der Quelle) und ordnet sie
       der Saison zu (`SeasonClub`), ohne dass Vereine von Hand zugeordnet werden
-- [ ] Legt alle Spiele der Saison an (Schlüssel: Spiel-ID der Quelle, je Saison) mit Spieltag und Anstoß
-- [ ] Verschobene Spiele und neu angesetzte Anstöße werden bei jedem Lauf übernommen
-- [ ] Idempotent, mit `--dry-run`; ein zweiter Lauf ändert nichts
-- [ ] Die Handanlage von Spielen im Backend bleibt für Ligen ohne Quelle möglich, ist aber nicht der Normalweg
+- [x] Legt alle Spiele der Saison an (Schlüssel: Spiel-ID der Quelle, je Saison) mit Spieltag und Anstoß
+- [x] Verschobene Spiele und neu angesetzte Anstöße werden bei jedem Lauf übernommen
+- [x] Idempotent, mit `--dry-run`; ein zweiter Lauf ändert nichts
+- [x] Die Handanlage von Spielen im Backend bleibt für Ligen ohne Quelle möglich, ist aber nicht der Normalweg
 
 **Abnahmekriterien**
 
-- [ ] Client hinter einem Interface, damit eine zweite Quelle nachrüstbar ist
-- [ ] Ein unbekanntes oder leeres Ergebnis führt **nie** zu ungültigem SQL oder zum Abbruch des
+- [x] Client hinter einem Interface, damit eine zweite Quelle nachrüstbar ist
+- [x] Ein unbekanntes oder leeres Ergebnis führt **nie** zu ungültigem SQL oder zum Abbruch des
       Abgleichlaufs
-- [ ] Der Abgleich ist idempotent und schreibt nur bei echter Änderung
-- [ ] Ein Spiel, das die Quelle nicht kennt, wird übersprungen und protokolliert
-- [ ] Tore mit Spielminute werden gespeichert
-- [ ] Ein Spiel bleibt nicht „live", wenn die Quelle nichts Neues liefert (Statusableitung, 4.1)
-- [ ] Netzwerkfehler und Zeitüberschreitungen werden protokolliert und beim nächsten Lauf nachgeholt
+- [x] Der Abgleich ist idempotent und schreibt nur bei echter Änderung
+- [x] Ein Spiel, das die Quelle nicht kennt, wird übersprungen und protokolliert
+- [x] Tore mit Spielminute werden gespeichert
+- [x] Ein Spiel bleibt nicht „live", wenn die Quelle nichts Neues liefert (Statusableitung, 4.1)
+- [x] Netzwerkfehler und Zeitüberschreitungen werden protokolliert und beim nächsten Lauf nachgeholt
 
 ### 9.1 Manuelle Ergebniskorrektur
 
