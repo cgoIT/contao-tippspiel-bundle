@@ -28,7 +28,7 @@ class StakeListener
     }
 
     /**
-     * Beim Öffnen der Liste fehlende Einträge anlegen und unbezahlte Einträge von Mitgliedern entfernen, die nicht (mehr) zahlen müssen.
+     * Beim Öffnen der Liste fehlende Einträge anlegen und unbezahlte Einträge von Mitgliedern entfernen, die nicht (mehr) infrage kommen.
      */
     #[AsCallback('tl_tippspiel_stake', 'config.onload')]
     public function sync(DataContainer|null $dc = null): void

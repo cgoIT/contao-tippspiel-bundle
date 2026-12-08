@@ -31,7 +31,7 @@ class PrizeService
     }
 
     /**
-     * Zahlungsstand: Pflichtige (Mitglieder mit Einsatzpflicht, die in der Saison getippt haben), Zahler und offene Namen.
+     * Zahlungsstand: Pflichtige (aktive Mitglieder mit Einsatzpflicht, die in der Saison getippt haben), Zahler und offene Namen.
      *
      * @param array<string, mixed> $season
      *
@@ -166,14 +166,14 @@ class PrizeService
     }
 
     /**
-     * @return list<int> Mitglieder mit Einsatzpflicht, die in der Saison getippt haben
+     * @return list<int> aktive Mitglieder mit Einsatzpflicht, die in der Saison getippt haben
      */
     private function payers(int $seasonId): array
     {
         return array_map(
             'intval',
             $this->db->fetchFirstColumn(
-                'SELECT DISTINCT m.id FROM tl_member m JOIN tl_tippspiel_prediction p ON p.member = m.id JOIN tl_tippspiel_fixture f ON f.id = p.fixture WHERE f.pid = ? AND m.tippspielPaysStake = 1',
+                'SELECT DISTINCT m.id FROM tl_member m JOIN tl_tippspiel_prediction p ON p.member = m.id JOIN tl_tippspiel_fixture f ON f.id = p.fixture WHERE f.pid = ? AND m.tippspielPaysStake = 1 AND m.disable = \'\'',
                 [$seasonId],
             ),
         );
