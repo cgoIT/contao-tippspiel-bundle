@@ -10,7 +10,7 @@
     {% else %}
         {% if stats %}
             <table class="tippspiel-member-stats">
-                <caption>{{ 'tippspiel.stats_caption'|trans({'%season%': season.title}) }}</caption>
+                <caption>{{ 'tippspiel.stats_caption'|trans([season.title]) }}</caption>
                 <tbody>
                     <tr><th scope="row">{{ 'tippspiel.place'|trans }}</th><td>{{ stats.place }}.</td></tr>
                     <tr><th scope="row">{{ 'tippspiel.points'|trans }}</th><td>{{ stats.points }}</td></tr>
