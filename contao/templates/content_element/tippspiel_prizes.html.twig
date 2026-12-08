@@ -19,11 +19,12 @@
         {% if data.errors %}
             {% for error in data.errors %}<p class="tippspiel-error" role="alert">{{ ('tippspiel.prizes_error_' ~ error)|trans }}</p>{% endfor %}
         {% else %}
+            {% if data.matchdayPot > 0 or data.highestPot > 0 %}
             <ul>
-                <li>{{ 'tippspiel.prizes_rank_pot'|trans([data.rankPot|number_format(2, ',', '.'), data.ranks|length]) }}</li>
                 {% if data.matchdayPot > 0 %}<li>{{ 'tippspiel.prizes_matchday_pot'|trans([data.matchdayPot|number_format(2, ',', '.')]) }}</li>{% endif %}
                 {% if data.highestPot > 0 %}<li>{{ 'tippspiel.prizes_highest_pot'|trans([data.highestPot|number_format(2, ',', '.')]) }}</li>{% endif %}
             </ul>
+            {% endif %}
 
             <h3>{{ 'tippspiel.prizes_places'|trans }}</h3>
             <table class="tippspiel-ranking tippspiel-prizes">
