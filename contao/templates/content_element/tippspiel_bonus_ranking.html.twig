@@ -46,7 +46,7 @@
                     <section class="tippspiel-bonus-answers">
                         <h3>{{ q.title }}</h3>
                         {% if q.ends %}
-                            <p class="tippspiel-matchday-note">{{ (q.visible ? 'tippspiel.bonus_ended' : 'tippspiel.bonus_ends')|trans([q.ends_date, q.ends_time]) }}</p>
+                            <p class="tippspiel-matchday-note">{{ (q.visible ? 'tippspiel.bonus_ended' : (q.tipsOpen ? 'tippspiel.bonus_ends' : 'tippspiel.bonus_tips_closed'))|trans([q.ends_date, q.ends_time, q.tips_date, q.tips_time]) }}</p>
                         {% endif %}
                         <table class="tippspiel-bonus-entries">
                             <thead>

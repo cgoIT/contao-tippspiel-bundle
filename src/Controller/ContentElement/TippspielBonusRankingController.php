@@ -59,6 +59,9 @@ class TippspielBonusRankingController extends AbstractContentElementController
             $question['ends_date'] = $question['ends'] ? Date::parse('d.m.Y', (int) $question['ends']) : '';
             $question['ends_time'] = $question['ends'] ? Date::parse('H:i', (int) $question['ends']) : '';
 
+            $question['tips_date'] = $question['tipsUntil'] ? Date::parse('d.m.Y', (int) $question['tipsUntil']) : '';
+            $question['tips_time'] = $question['tipsUntil'] ? Date::parse('H:i', (int) $question['tipsUntil']) : '';
+
             foreach ($question['entries'] as &$entry) {
                 $entry['at_label'] = Date::parse('d.m.Y, H:i', (int) $entry['at']);
             }

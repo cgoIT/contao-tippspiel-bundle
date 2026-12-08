@@ -181,6 +181,16 @@ class BonusPredictionService
             $id = (int) $q['id'];
             $ends = $schedule->resolveEnd(null === $q['endsAt'] ? null : (int) $q['endsAt'], null === $q['endsMatchday'] ? null : (int) $q['endsMatchday']);
             $visible = null !== $ends && $ends <= $now;
+            $deadlines = [];
+
+            foreach ($this->db->fetchAllAssociative('SELECT untilAt, untilMatchday FROM tl_tippspiel_bonus_tier WHERE pid = ?', [$id]) as $t) {
+                if (null !== $until = $schedule->resolve(null === $t['untilAt'] ? null : (int) $t['untilAt'], null === $t['untilMatchday'] ? null : (int) $t['untilMatchday'])) {
+                    $deadlines[] = $until;
+                }
+            }
+
+            // Tippschluss ist der letzte Stichtag der Staffeln, nicht das Ende der Frage
+            $tipsUntil = [] === $deadlines ? $ends : min(max($deadlines), $ends ?? max($deadlines));
             $entries = [];
 
             foreach ($this->db->fetchAllAssociative('SELECT member, club, player, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question = ? ORDER BY position', [$id]) as $a) {
@@ -199,7 +209,7 @@ class BonusPredictionService
 
             usort($entries, static fn (array $a, array $b): int => $a['at'] <=> $b['at'] ?: strcasecmp($a['name'], $b['name']));
 
-            $questions[] = ['id' => $id, 'title' => $q['title'], 'ends' => $ends, 'visible' => $visible, 'entries' => $entries];
+            $questions[] = ['id' => $id, 'title' => $q['title'], 'ends' => $ends, 'tipsUntil' => $tipsUntil, 'tipsOpen' => null !== $tipsUntil && $tipsUntil > $now && !$visible, 'visible' => $visible, 'entries' => $entries];
         }
 
         foreach ($perQuestion as $byMember) {

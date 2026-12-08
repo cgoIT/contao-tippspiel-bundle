@@ -110,6 +110,21 @@ class BonusPredictionServiceTest extends TestCase
         $this->assertSame(30, $question['own'][1]['worth']);
     }
 
+    public function testOverviewReportsTipDeadlineSeparatelyFromQuestionEnd(): void
+    {
+        $this->db->insert('tl_tippspiel_bonus_question', ['id' => 2, 'pid' => 1, 'title' => 'Meister', 'type' => 'club', 'answers' => 1, 'active' => 1, 'endsAt' => self::T0 + 1000, 'calcMatchday' => 1, 'sorting' => 2]);
+        $this->db->insert('tl_tippspiel_bonus_tier', ['pid' => 2, 'points' => 30, 'untilAt' => self::T0 + 100]);
+
+        $question = $this->service()->overview(1, 7)['questions'][1];
+        $this->assertSame(self::T0 + 100, $question['tipsUntil']);
+        $this->assertTrue($question['tipsOpen']);
+
+        $this->clock->sleep(100);
+        $question = $this->service()->overview(1, 7)['questions'][1];
+        $this->assertFalse($question['tipsOpen']);
+        $this->assertFalse($question['visible']);
+    }
+
     public function testEmptyAnswerWithdrawsAndOthersAreHiddenUntilQuestionEnded(): void
     {
         $this->service()->save(1, 7, [1 => [1 => '1', 2 => '']]);
