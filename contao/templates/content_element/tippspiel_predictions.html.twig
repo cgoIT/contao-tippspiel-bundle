@@ -38,11 +38,19 @@
                     </tr>
                 </thead>
                 <tbody>
+                {% set last_day = '' %}
+                {% set last_time = '' %}
                 {% for f in fixtures %}
-                    <tr class="{{ f.open ? 'open' : 'closed' }}">
-                        <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
+                    {% set day = f.kickoff|date('Y-m-d') %}
+                    {% set time = f.kickoff|date('H:i') %}
+                    {% if day != last_day %}
+                        <tr class="day-row"><th colspan="{{ show_result ? 4 : 3 }}">{{ ('tippspiel.weekday_' ~ f.kickoff|date('N'))|trans }}, {{ f.kickoff|date('d.m.Y') }}</th></tr>
+                        {% set last_time = '' %}
+                    {% endif %}
+                    <tr class="{{ f.open ? 'open' : 'closed' }}{{ time != last_time ? ' time-start' : '' }}">
+                        <td>{% if time != last_time %}<time datetime="{{ f.kickoff|date('c') }}">{{ time }}</time>{% endif %}</td>
                         <th scope="row">
-                            {% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ f.homeName }} &ndash; {% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ f.awayName }}
+                            <span class="match"><span class="team">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ f.homeName }}</span><span class="match__sep" aria-hidden="true">&ndash;</span><span class="team">{% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ f.awayName }}</span></span>
                             {% if f.homeTrend or f.awayTrend %}
                                 <div class="club-trends">
                                     {% if f.homeTrend %}<span class="club-trend">{{ f.homeName }}: {{ ('tippspiel.trend_' ~ f.homeTrend.key)|trans([f.homeTrend.count]) }}</span>{% endif %}
@@ -64,6 +72,8 @@
                         </td>
                         {% if show_result %}<td>{% if f.finalHome is not null %}{{ f.finalHome }}:{{ f.finalAway }}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>{% endif %}
                     </tr>
+                    {% set last_day = day %}
+                    {% set last_time = time %}
                 {% endfor %}
                 </tbody>
             </table>
