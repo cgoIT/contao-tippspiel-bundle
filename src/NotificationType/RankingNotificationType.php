@@ -23,11 +23,11 @@ class RankingNotificationType extends AbstractTippspielNotificationType
 
     protected function textTokens(): array
     {
-        return ['own_place', 'own_points', 'season_points', 'ranking_top'];
+        return ['own_place', 'own_points', 'season_points', 'matchday_place', 'season_trend', 'ranking_top', 'matchday_top'];
     }
 
     protected function htmlTokens(): array
     {
-        return ['ranking_top_html'];
+        return ['ranking_top_html', 'matchday_top_html'];
     }
 }

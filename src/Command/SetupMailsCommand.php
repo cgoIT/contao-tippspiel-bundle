@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Command;
 
 use Cgoit\TippspielBundle\NotificationType\AdminRegistrationNotificationType;
+use Cgoit\TippspielBundle\NotificationType\MailingNotificationType;
 use Cgoit\TippspielBundle\NotificationType\MemberApprovedNotificationType;
 use Cgoit\TippspielBundle\NotificationType\RankingNotificationType;
 use Cgoit\TippspielBundle\NotificationType\ReminderNotificationType;
@@ -106,6 +107,15 @@ class SetupMailsCommand extends Command
                 'body' => '',
                 'cta' => null,
             ],
+            MailingNotificationType::NAME => [
+                'setting' => 'tippspielNotificationMailing',
+                'title' => 'Rundmail',
+                'subject' => '##mailing_subject##',
+                'greeting' => 'Hallo ##member_name##,',
+                'intro' => '',
+                'body' => '##mailing_body##',
+                'cta' => null,
+            ],
             ReminderNotificationType::NAME => [
                 'setting' => 'tippspielNotificationReminder',
                 'title' => 'Tipperinnerung',
@@ -120,8 +130,8 @@ class SetupMailsCommand extends Command
                 'title' => 'Ranglisten-Mail',
                 'subject' => '##site_name##: Rangliste nach dem ##matchday##. Spieltag',
                 'greeting' => 'Hallo ##member_name##,',
-                'intro' => 'am ##matchday##. Spieltag hast du ##own_points## Punkte geholt. In der Saisonrangliste stehst du auf Platz ##own_place## mit ##season_points## Punkten.',
-                'body' => '<p style="margin:16px 0 4px;font-weight:bold">Die Spitze</p>##ranking_top_html##',
+                'intro' => 'am ##matchday##. Spieltag hast du ##own_points## Punkte geholt. Damit warst du an diesem Spieltag Platz ##matchday_place##. In der Saisonrangliste stehst du auf Platz ##own_place## mit ##season_points## Punkten (##season_trend##).',
+                'body' => '<p style="margin:16px 0 4px;font-weight:bold">Der Spieltag</p>##matchday_top_html##<p style="margin:16px 0 4px;font-weight:bold">Die Saison</p>##ranking_top_html##',
                 'cta' => ['Zur Rangliste', 'link_main'],
             ],
         ];

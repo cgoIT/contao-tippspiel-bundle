@@ -22,7 +22,7 @@ use Terminal42\NotificationCenterBundle\Token\Definition\TextTokenDefinition;
  */
 abstract class AbstractMemberNotificationType implements NotificationTypeInterface
 {
-    public function __construct(private readonly TokenDefinitionFactoryInterface $factory)
+    public function __construct(protected readonly TokenDefinitionFactoryInterface $factory)
     {
     }
 

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['MOD']['tippspiel'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['MOD']['tippspiel_season'] = ['Saisons und Spiele', 'Saisons mit Regelwerk, Spielplan und Ergebnissen'];
+$GLOBALS['TL_LANG']['MOD']['tippspiel_mailing'] = ['Rundmails', 'Rundmails an die Tipper mit Versandprotokoll'];
 $GLOBALS['TL_LANG']['MOD']['tippspiel_club'] = ['Vereine', 'Vereine, die in den Saisons spielen'];
 $GLOBALS['TL_LANG']['ERR']['tippspielSameClub'] = 'Heim- und Gastverein dürfen nicht derselbe Verein sein.';
 $GLOBALS['TL_LANG']['ERR']['tippspielFinishedWithoutResult'] = 'Ein beendetes Spiel braucht ein Endergebnis.';

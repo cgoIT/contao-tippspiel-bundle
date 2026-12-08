@@ -14,6 +14,7 @@ namespace Cgoit\TippspielBundle\Tests\Mail;
 
 use Cgoit\TippspielBundle\Mail\MailService;
 use Cgoit\TippspielBundle\Mail\MailSettings;
+use Cgoit\TippspielBundle\Ranking\MatchdayRankingService;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -70,7 +71,7 @@ class MailServiceTest extends TestCase
             ->willReturn($this->delivered())
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
 
         $this->assertSame(2, $service->run($this->settings()));
         $this->assertSame(0, $service->run($this->settings()));
@@ -87,7 +88,7 @@ class MailServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $this->assertSame(0, (new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class)))->run($this->settings()));
+        $this->assertSame(0, (new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class)))->run($this->settings()));
     }
 
     public function testNoReminderBeforeLeadTime(): void
@@ -98,7 +99,7 @@ class MailServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-10 12:00', 'UTC'), $this->createMock(SeasonRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-10 12:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
 
         $this->assertSame(0, $service->run($this->settings()));
     }
@@ -111,7 +112,7 @@ class MailServiceTest extends TestCase
             ->willThrowException(new \RuntimeException('smtp'))
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
 
         $this->assertSame(0, $service->run($this->settings()));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_mail_dispatch'));
@@ -126,27 +127,51 @@ class MailServiceTest extends TestCase
             ->method('build')
             ->willReturn([
                 'rows' => [
-                    ['member' => 1, 'name' => 'u1', 'place' => 1, 'points' => 4, 'last' => 4],
-                    ['member' => 5, 'name' => 'u5', 'place' => 2, 'points' => 3, 'last' => 3],
+                    ['member' => 1, 'name' => 'u1', 'place' => 1, 'points' => 4, 'last' => 4, 'previousPlace' => 2],
+                    ['member' => 5, 'name' => 'u5', 'place' => 2, 'points' => 3, 'last' => 3, 'previousPlace' => 2],
                 ],
                 'lastMatchday' => 1,
                 'live' => false,
             ])
         ;
 
+        $matchdays = $this->createMock(MatchdayRankingService::class);
+        $matchdays
+            ->method('build')
+            ->willReturn([
+                'fixtures' => [],
+                'rows' => [
+                    ['member' => 5, 'name' => 'u5', 'place' => 1, 'points' => 3],
+                    ['member' => 1, 'name' => 'u1', 'place' => 2, 'points' => 2],
+                ],
+            ])
+        ;
+
+        $tokens = [];
+
         $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->exactly(2))
             ->method('sendNotification')
-            ->willReturn($this->delivered())
+            ->willReturnCallback(
+                function (int $id, array $t) use (&$tokens): ReceiptCollection {
+                    $tokens[$t['member_username']] = $t;
+
+                    return $this->delivered();
+                },
+            )
         ;
 
-        $early = new MailService($this->db, $mailer, new MockClock('2026-09-13 07:00', 'UTC'), $rankings);
+        $early = new MailService($this->db, $mailer, new MockClock('2026-09-13 07:00', 'UTC'), $rankings, $matchdays);
         $this->assertSame(0, $early->run($this->settings()));
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-13 08:00', 'UTC'), $rankings);
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-13 08:00', 'UTC'), $rankings, $matchdays);
         $this->assertSame(2, $service->run($this->settings()));
         $this->assertSame(0, $service->run($this->settings()));
+        $this->assertSame('2', $tokens['u1']['matchday_place']);
+        $this->assertSame('aufgestiegen von Platz 2', $tokens['u1']['season_trend']);
+        $this->assertSame('unverändert', $tokens['u5']['season_trend']);
+        $this->assertStringContainsString('1. u5 (3 Punkte)', $tokens['u1']['matchday_top']);
     }
 
     private function settings(): MailSettings

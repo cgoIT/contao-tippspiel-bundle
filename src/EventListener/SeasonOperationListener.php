@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\EventListener;
 
+use Cgoit\TippspielBundle\Mail\MailingService;
 use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -23,6 +24,7 @@ class SeasonOperationListener
 {
     public function __construct(
         private readonly RouterInterface $router,
+        private readonly MailingService $mailings,
         private readonly RequestStack $requestStack,
         #[Autowire(service: 'contao.csrf.token_manager')]
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
@@ -45,6 +47,27 @@ class SeasonOperationListener
     public function importFixturesOfSeason(DataContainerOperation $operation): void
     {
         $this->setImportUrl($operation, (int) $this->requestStack->getCurrentRequest()?->query->get('id'));
+    }
+
+    #[AsCallback('tl_tippspiel_mailing', 'list.operations.send.button')]
+    public function sendMailing(DataContainerOperation $operation): void
+    {
+        $record = $operation->getRecord();
+
+        if ((int) $record['sentAt'] > 0) {
+            $operation->hide();
+
+            return;
+        }
+
+        $count = \count($this->mailings->recipients((string) $record['circle'])['recipients']);
+
+        $operation->setUrl($this->router->generate('cgoit_tippspiel_send_mailing', [
+            'id' => (int) $record['id'],
+            'rt' => $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue(),
+        ]));
+
+        $operation['attributes']->set('onclick', \sprintf("return confirm('Rundmail an %d Empfänger senden? Das lässt sich nicht zurücknehmen.')", $count));
     }
 
     private function setImportUrl(DataContainerOperation $operation, int $seasonId): void

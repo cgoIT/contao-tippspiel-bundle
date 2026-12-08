@@ -414,13 +414,13 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
 
 ### a) Mail des Admins an Tipper
 
-- [ ] Backend-Funktion: Betreff und Text erfassen, Empfängerkreis wählen
+- [x] Backend-Funktion: Betreff und Text erfassen, Empfängerkreis wählen
       (**alle aktiven Tipper** oder **alle Tipper in der Datenbank**)
-- [ ] Vorschau mit Empfängerzahl vor dem Versand; Versand erst nach Bestätigung
-- [ ] Je Empfänger eine eigene Mail (keine offene Verteilerliste); Anrede per Platzhalter
-- [ ] Versand über die Warteschlange (Contao-Messenger), ein fehlerhafter Empfänger bricht den Lauf nicht ab
-- [ ] Protokoll: wann, von wem, an wie viele, Fehler je Empfänger
-- [ ] Mitglieder ohne E-Mail-Adresse oder mit deaktiviertem Konto werden übersprungen und protokolliert
+- [x] Vorschau mit Empfängerzahl vor dem Versand (Rückfrage an der Schaltfläche „Versenden“); Versand erst nach Bestätigung; Rundmails sind Datensätze unter Tippspiel > Rundmails, ein Datensatz wird nur einmal versendet
+- [x] Je Empfänger eine eigene Mail (keine offene Verteilerliste); Anrede per Platzhalter
+- [x] Versand über die Warteschlange (Contao-Messenger), ein fehlerhafter Empfänger bricht den Lauf nicht ab
+- [x] Protokoll: wann, von wem, an wie viele, Fehler je Empfänger
+- [x] Mitglieder ohne E-Mail-Adresse oder mit deaktiviertem Konto werden übersprungen und protokolliert
 
 ### b) Tipperinnerung
 
@@ -442,8 +442,8 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
       Empfänger sind aktive Tipper mit dieser Einstellung
 - [x] Der Versandzeitpunkt ist **zentral** wählbar (nicht je Tipper): sofort nach Spieltagsende
       oder zu einer festen Uhrzeit des Folgetags (Standard: Folgetag 08:00)
-- [ ] Inhalt: Spieltagsplatz und -punkte des Empfängers, Spieltagsrangliste (obere Plätze),
-      Saisonrangliste mit Veränderung zum Vorspieltag, Link zur Rangliste
+- [x] Inhalt: Spieltagsplatz und -punkte des Empfängers, Spieltagsrangliste (obere Plätze),
+      Saisonrangliste mit Veränderung zum Vorspieltag, Link zur Rangliste (Anzahl Plätze: Einstellung, Standard 10)
 - [x] Idempotent: je Tipper und Spieltag genau eine Mail; ein später korrigiertes Ergebnis
       löst keine zweite Mail aus
 - [ ] Unvollständige Spieltage (verlegte Spiele) lösen **keine** Mail aus, bis alle Spiele

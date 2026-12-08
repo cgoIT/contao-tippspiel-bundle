@@ -20,6 +20,7 @@ final readonly class MailSettings
     /**
      * @param list<int>             $reminderHours Vorlauf der Erinnerungen vor dem ersten offenen Anstoß, in Stunden
      * @param string                $rankingTime   Uhrzeit „HH:MM“ am Folgetag
+     * @param int                   $rankingPlaces Anzahl der Plätze in den Ranglisten der Mail
      * @param array<string, string> $links         tipping, ranking (leer = nicht gesetzt)
      */
     public function __construct(
@@ -30,6 +31,7 @@ final readonly class MailSettings
         public string $rankingTime = '08:00',
         public array $links = [],
         public string $siteName = '',
+        public int $rankingPlaces = 10,
     ) {
     }
 }

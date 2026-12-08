@@ -14,8 +14,9 @@ $GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_reminder'] = ['Tipp
 $GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_ranking'] = ['Tippspiel: Rangliste', 'Rangliste nach Spieltagsende.'];
 $GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_admin_registration'] = ['Tippspiel: Neue Registrierung', 'Hinweis an den Admin, dass ein Tipper auf Freischaltung wartet.'];
 $GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_member_approved'] = ['Tippspiel: Konto freigeschaltet', 'Mail an den Tipper nach der Freischaltung.'];
+$GLOBALS['TL_LANG']['tl_nc_notification']['type']['tippspiel_mailing'] = ['Tippspiel: Rundmail', 'Rundmail des Admins an die Tipper.'];
 
-foreach (['tippspiel_admin_registration', 'tippspiel_member_approved'] as $type) {
+foreach (['tippspiel_admin_registration', 'tippspiel_member_approved', 'tippspiel_mailing'] as $type) {
     foreach (['recipient_email' => 'E-Mail-Adresse des Empfängers', 'site_name' => 'Name der Seite', 'member_username' => 'Benutzername', 'member_name' => 'Anredename (Vorname, sonst Benutzername)', 'member_fullname' => 'Vor- und Nachname', 'member_email' => 'E-Mail-Adresse des Mitglieds'] as $token => $label) {
         $GLOBALS['TL_LANG']['nc_tokens'][$type][$token] = $label;
     }
@@ -31,9 +32,12 @@ $common = [
     'link_main' => 'Link zur Seite der Mail (Tippen bzw. Rangliste)',
 ];
 
+$GLOBALS['TL_LANG']['nc_tokens']['tippspiel_mailing']['mailing_subject'] = 'Betreff der Rundmail';
+$GLOBALS['TL_LANG']['nc_tokens']['tippspiel_mailing']['mailing_body'] = 'Text der Rundmail (HTML)';
+
 foreach ([
     'tippspiel_reminder' => ['closing' => 'Tippschluss des ersten offenen Spiels', 'open_count' => 'Anzahl offener Tipps'],
-    'tippspiel_ranking' => ['own_place' => 'Platz in der Saisonrangliste', 'own_points' => 'Punkte am Spieltag', 'season_points' => 'Punkte der Saison', 'ranking_top' => 'Spitze der Rangliste als Text', 'ranking_top_html' => 'Spitze der Rangliste als HTML'],
+    'tippspiel_ranking' => ['own_place' => 'Platz in der Saisonrangliste', 'own_points' => 'Punkte am Spieltag', 'season_points' => 'Punkte der Saison', 'matchday_place' => 'Platz am Spieltag', 'season_trend' => 'Veränderung in der Saisonrangliste', 'ranking_top' => 'Spitze der Saisonrangliste als Text', 'ranking_top_html' => 'Spitze der Saisonrangliste als HTML', 'matchday_top' => 'Spitze des Spieltags als Text', 'matchday_top_html' => 'Spitze des Spieltags als HTML'],
 ] as $type => $extra) {
     foreach ($common + $extra as $token => $label) {
         $GLOBALS['TL_LANG']['nc_tokens'][$type][$token] = $label;

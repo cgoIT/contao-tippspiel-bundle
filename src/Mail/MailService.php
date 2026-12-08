@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Mail;
 
 use Cgoit\TippspielBundle\Prediction\PredictionWindow;
+use Cgoit\TippspielBundle\Ranking\MatchdayRankingService;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -29,6 +30,7 @@ class MailService
         private readonly NotificationCenter $notifications,
         private readonly ClockInterface $clock,
         private readonly SeasonRankingService $rankings,
+        private readonly MatchdayRankingService $matchdays,
     ) {
     }
 
@@ -154,34 +156,51 @@ class MailService
             }
         }
 
-        $result = $this->rankings->build($season, 0, (int) $matchday);
-        $text = $html = '';
+        return $this->sendRanking($season, (int) $matchday, $settings);
+    }
 
-        foreach (\array_slice($result['rows'], 0, 5) as $row) {
-            $text .= \sprintf("%d. %s (%d Punkte)\n", $row['place'], $row['name'], $row['points']);
-            $html .= \sprintf('<tr><td style="padding:2px 12px 2px 0">%d.</td><td style="padding:2px 12px 2px 0">%s</td><td style="padding:2px 0;text-align:right">%d</td></tr>', $row['place'], htmlspecialchars((string) $row['name']), $row['points']);
+    /**
+     * Ranglisten-Mail für einen Spieltag, unabhängig von Fälligkeit und Vollständigkeit (manueller Anstoß); schon versendete Mails gehen nicht doppelt raus.
+     *
+     * @param array<string, mixed> $season
+     */
+    public function sendRanking(array $season, int $matchday, MailSettings $settings): int
+    {
+        if ($settings->rankingNotification <= 0) {
+            return 0;
         }
 
-        $own = [];
+        $result = $this->rankings->build($season, 0, $matchday);
+        $day = $this->matchdays->build($season, $matchday, 0);
+        $own = $ownDay = [];
 
         foreach ($result['rows'] as $row) {
             $own[$row['member']] = $row;
         }
+
+        foreach ($day['rows'] as $row) {
+            $ownDay[$row['member']] = $row;
+        }
+
+        [$seasonText, $seasonHtml] = $this->table(array_map(static fn (array $r): array => [$r['place'], $r['name'], $r['points']], $result['rows']), $settings->rankingPlaces);
+        [$dayText, $dayHtml] = $this->table(array_map(static fn (array $r): array => [$r['place'], $r['name'], $r['points']], array_filter($day['rows'], static fn (array $r): bool => null !== $r['place'])), $settings->rankingPlaces);
 
         $sent = 0;
 
         foreach ($this->activeTippers('tippspielMailRanking') as $member) {
             $row = $own[(int) $member['id']] ?? null;
 
-            if (null === $row || !$this->claim('ranking', $season, (int) $matchday, 0, (int) $member['id'])) {
+            if (null === $row || !$this->claim('ranking', $season, $matchday, 0, (int) $member['id'])) {
                 continue;
             }
+
+            $before = $row['previousPlace'];
 
             $sent += $this->deliver(
                 $settings->rankingNotification,
                 'ranking',
                 $season,
-                (int) $matchday,
+                $matchday,
                 0,
                 $member,
                 $settings,
@@ -190,13 +209,38 @@ class MailService
                     'own_place' => (string) $row['place'],
                     'own_points' => (string) $row['last'],
                     'season_points' => (string) $row['points'],
-                    'ranking_top' => $text,
-                    'ranking_top_html' => '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">'.$html.'</table>',
+                    'matchday_place' => (string) ($ownDay[(int) $member['id']]['place'] ?? '–'),
+                    'season_trend' => null === $before || $before === $row['place'] ? 'unverändert' : ($before > $row['place'] ? 'aufgestiegen von Platz ' : 'abgestiegen von Platz ').$before,
+                    'ranking_top' => $seasonText,
+                    'ranking_top_html' => $seasonHtml,
+                    'matchday_top' => $dayText,
+                    'matchday_top_html' => $dayHtml,
                 ],
             );
         }
 
         return $sent;
+    }
+
+    /**
+     * @param iterable<array{0: int, 1: string, 2: int}> $rows Platz, Name, Punkte
+     *
+     * @return array{0: string, 1: string} Text und HTML-Tabelle der ersten $limit Plätze
+     */
+    private function table(iterable $rows, int $limit): array
+    {
+        $text = $html = '';
+
+        foreach ($rows as $row) {
+            if (0 === $limit--) {
+                break;
+            }
+
+            $text .= \sprintf("%d. %s (%d Punkte)\n", $row[0], $row[1], $row[2]);
+            $html .= \sprintf('<tr><td style="padding:2px 12px 2px 0">%d.</td><td style="padding:2px 12px 2px 0">%s</td><td style="padding:2px 0;text-align:right">%d</td></tr>', $row[0], htmlspecialchars($row[1]), $row[2]);
+        }
+
+        return [$text, '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">'.$html.'</table>'];
     }
 
     /**
