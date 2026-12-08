@@ -23,7 +23,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Legt die Standard-Benachrichtigungen (nur Inhalt, HTML mit automatischem Text-Fallback; Kopf und Fuß kommen aus dem Mail-Template mail_tippspiel) im Notification Center an und trägt sie in den Einstellungen ein.
+ * Legt die Standard-Benachrichtigungen (nur Inhalt, HTML mit automatischem Text-Fallback; Kopf und Fuß kommen aus dem Mail-Template mail_default) im Notification Center an und trägt sie in den Einstellungen ein.
  * Vorhandenes wird nicht verändert; Texte und Gestaltung lassen sich danach im Notification Center anpassen.
  */
 #[AsCommand(name: 'cgoit:tippspiel:setup-mails', description: 'Legt die Standard-Benachrichtigungen für Tipperinnerung und Ranglisten-Mail an')]
@@ -78,7 +78,7 @@ class SetupMailsCommand extends Command
             if (false === $notification) {
                 $this->db->insert('tl_nc_notification', ['tstamp' => time(), 'title' => $d['title'], 'type' => $type]);
                 $notification = $this->db->lastInsertId();
-                $this->db->insert('tl_nc_message', ['pid' => $notification, 'tstamp' => time(), 'title' => $d['title'], 'gateway' => $gateway, 'email_template' => 'mail_tippspiel', 'published' => 1]);
+                $this->db->insert('tl_nc_message', ['pid' => $notification, 'tstamp' => time(), 'title' => $d['title'], 'gateway' => $gateway, 'email_template' => 'mail_default', 'published' => 1]);
                 $message = $this->db->lastInsertId();
 
                 $this->db->insert('tl_nc_language', [
@@ -106,7 +106,7 @@ class SetupMailsCommand extends Command
     }
 
     /**
-     * Nur der Inhalt; Kopf und Fuß liefert das Mail-Template (mail_tippspiel), den Text-Fallback erzeugt das Notification Center daraus.
+     * Nur der Inhalt; Kopf und Fuß liefert das Mail-Template (mail_default), den Text-Fallback erzeugt das Notification Center daraus.
      *
      * @param array<string, string> $d
      */
