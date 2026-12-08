@@ -21,17 +21,14 @@
                     {% endif %}
                     {% for pos in 1..q.answers %}
                         {% set a = q.own[pos] ?? null %}
-                        {% if q.open %}
-                            {% if q.type == 'club' %}
-                                <select name="bonus[{{ q.id }}][{{ pos }}]" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}">
-                                    <option value="">&ndash;</option>
-                                    {% for id, name in clubs %}<option value="{{ id }}"{{ a and a.club == id ? ' selected' }}>{{ name }}</option>{% endfor %}
-                                </select>
-                            {% else %}
-                                <input type="text" maxlength="255" list="tippspiel-players" autocomplete="off" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}">
-                            {% endif %}
+                        {% set off = q.open ? '' : ' disabled' %}
+                        {% if q.type == 'club' %}
+                            <select name="bonus[{{ q.id }}][{{ pos }}]" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}"{{ off|raw }}>
+                                <option value="">&ndash;</option>
+                                {% for id, name in clubs %}<option value="{{ id }}"{{ a and a.club == id ? ' selected' }}>{{ name }}</option>{% endfor %}
+                            </select>
                         {% else %}
-                            <span class="tippspiel-bonus__answer">{% if a %}{{ a.club > 0 ? clubs[a.club]|default('#' ~ a.club) : a.player }}{% else %}&ndash;{% endif %}</span>
+                            <input type="text" maxlength="255" list="tippspiel-players" autocomplete="off" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}"{{ off|raw }}>
                         {% endif %}
                     {% endfor %}
                     {% if not q.open %}<p class="tippspiel-bonus__closed">{{ 'tippspiel.closed'|trans }}</p>{% endif %}
