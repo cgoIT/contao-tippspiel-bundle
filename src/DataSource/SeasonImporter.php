@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\DataSource;
 
+use Cgoit\TippspielBundle\Club\ClubMasterData;
 use Cgoit\TippspielBundle\Fixture\FixtureStatusResolver;
 use Cgoit\TippspielBundle\Fixture\ResultLabel;
 use Doctrine\DBAL\Connection;
@@ -30,6 +31,7 @@ class SeasonImporter
         private readonly FixtureStatusResolver $statusResolver,
         private readonly ClockInterface $clock,
         private readonly LoggerInterface $logger,
+        private readonly ClubMasterData|null $masterData = null,
     ) {
     }
 
@@ -80,6 +82,10 @@ class SeasonImporter
             $this->connection->rollBack();
 
             throw $e;
+        }
+
+        if (!$dryRun) {
+            $this->masterData?->complete();
         }
 
         return $report;

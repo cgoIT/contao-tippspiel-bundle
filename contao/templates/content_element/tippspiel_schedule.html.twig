@@ -25,7 +25,7 @@
             {% for f in fixtures %}
                 <tr{% if f.isLive %} class="live"{% endif %}>
                     <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
-                    <th scope="row">{{ f.homeName }} &ndash; {{ f.awayName }}</th>
+                    <th scope="row">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ f.homeName }} &ndash; {% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ f.awayName }}</th>
                     <td>
                         {% if f.isFinished or f.isLive %}
                             <strong>{{ f.finalHome }}:{{ f.finalAway }}</strong>

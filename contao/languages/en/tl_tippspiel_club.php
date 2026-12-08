@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['name'] = ['Name', 'Full club name.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['shortName'] = ['Short name', 'Short form for narrow layouts.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_club']['abbreviation'] = ['Abbreviation', 'Official abbreviation (e.g. FCB) for narrow columns. Filled on import when empty; manual entries are kept.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_club']['logo'] = ['Logo file', 'Local copy of the logo, downloaded on import from the logo URL. Clear it or delete the file to fetch it again.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['logoUrl'] = ['Logo URL', 'Address of the club logo.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['externalId'] = ['Data source ID', 'Stays the same across seasons; empty for clubs created by hand.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['club_legend'] = 'Club';

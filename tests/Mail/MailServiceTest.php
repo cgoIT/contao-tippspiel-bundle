@@ -38,7 +38,7 @@ class MailServiceTest extends TestCase
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY, leagueShortcut TEXT, yearStart INTEGER, active INTEGER, closingLeadMinutes INTEGER)');
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, homeClub INTEGER, awayClub INTEGER, kickoff INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)');
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER)');
-        $this->db->executeStatement('CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT)');
+        $this->db->executeStatement('CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT, shortName TEXT, abbreviation TEXT, logo TEXT)');
         $this->db->insert('tl_tippspiel_club', ['id' => 1, 'name' => 'Heim']);
         $this->db->insert('tl_tippspiel_club', ['id' => 2, 'name' => 'Gast']);
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_mail_dispatch (id INTEGER PRIMARY KEY, kind TEXT, season INTEGER, matchday INTEGER, slot INTEGER, member INTEGER, sentAt INTEGER, UNIQUE (kind, season, matchday, slot, member))');
@@ -94,7 +94,7 @@ class MailServiceTest extends TestCase
                     $tokens[$id.$t['member_username']] = $t;
 
                     return $this->delivered();
-                }
+                },
             )
         ;
 

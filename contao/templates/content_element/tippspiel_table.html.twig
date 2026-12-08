@@ -31,7 +31,7 @@
             {% for row in rows %}
                 <tr{% if row.live %} class="live"{% endif %}>
                     <td>{{ row.place }}.</td>
-                    <th scope="row">{{ row.name }}{% if row.live %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}</th>
+                    <th scope="row">{% if row.logo %}<img class="club-logo" src="/{{ row.logo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ row.name }}{% if row.live %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}</th>
                     <td>{{ row.played }}</td>
                     <td>{{ row.won }}</td>
                     <td>{{ row.drawn }}</td>

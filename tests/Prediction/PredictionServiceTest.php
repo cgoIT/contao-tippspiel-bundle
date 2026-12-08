@@ -39,7 +39,7 @@ class PredictionServiceTest extends TestCase
 
         foreach ([
             'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY AUTOINCREMENT, yearStart INTEGER, active INTEGER, closingLeadMinutes INTEGER)',
-            'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT)',
+            'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT, shortName TEXT, abbreviation TEXT, logo TEXT)',
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)',
             'CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER, submittedAt INTEGER)',
         ] as $sql) {
