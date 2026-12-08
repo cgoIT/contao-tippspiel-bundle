@@ -117,11 +117,67 @@ class MailService
                 [
                     'closing' => date('d.m.Y H:i', $window->closesAt((int) $next['kickoff'])),
                     'open_count' => (string) $open,
-                ],
+                ] + $this->tipsTokens($season, (int) $next['matchday'], (int) $member['id']),
             );
         }
 
         return $sent;
+    }
+
+    /**
+     * Tippbestätigung (5c): alle Tipps des Mitglieds für den Spieltag mit dem Zeitpunkt der Bestätigung; keine Wiederholungssperre, jede Abgabe wird bestätigt.
+     *
+     * @param array<string, mixed> $season
+     */
+    public function confirmTips(array $season, int $matchday, int $memberId, MailSettings $settings): bool
+    {
+        $member = $this->db->fetchAssociative('SELECT id, username, firstname, email FROM tl_member WHERE id = ?', [$memberId]);
+
+        if ($settings->confirmationNotification <= 0 || false === $member || '' === trim((string) $member['email'])) {
+            return false;
+        }
+
+        return 1 === $this->deliver(
+            $settings->confirmationNotification,
+            'confirmation',
+            $season,
+            $matchday,
+            0,
+            $member,
+            $settings,
+            'tipping',
+            ['submitted_at' => $this->clock->now()->format('d.m.Y \\u\\m H:i:s')] + $this->tipsTokens($season, $matchday, $memberId),
+        );
+    }
+
+    /**
+     * Die Spiele des Spieltags mit dem Tipp des Mitglieds (oder „noch kein Tipp“) als Text und HTML.
+     *
+     * @param array<string, mixed> $season
+     *
+     * @return array{tips: string, tips_html: string}
+     */
+    private function tipsTokens(array $season, int $matchday, int $memberId): array
+    {
+        $text = $html = '';
+
+        foreach ($this->db->fetchAllAssociative(
+            'SELECT f.kickoff, h.name AS home, a.name AS away, p.goalsHome, p.goalsAway
+             FROM tl_tippspiel_fixture f
+             JOIN tl_tippspiel_club h ON h.id = f.homeClub
+             JOIN tl_tippspiel_club a ON a.id = f.awayClub
+             LEFT JOIN tl_tippspiel_prediction p ON p.fixture = f.id AND p.member = ?
+             WHERE f.pid = ? AND f.matchday = ? ORDER BY f.kickoff, f.id',
+            [$memberId, (int) $season['id'], $matchday],
+        ) as $row) {
+            $when = date('d.m.y H:i', (int) $row['kickoff']).' Uhr';
+            $tip = null === $row['goalsHome'] ? 'noch kein Tipp' : $row['goalsHome'].':'.$row['goalsAway'];
+
+            $text .= \sprintf("%s: %s - %s   %s\n", $when, $row['home'], $row['away'], $tip);
+            $html .= \sprintf('<tr><td style="padding:2px 12px 2px 0;white-space:nowrap">%s</td><td style="padding:2px 12px 2px 0">%s - %s</td><td style="padding:2px 0;white-space:nowrap">%s</td></tr>', $when, htmlspecialchars((string) $row['home']), htmlspecialchars((string) $row['away']), $tip);
+        }
+
+        return ['tips' => $text, 'tips_html' => '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">'.$html.'</table>'];
     }
 
     /**

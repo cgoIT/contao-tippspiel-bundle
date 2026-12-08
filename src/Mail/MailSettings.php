@@ -18,10 +18,11 @@ namespace Cgoit\TippspielBundle\Mail;
 final readonly class MailSettings
 {
     /**
-     * @param list<int>             $reminderHours Vorlauf der Erinnerungen vor dem ersten offenen Anstoß, in Stunden
-     * @param string                $rankingTime   Uhrzeit „HH:MM“ am Folgetag
-     * @param int                   $rankingPlaces Anzahl der Plätze in den Ranglisten der Mail
-     * @param array<string, string> $links         tipping, ranking (leer = nicht gesetzt)
+     * @param list<int>             $reminderHours            Vorlauf der Erinnerungen vor dem ersten offenen Anstoß, in Stunden
+     * @param string                $rankingTime              Uhrzeit „HH:MM“ am Folgetag
+     * @param int                   $confirmationNotification Benachrichtigung der Tippbestätigung (0 = keine)
+     * @param int                   $rankingPlaces            Anzahl der Plätze in den Ranglisten der Mail
+     * @param array<string, string> $links                    tipping, ranking (leer = nicht gesetzt)
      */
     public function __construct(
         public int $reminderNotification,
@@ -32,6 +33,7 @@ final readonly class MailSettings
         public array $links = [],
         public string $siteName = '',
         public int $rankingPlaces = 10,
+        public int $confirmationNotification = 0,
     ) {
     }
 }

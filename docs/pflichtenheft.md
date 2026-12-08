@@ -430,7 +430,7 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
       (Standard: ja)
 - [x] Der Versandzeitpunkt ist **zentral konfigurierbar** als Vorlauf vor dem ersten Anstoß des
       Spieltags (Standard: 24 Stunden); mehrere Zeitpunkte sind möglich (zum Beispiel 24 h und 2 h)
-- [x] Inhalt: Spieltag, Tippschluss, Zahl der offenen Spiele, Link zur Tippseite
+- [x] Inhalt: Spieltag, Tippschluss, Zahl der offenen Spiele, alle Spiele des Spieltags mit den schon abgegebenen Tipps (auch für Tipper, die im Voraus tippen), Link zur Tippseite
 - [x] Idempotent: je Tipper, Spieltag und Zeitpunkt höchstens eine Mail, auch bei mehrfach
       laufendem Cron
 - [x] Verlegte Spiele: Maßgeblich ist der aktuell früheste noch offene Anstoß des Spieltags
@@ -448,6 +448,14 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
       löst keine zweite Mail aus
 - [x] Unvollständige Spieltage (verlegte Spiele) lösen **keine** Mail aus, bis alle Spiele
       beendet sind; Admin kann den Versand manuell anstoßen (Schaltfläche an der Saison, für den letzten gewerteten Spieltag)
+
+### d) Tippbestätigung
+
+- [x] Nach jeder Tippabgabe (neu, geändert oder zurückgenommen) geht eine Mail an den Tipper
+      mit allen Tipps des Spieltags und dem Zeitpunkt der Bestätigung (einmal für die ganze Mail)
+- [x] Ohne eingestellte Benachrichtigung (Einstellungen > Tippspiel) wird nichts versendet; ein
+      Fehler beim Versand verhindert das Speichern der Tipps nicht
+- [ ] Browserprüfung der Bestätigung mit einer echten Tippabgabe
 
 ### Gemeinsame Abnahmekriterien
 

@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Command;
 
 use Cgoit\TippspielBundle\NotificationType\AdminRegistrationNotificationType;
+use Cgoit\TippspielBundle\NotificationType\ConfirmationNotificationType;
 use Cgoit\TippspielBundle\NotificationType\MailingNotificationType;
 use Cgoit\TippspielBundle\NotificationType\MemberApprovedNotificationType;
 use Cgoit\TippspielBundle\NotificationType\RankingNotificationType;
@@ -116,13 +117,22 @@ class SetupMailsCommand extends Command
                 'body' => '##mailing_body##',
                 'cta' => null,
             ],
+            ConfirmationNotificationType::NAME => [
+                'setting' => 'tippspielNotificationConfirmation',
+                'title' => 'Tippbestätigung',
+                'subject' => '##site_name##: Tipps für den ##matchday##. Spieltag abgegeben',
+                'greeting' => 'Hallo ##member_name##,',
+                'intro' => 'du hast erfolgreich Tipps für den ##matchday##. Spieltag abgegeben. Hier die Übersicht (Stand ##submitted_at## Uhr):',
+                'body' => '##tips_html##<p>Bis zum Tippschluss kannst du deine Tipps noch ändern.</p>',
+                'cta' => ['Tipps ansehen oder ändern', 'link_main'],
+            ],
             ReminderNotificationType::NAME => [
                 'setting' => 'tippspielNotificationReminder',
                 'title' => 'Tipperinnerung',
                 'subject' => '##site_name##: Tippabgabe für den ##matchday##. Spieltag',
                 'greeting' => 'Hallo ##member_name##,',
-                'intro' => 'für den ##matchday##. Spieltag fehlen dir noch ##open_count## Tipp(s). Tippschluss ist am ##closing## Uhr.',
-                'body' => '',
+                'intro' => 'für den ##matchday##. Spieltag fehlen dir noch ##open_count## Tipp(s). Tippschluss ist am ##closing## Uhr. Das ist dein Stand:',
+                'body' => '##tips_html##',
                 'cta' => ['Jetzt tippen', 'link_main'],
             ],
             RankingNotificationType::NAME => [

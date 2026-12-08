@@ -56,6 +56,7 @@ class MailSettingsFactory
             $links,
             $this->site->siteName(),
             max(1, (int) Config::get('tippspielRankingPlaces') ?: 10),
+            (int) Config::get('tippspielNotificationConfirmation'),
         );
     }
 }

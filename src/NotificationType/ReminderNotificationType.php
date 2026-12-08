@@ -23,11 +23,11 @@ class ReminderNotificationType extends AbstractTippspielNotificationType
 
     protected function textTokens(): array
     {
-        return ['closing', 'open_count'];
+        return ['closing', 'open_count', 'tips'];
     }
 
     protected function htmlTokens(): array
     {
-        return [];
+        return ['tips_html'];
     }
 }

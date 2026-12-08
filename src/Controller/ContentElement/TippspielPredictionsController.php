@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
+use Cgoit\TippspielBundle\Mail\MailService;
+use Cgoit\TippspielBundle\Mail\MailSettingsFactory;
 use Cgoit\TippspielBundle\Prediction\ClubTrendService;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\ContentModel;
@@ -34,6 +36,8 @@ class TippspielPredictionsController extends AbstractContentElementController
     public function __construct(
         private readonly PredictionService $predictions,
         private readonly ClubTrendService $trends,
+        private readonly MailService $mails,
+        private readonly MailSettingsFactory $mailSettings,
     ) {
     }
 
@@ -58,6 +62,11 @@ class TippspielPredictionsController extends AbstractContentElementController
 
         if ($request->isMethod('POST') && \is_array($request->request->all('tip'))) {
             $result = $this->predictions->save($season, (int) $user->id, $request->request->all('tip'));
+
+            if ($result->saved + $result->deleted > 0) {
+                $this->mails->confirmTips($season, $matchday, (int) $user->id, $this->mailSettings->create());
+            }
+
             $this->flashBag($request)?->set('tippspiel_saved', [$result->saved + $result->deleted, $result->rejected, $request->request->all('tip')]);
 
             return new RedirectResponse($request->getUri());

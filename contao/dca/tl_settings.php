@@ -22,7 +22,7 @@ foreach ($pages as $field) {
     ];
 }
 
-foreach (['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielNotificationAdminRegistration', 'tippspielNotificationApproved', 'tippspielNotificationMailing'] as $field) {
+foreach (['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielNotificationAdminRegistration', 'tippspielNotificationApproved', 'tippspielNotificationMailing', 'tippspielNotificationConfirmation'] as $field) {
     $GLOBALS['TL_DCA']['tl_settings']['fields'][$field] = [
         'inputType' => 'select',
         'foreignKey' => 'tl_nc_notification.title',
@@ -54,6 +54,6 @@ $GLOBALS['TL_DCA']['tl_settings']['fields']['tippspielRankingPlaces'] = [
 
 PaletteManipulator::create()
     ->addLegend('tippspiel_legend', null, PaletteManipulator::POSITION_APPEND)
-    ->addField(['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielNotificationAdminRegistration', 'tippspielNotificationApproved', 'tippspielNotificationMailing', 'tippspielReminderHours', 'tippspielRankingMode', 'tippspielRankingTime', 'tippspielRankingPlaces', ...$pages], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
+    ->addField(['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielNotificationAdminRegistration', 'tippspielNotificationApproved', 'tippspielNotificationMailing', 'tippspielNotificationConfirmation', 'tippspielReminderHours', 'tippspielRankingMode', 'tippspielRankingTime', 'tippspielRankingPlaces', ...$pages], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
     ->applyToPalette('default', 'tl_settings')
 ;
