@@ -18,6 +18,7 @@ use Cgoit\TippspielBundle\NotificationType\RankingNotificationType;
 use Cgoit\TippspielBundle\NotificationType\ReminderNotificationType;
 use Contao\Config;
 use Contao\CoreBundle\Framework\ContaoFramework;
+use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -25,10 +26,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Legt die Standard-Benachrichtigungen (Tipperinnerung, Rangliste, Registrierung, Freischaltung) (nur Inhalt, HTML mit automatischem Text-Fallback; Kopf und Fuß kommen aus dem Mail-Template mail_default) im Notification Center an und trägt sie in den Einstellungen ein.
+ * Legt die Standard-Benachrichtigungen (Tipperinnerung, Rangliste, Registrierung, Freischaltung, Passwort vergessen, Kontaktformular) (nur Inhalt, HTML mit automatischem Text-Fallback; Kopf und Fuß kommen aus dem Mail-Template mail_default) im Notification Center an und trägt sie in den Einstellungen ein.
  * Vorhandenes wird nicht verändert; Texte und Gestaltung lassen sich danach im Notification Center anpassen.
  */
-#[AsCommand(name: 'cgoit:tippspiel:setup-mails', description: 'Legt die Standard-Benachrichtigungen (Tipperinnerung, Rangliste, Registrierung, Freischaltung) für Tipperinnerung und Ranglisten-Mail an')]
+#[AsCommand(name: 'cgoit:tippspiel:setup-mails', description: 'Legt die Standard-Benachrichtigungen (Tipperinnerung, Rangliste, Registrierung, Freischaltung, Passwort vergessen, Kontaktformular) für Tipperinnerung und Ranglisten-Mail an')]
 class SetupMailsCommand extends Command
 {
     public function __construct(
@@ -61,6 +62,31 @@ class SetupMailsCommand extends Command
                 'cta' => ['E-Mail-Adresse bestätigen', 'link'],
                 'sender' => '##domain##',
                 'recipient' => '##member_email##',
+            ],
+            // Passwort vergessen: im Modul „Passwort vergessen“ unter „Benachrichtigung“ auswählen
+            'member_password' => [
+                'setting' => null,
+                'title' => 'Passwort vergessen',
+                'subject' => '##domain##: Passwort zurücksetzen',
+                'greeting' => 'Hallo ##member_firstname##,',
+                'intro' => 'du hast ein neues Passwort angefordert. Über den Button kannst du es festlegen; der Link ist nur begrenzte Zeit gültig. Wenn du das nicht warst, kannst du diese Mail ignorieren.',
+                'body' => '',
+                'cta' => ['Passwort zurücksetzen', 'link'],
+                'sender' => '##domain##',
+                'recipient' => '##recipient_email##',
+            ],
+            // Kontaktformular: im Formular unter „Benachrichtigung“ auswählen; geht an die Absenderadresse der Installation
+            'core_form' => [
+                'setting' => null,
+                'title' => 'Kontaktformular',
+                'subject' => 'Neue Nachricht über das Kontaktformular',
+                'greeting' => 'Hallo,',
+                'intro' => 'über das Kontaktformular ist eine Nachricht eingegangen:',
+                'body' => '##html_data_filled##',
+                'cta' => null,
+                'sender' => '##domain##',
+                'recipient' => '##admin_address##',
+                'replyTo' => '##form_email##',
             ],
             AdminRegistrationNotificationType::NAME => [
                 'setting' => 'tippspielNotificationAdminRegistration',
@@ -122,7 +148,8 @@ class SetupMailsCommand extends Command
                     'tstamp' => time(),
                     'language' => 'de',
                     'fallback' => 1,
-                    'recipients' => $d['recipient'] ?? '##recipient_email##',
+                    'recipients' => str_replace('##admin_address##', StringUtil::splitFriendlyEmail((string) Config::get('adminEmail'))[1], $d['recipient'] ?? '##recipient_email##'),
+                    'email_replyTo' => $d['replyTo'] ?? '',
                     'email_sender_name' => $d['sender'] ?? '##site_name##',
                     'email_sender_address' => (string) Config::get('adminEmail'),
                     'email_subject' => $d['subject'],
@@ -138,7 +165,7 @@ class SetupMailsCommand extends Command
             $output->writeln(\sprintf('%s: angelegt (Benachrichtigung %d)', $d['title'], $notification));
         }
 
-        $output->writeln('Absenderadresse und Texte im Notification Center, Benachrichtigungen und Seiten unter System > Einstellungen > Tippspiel prüfen. Die Registrierungsmail im Registrierungsmodul als Benachrichtigung auswählen.');
+        $output->writeln('Absenderadresse und Texte im Notification Center, Benachrichtigungen und Seiten unter System > Einstellungen > Tippspiel prüfen. Die Mails zu Registrierung und Passwort vergessen im jeweiligen Modul, die Kontaktmail im Formular als Benachrichtigung auswählen.');
 
         return Command::SUCCESS;
     }

@@ -463,12 +463,12 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
 
 Tipper müssen den Betreiber erreichen können. Das ist **Contao-Standard und nicht Teil des Bundles**:
 
-- [ ] Kontaktformular der Installation über den Contao-Formulargenerator, eingebunden auf einer
+- [x] Kontaktformular der Installation über den Contao-Formulargenerator, eingebunden auf einer
       eigenen Seite „Kontakt" und in der Navigation für angemeldete Mitglieder
-- [ ] Angemeldete Mitglieder: Name und E-Mail-Adresse sind vorbelegt; Spamschutz (Honeypot)
-- [ ] Zustellung per Mail an den Betreiber (bei vorhandenem Notification Center als dessen
+- [x] Angemeldete Mitglieder: Name und E-Mail-Adresse sind vorbelegt; Spamschutz über das Bundle `fischerdigital/contao-form-delay-protection-bundle` der Installation (Mindestzeit 5 s, stilles Verwerfen unter 3 s)
+- [x] Zustellung per Mail an den Betreiber (bei vorhandenem Notification Center als dessen
       Benachrichtigung, sonst über die Formularoption „E-Mail versenden")
-- [ ] Die Erweiterung liefert dafür keinen eigenen Code; das Pflichtenheft hält nur fest,
+- [x] Die Erweiterung liefert dafür keinen eigenen Code (außer der Standard-Benachrichtigung im Setup-Befehl); das Pflichtenheft hält nur fest,
       dass die Installation es bereitstellt
 
 Ein internes Nachrichtensystem (Postfach, Threads, Ungelesen-Zähler) ist bewusst nicht vorgesehen;
@@ -483,7 +483,7 @@ Neue Tipper registrieren sich selbst, werden aber erst nach Freischaltung durch 
 Backend zugelassen. Formular und Mitgliederverwaltung sind Contao-Standard; die Erweiterung
 liefert die Freischalt-Regel.
 
-- [ ] Öffentliche Seite „Registrieren" in der Installation (Contao-Registrierungsmodul), mit
+- [x] Öffentliche Seite „Registrieren" in der Installation (Contao-Registrierungsmodul), mit
       Spamschutz; öffentlich bleiben damit nur Anmelden, Registrieren, Impressum, Datenschutz
 - [x] Neue Konten sind **deaktiviert** und können sich nicht anmelden, bis ein Admin sie im
       Backend aktiviert
@@ -577,8 +577,8 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
       Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)
 - [ ] **P1.15 Seitenstruktur und Navigation** (vor P1.10) — Der Seitenbaum der Installation ist flach (rund 20 Seiten auf einer Ebene); mit Hauptnavigation, Unterseiten und Pflege-Seiten (Profil bearbeiten, Registrierung) wird die Navigation unübersichtlich. Vorschlag erarbeiten: Gruppen wie Tippen, Ranglisten, Spielplan/Tabelle, Bonus und Einsätze, Profil, Informationen (Spielregeln, Kontakt), sichtbare und versteckte Seiten, Navigationsebenen, Pfade; danach als reproduzierbarer Aufbau für P4.1 festhalten
-- [ ] **P2.7 Pflichtseiten der Installation** — Modul „Passwort vergessen" auf der Login-Seite (Voraussetzung für den Passwort-Start der Altmitglieder, 8.3), Kontaktformular (5d), Spamschutz der Registrierung (5e)
-- [ ] **P1.10 Templates + Design-Umsetzung** (10) — u. a. Platz und Optik des Einsatz-Hinweises festlegen (Banner in der Kopfzeile oder oben im Inhaltsbereich), Spieltagssieger-Modul, Meistersterne, Navigation mit Bildern
+- [x] **P2.7 Pflichtseiten der Installation** — Seite „Passwort vergessen" (Modul mit Benachrichtigung des Notification Centers, nur E-Mail-Adresse, Sicherheitsfrage; Link „Passwort vergessen?" auf der Anmeldeseite; nach dem Setzen Weiterleitung auf „Passwort gespeichert"), Kontaktformular (Seite Kontakt; Name und E-Mail für Angemeldete vorbelegt, Zustellung per Notification Center mit Antwortadresse, Zeitsperre gegen Spam), Captcha der Registrierung geprüft. Alles nur in der Dev-Datenbank (P4.1). Offen: Contao-Standardtexte siezen („Bitte beantworten Sie…") — Teil von P1.10; Ablauf nach dem Setzen eines neuen Passworts nicht durchgespielt
+- [ ] **P1.10 Templates + Design-Umsetzung** (10) — u. a. Platz und Optik des Einsatz-Hinweises festlegen (Banner in der Kopfzeile oder oben im Inhaltsbereich), Spieltagssieger-Modul, Meistersterne, Navigation mit Bildern, Contao-Standardmeldungen auf „du“ umstellen
 - [x] **P1.11 Vereinstrends auf der Tippseite** (5b; erstes Saisonereignis erst nach so vielen Spielen ohne dieses Ergebnis wie die Trendwende-Schwelle, sonst stünde nach Spieltag 1 bei allen „erster Saisonsieg"; Schwellen je Saison im Backend) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
 - [x] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb. Umgesetzt als Abschnitt „Manuelle Korrektur" am Spiel (Haken, Grund, Vorwert, Benutzer, Zeitpunkt, abweichender Quellstand); Änderung von Ergebnis oder Status eines Quellspiels setzt die Korrektur automatisch, Haken entfernen hebt sie auf
@@ -602,7 +602,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil. Erledigt: Versand über das **Notification Center** (Pflichtabhängigkeit, eigene Typen „Tippspiel: Tipperinnerung" und „Tippspiel: Rangliste" mit Platzhaltern), Befehl `cgoit:tippspiel:setup-mails` legt die Standard-Benachrichtigungen an (nur der Inhalt, HTML mit automatischem Text-Fallback; Kopf, Fuß und Gestaltung gehören ins Mail-Template der Installation `templates/mail_default.html.twig`, das Bundle liefert keins. Den Seitennamen liefert die Twig-Funktion `site_name()` (Startseite der Installation, auch ohne Seitenaufruf), die Fußlinks sind Einfügemarken auf Seiten-Aliase wie `{{link_url::impressum}}`, die beim Versand zu absoluten Links werden). **Einstellungen** unter System > Einstellungen > Tippspiel (saisonunabhängig): Benachrichtigungen, Vorlauf der Erinnerungen in Stunden (Standard eine Erinnerung 24 Stunden vorher, mehrere möglich), Ranglisten-Mail sofort oder Folgetag zur Uhrzeit, Seiten für die Links (Tippen, Rangliste). Aktiv ist, wer vom Admin freigeschaltet wurde (Konto nicht deaktiviert, nicht wartend); die Erinnerung geht an Aktive mit offenen Tipps und Abo, die Ranglisten-Mail an Aktive mit Wertung am zuletzt vollständig beendeten Spieltag. Cron alle 10 Minuten, Versandprotokoll `tl_tippspiel_mail_dispatch` (je Tipper, Mailart, Spieltag, Zeitpunkt eine Mail; Fehlschlag wird wiederholt). Der Versand läuft über die Contao-Warteschlange (Messenger-Worker nötig). Absolute Links brauchen die Domain an der Startseite (Feld „Domainname"). Auch die Mails der Registrierung laufen über das Notification Center: Bestätigungsmail (Typ „Mitglied: Registrierung" des Notification Centers, im Registrierungsmodul als Benachrichtigung zu wählen), Admin-Hinweis „Tippspiel: Neue Registrierung" und Mail „Konto freigeschaltet" an den Tipper (beide in den Einstellungen zu wählen); der Befehl legt alle Standardtexte an. Offen: Admin-Rundmail mit Vorschau (a), Tippbestätigung, Prüfung mit echtem Mailversand (bisher nur Mail-Catcher)
 - [x] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt. Profil: Das Element Mein Profil zeigt dem angemeldeten Tipper nur seine eigene Statistik der Saison (Platz, Punkte, Tipps, Treffer, Bonus, Spieltagssiege) und seine gespeicherten Daten; ein Link führt zur Bearbeitungsseite mit dem Contao-Modul Persönliche Daten (Name, E-Mail; das Passwort darf dort ab Contao 6 nicht mehr stehen) und darunter dem Modul Passwort ändern, dazu zwei Häkchen Tipperinnerung per Mail und Ranglisten-Mail (Standard ja; der Versand folgt mit P2.3). Statistiken anderer Tipper gibt es nicht. Bewusst nicht gebaut: Lieblingsverein. Offen: Speichern des Profils im Browser nicht durchgespielt
 - [x] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison. Sieger je vollständig beendetem Spieltag (bei völligem Gleichstand mehrere), Siege je Tipper, höchster Spieltagssieg der Saison (bei Gleichstand alle); in abgeschlossenen Saisons zählt ein Spieltag auch mit einem Spiel ohne Ergebnis. Gegen alle Altsaisons geprüft. Zusätzlich das kompakte **Frontend-Modul** „Spieltagssieger (kompakt)" für Startseite und Layout-Spalten (Sieger der zuletzt beendeten Spieltage, Anzahl im Modul einstellbar, 0 = alle); es ist das einzige Modul, alles andere sind Inhaltselemente. Die Geldbeträge folgen mit P2.1
-- [x] **P2.6 Registrierung mit Freischaltung** (5e) — Contao-Registrierungsmodul mit Benutzername, Vor- und Nachname, E-Mail und Passwort. Ablauf: Der Tipper bestätigt zuerst seine E-Mail-Adresse über einen Link; erst danach bleibt das Konto deaktiviert als „Wartet auf Freischaltung" stehen (Filter in der Mitgliederliste) und der Admin bekommt eine Mail. Das Symbol Freischalten aktiviert das Konto, stellt die Gruppe sicher und schickt dem Tipper eine Mail; Ablehnen = Mitglied löschen, ohne Nachricht an den Tipper. Nicht bestätigte oder nicht freigeschaltete Konten sind deaktiviert und zählen damit nirgends. Offen: Spamschutz (das Registrierungsmodul bringt in Contao 5 kein Captcha mit), eigene Mailtexte mit P2.3, Mailversand im Echtbetrieb noch nicht geprüft
+- [x] **P2.6 Registrierung mit Freischaltung** (5e) — Contao-Registrierungsmodul mit Benutzername, Vor- und Nachname, E-Mail und Passwort. Ablauf: Der Tipper bestätigt zuerst seine E-Mail-Adresse über einen Link; erst danach bleibt das Konto deaktiviert als „Wartet auf Freischaltung" stehen (Filter in der Mitgliederliste) und der Admin bekommt eine Mail. Das Symbol Freischalten aktiviert das Konto, stellt die Gruppe sicher und schickt dem Tipper eine Mail; Ablehnen = Mitglied löschen, ohne Nachricht an den Tipper. Nicht bestätigte oder nicht freigeschaltete Konten sind deaktiviert und zählen damit nirgends. Spamschutz: das Registrierungsmodul bringt ein eigenes Captcha (Sicherheitsfrage) mit und ist damit geschützt. Mailtexte über das Notification Center (P2.3). Offen: Mailversand im Echtbetrieb noch nicht geprüft
 
 ### Abschluss — Livegang
 
@@ -671,8 +671,8 @@ Importierte Mitglieder haben ein unbrauchbares Passwort und setzen sich vor der 
 selbst eines. Verfahren: Standard-Funktion „Passwort vergessen“ von Contao, keine eigenen
 Einmal-Links und keine Übernahme alter Passwort-Hashes.
 
-- [ ] Login-Seite enthält das Modul „Passwort vergessen“ und einen Link darauf
-- [ ] Prüfen, ob das Zurücksetzen mit Benutzername und/oder E-Mail-Adresse funktioniert
+- [x] Login-Seite enthält das Modul „Passwort vergessen“ und einen Link darauf
+- [x] Zurücksetzen funktioniert allein mit der E-Mail-Adresse (Modul ohne Benutzername), Link führt zum Formular für das neue Passwort; Sicherheitsfrage für Gäste
 - [ ] Mailversand auf dem Live-System geprüft (Absender, SPF/DKIM), Probelauf mit eigener Adresse
 - [ ] Rundmail am Starttag an alle aktiven Mitglieder: Hinweis auf den Umzug, Benutzername, Link zum
       Passwort-Setzen (Versand über 5c, bis dahin manuell)
