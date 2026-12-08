@@ -621,7 +621,12 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 ### Abschluss — Livegang
 
-- [ ] **P4.1 Livegang-Plan** (zuletzt, nach P1.10) — Die Dev-Seiten, -Artikel und -Elemente gibt es nur in der Dev-Datenbank und dürfen nicht von Hand im Live-System nachgebaut werden. Der Plan muss klären: (a) Seitenstruktur, Artikel, Inhaltselemente, Module und Layout reproduzierbar übertragen (z. B. Export/Import oder Skript/Migration); (b) Testdaten entfernen (Testmitglied, Staging-Schema des Altbestands); (c) Datenübernahme als wiederholbarer Lauf: kurz vor dem Umschalten Tipps, Bonusantworten, Mitglieder und Zahlungen noch einmal aus dem Altsystem übernehmen (Delta-Import, Probelauf mit Regressionsvergleich); (d) Umschalt-Ablauf mit Tippsperre/Wartungsfenster, Passwort-Start der Mitglieder, Cron-Abgleich, Rückfallplan.
+- [ ] **P4.1 Livegang-Plan** (zuletzt, nach P1.10) — **Die Dev-Installation wird komplett auf den Server kopiert** (Datenbank und Dateien); Seiten, Artikel, Module, Layout, Theme, Benachrichtigungen und Texte kommen damit mit und werden **nicht** neu angelegt (die SQL-Skripte unter `setup/` der Installation sind nur Nachweis). Die Altdaten werden vorher **lokal, einmalig zu einem Stichtag** übernommen:
+      1. Produktive Datenbank des Altsystems zum Stichtag in die lokale Altsystem-Kopie (ddev) einspielen.
+      2. `docs/import-lokal/run.sh` lokal ausführen: lädt den Altbestand ins Staging-Schema `altbestand`, **entfernt zuerst alles Übernommene** aus der Installation (`reset.sql`: Tipps, Bonusfragen mit Staffeln, Lösungen und Antworten, Einsätze, Mail-Protokoll, Meister, Mitglieder des Altbestands), legt Saisons an, gleicht Spielpläne ab und übernimmt Mitglieder, Tipps, Bonusdaten und Einsätze erneut. Wiederholbar bis zum Stichtag der Übergabe.
+      3. Probelauf mit Regressionsvergleich (P1.4) und Bericht des Imports prüfen; Mitglieder ohne Altbestand (Testmitglieder) entfernen.
+      4. `DROP_ALTBESTAND=1 docs/import-lokal/run.sh` bzw. das Schema `altbestand` löschen, dann Datenbank (ohne Altdaten-Schema) und Dateien (`files/`, `public/`, Theme-Build) auf den Server kopieren.
+      Auf dem Server nach dem Kopieren: `.env` und Einstellungen (Domain, Datenbank, Mail-Absender), Cache leeren, Messenger-Worker und Cron einrichten, SPF/DKIM, Testdaten der Entwicklung (Simulationen, Testtipps) vorher entfernt. Umschalten: Tippsperre bzw. Wartungsfenster zwischen letztem Altimport und Freigabe, Passwort-Start der Mitglieder (unbrauchbares Passwort, Zurücksetzen per Mail), Rückfallplan (Altsystem bleibt bis zur Freigabe unverändert erreichbar). Nicht geprüft: ob `import.sql` und das Reset bei neuen Mitgliedern im neuen System zwischen zwei Läufen alles Gewünschte behalten.
 
 ### Phase 3 — Historie
 
