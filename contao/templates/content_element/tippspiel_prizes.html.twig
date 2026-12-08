@@ -1,0 +1,62 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if login_required %}
+        <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
+    {% elseif no_season %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
+    {% elseif inactive %}
+        <p class="tippspiel-notice">{{ 'tippspiel.prizes_inactive'|trans }}</p>
+    {% else %}
+        <p>{{ 'tippspiel.prizes_intro'|trans([data.payers, data.stake|number_format(2, ',', '.'), data.pot|number_format(2, ',', '.')]) }}</p>
+
+        {% if data.errors %}
+            {% for error in data.errors %}<p class="tippspiel-error" role="alert">{{ ('tippspiel.prizes_error_' ~ error)|trans }}</p>{% endfor %}
+        {% else %}
+            <ul>
+                <li>{{ 'tippspiel.prizes_rank_pot'|trans([data.rankPot|number_format(2, ',', '.'), data.ranks|length]) }}</li>
+                {% if data.matchdayPot > 0 %}<li>{{ 'tippspiel.prizes_matchday_pot'|trans([data.matchdayPot|number_format(2, ',', '.')]) }}</li>{% endif %}
+                {% if data.highestPot > 0 %}<li>{{ 'tippspiel.prizes_highest_pot'|trans([data.highestPot|number_format(2, ',', '.')]) }}</li>{% endif %}
+            </ul>
+
+            <h3>{{ 'tippspiel.prizes_places'|trans }}</h3>
+            <table class="tippspiel-prizes">
+                <thead><tr><th scope="col">{{ 'tippspiel.place'|trans }}</th><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.prizes_amount'|trans }}</th></tr></thead>
+                <tbody>
+                {% for p in data.places %}
+                    {% for m in p.members %}
+                        <tr{% if m.member == own_id %} class="own" aria-current="true"{% endif %}>
+                            <td>{{ p.place }}.</td>
+                            <th scope="row">{{ m.name }}</th>
+                            <td>{{ p.amount|number_format(2, ',', '.') }} €</td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+                </tbody>
+            </table>
+
+            {% if data.matchdayWins %}
+                <h3>{{ 'tippspiel.matchday_wins'|trans }}</h3>
+                <table class="tippspiel-prizes-matchday">
+                    <thead><tr><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.wins'|trans }}</th><th scope="col">{{ 'tippspiel.prizes_amount'|trans }}</th></tr></thead>
+                    <tbody>
+                    {% for w in data.matchdayWins %}
+                        <tr{% if w.member == own_id %} class="own"{% endif %}><th scope="row">{{ w.name }}</th><td>{{ w.count }}</td><td>{{ w.amount|number_format(2, ',', '.') }} €</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+
+            {% if data.highest %}
+                <h3>{{ 'tippspiel.highest_matchday'|trans }}</h3>
+                <ul>
+                {% for h in data.highest %}
+                    <li{% if h.member == own_id %} class="own"{% endif %}>{{ 'tippspiel.prizes_highest_entry'|trans([h.name, h.matchday, h.amount|number_format(2, ',', '.')]) }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endblock %}

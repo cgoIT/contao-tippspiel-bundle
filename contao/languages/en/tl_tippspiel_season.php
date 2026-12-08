@@ -69,3 +69,15 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstLossAfter'] = ['First defe
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstPointAfter'] = ['First point after X defeats, X from', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstDropAfter'] = ['First dropped point after X wins, X from', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['bonus'] = ['Bonus questions', 'Bonus questions of season ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prize_legend'] = 'Stakes and prizes';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizesActive'] = ['Stakes and prizes', 'Use stake, pot and prize distribution for this season.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['stakeAmount'] = ['Stake', 'Amount each player pays for the season.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeMode'] = ['Distribution', 'Percentage of the pot or fixed amounts per place.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeRanks'] = ['Amounts per place', 'Place 1, 2, 3 … separated by comma, in percent or euro depending on the distribution.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeMatchdayWin'] = ['Prize per matchday win (€)', '0 = no matchday prize. Shared on ties; the total over all matchdays is taken from the pot first.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeHighest'] = ['Prize for highest matchday win (€)', '0 = no prize. Taken from the pot first.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeHighestMode'] = ['On a tie for the highest matchday', 'All share the prize, or the youngest matchday wins alone.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeModes'] = ['percentage' => 'percentage', 'fixed' => 'fixed amounts'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['highestModes'] = ['shared' => 'share the prize', 'youngest' => 'youngest matchday wins'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeRanksInvalid'] = 'Please separate numbers by comma or semicolon, decimals with a point, for example 35, 20, 12.5.';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['stakes'] = ['Stakes', 'Stakes of season ID %s'];

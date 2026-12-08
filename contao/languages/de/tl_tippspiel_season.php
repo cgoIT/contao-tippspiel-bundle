@@ -69,3 +69,15 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstLossAfter'] = ['Erste Nied
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstPointAfter'] = ['Erster Punktgewinn nach X Niederlagen, X ab', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['trendFirstDropAfter'] = ['Erster Punktverlust nach X Siegen, X ab', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['bonus'] = ['Bonusfragen', 'Bonusfragen der Saison ID %s'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prize_legend'] = 'Einsätze und Gewinne';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizesActive'] = ['Einsätze und Gewinne', 'Einsatz, Pott und Gewinnverteilung der Saison verwenden.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['stakeAmount'] = ['Einsatz', 'Betrag, den jeder Tipper für die Saison zahlt.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeMode'] = ['Verteilungsart', 'Prozentual vom Pott oder feste Beträge je Platz.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeRanks'] = ['Beträge je Platz', 'Platz 1, 2, 3 … getrennt durch Komma, in Prozent oder Euro je nach Verteilungsart.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeMatchdayWin'] = ['Preis je Spieltagssieg (€)', '0 = kein Spieltagspreis. Bei Gleichstand wird geteilt; die Summe über alle Spieltage kommt vorab aus dem Pott.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeHighest'] = ['Preis höchster Spieltagssieg (€)', '0 = kein Preis. Wird vorab aus dem Pott genommen.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeHighestMode'] = ['Bei Gleichstand beim höchsten Spieltag', 'Alle teilen den Preis, oder der jüngste Spieltag gewinnt allein.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeModes'] = ['percentage' => 'prozentual', 'fixed' => 'feste Beträge'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['highestModes'] = ['shared' => 'Preis teilen', 'youngest' => 'jüngster Spieltag gewinnt'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeRanksInvalid'] = 'Bitte Zahlen mit Komma oder Semikolon trennen, Dezimalstellen mit Punkt, zum Beispiel 35, 20, 12.5.';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['stakes'] = ['Einsätze', 'Einsätze der Saison ID %s'];
