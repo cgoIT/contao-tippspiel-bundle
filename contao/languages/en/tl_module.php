@@ -12,3 +12,4 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_module']['tippspielSeason'] = ['Season', 'The season whose matchday is shown; the active season if empty.'];
 $GLOBALS['TL_LANG']['tl_module']['tippspiel_legend'] = 'Tippspiel';
+$GLOBALS['TL_LANG']['tl_module']['tippspielMatchdays'] = ['Number of matchdays', 'How many of the most recently finished matchdays are shown; 0 = all.'];

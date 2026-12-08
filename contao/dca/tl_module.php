@@ -11,7 +11,7 @@ declare(strict_types=1);
  */
 
 // Frontend-Module nur dort, wo ein Element in Layout-Spalten oder auf Startseiten gebraucht wird (sonst Inhaltselemente)
-$GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_latest_winners'] = '{title_legend},name,headline,type;{tippspiel_legend},tippspielSeason;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
+$GLOBALS['TL_DCA']['tl_module']['palettes']['tippspiel_latest_winners'] = '{title_legend},name,headline,type;{tippspiel_legend},tippspielSeason,tippspielMatchdays;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
 
 $GLOBALS['TL_DCA']['tl_module']['fields']['tippspielSeason'] = [
     'inputType' => 'select',
@@ -19,4 +19,11 @@ $GLOBALS['TL_DCA']['tl_module']['fields']['tippspielSeason'] = [
     'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
     'eval' => ['includeBlankOption' => true, 'tl_class' => 'w50'],
     'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+];
+
+$GLOBALS['TL_DCA']['tl_module']['fields']['tippspielMatchdays'] = [
+    'inputType' => 'text',
+    'default' => 5,
+    'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
+    'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 5],
 ];

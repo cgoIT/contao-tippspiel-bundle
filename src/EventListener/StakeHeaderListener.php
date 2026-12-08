@@ -42,6 +42,7 @@ class StakeHeaderListener
             return $add;
         }
 
+        $add = PrizeListener::euroHeader($add);
         $p = $this->prizes->payments($season);
         $euro = static fn (float $v): string => number_format($v, 2, ',', '.').' €';
 

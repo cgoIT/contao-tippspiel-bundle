@@ -85,7 +85,7 @@ class PrizeService
         $stake = (float) $season['stakeAmount'];
         $pot = $stake * \count($payers);
         $mode = 'fixed' === ($season['prizeMode'] ?? '') ? 'fixed' : 'percentage';
-        $ranks = array_values(array_map(static fn (string $v): float => (float) $v, preg_split('/\s*[;,]\s*/', trim((string) $season['prizeRanks'])) ?: []));
+        $ranks = array_map('floatval', $this->db->fetchFirstColumn('SELECT amount FROM tl_tippspiel_prize WHERE pid = ? ORDER BY place', [$seasonId]));
         $perWin = (float) ($season['prizeMatchdayWin'] ?? 0);
         $matchdayCount = (int) $this->db->fetchOne('SELECT COUNT(DISTINCT matchday) FROM tl_tippspiel_fixture WHERE pid = ?', [$seasonId]);
         $matchdayPot = $perWin * $matchdayCount;

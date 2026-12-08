@@ -23,7 +23,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Kompaktes Modul für Startseite und Layout-Spalten: die Sieger des zuletzt beendeten Spieltags.
+ * Kompaktes Modul für Startseite und Layout-Spalten: die Sieger der zuletzt beendeten Spieltage (Anzahl einstellbar).
  */
 #[AsFrontendModule(category: 'tippspiel')]
 class TippspielLatestWinnersController extends AbstractFrontendModuleController
@@ -41,7 +41,12 @@ class TippspielLatestWinnersController extends AbstractFrontendModuleController
 
         $template->set('login_required', !$user instanceof FrontendUser);
         $template->set('no_season', false === $season);
-        $template->set('latest', $user instanceof FrontendUser && false !== $season ? $this->winners->latest($season) : null);
+
+        $matchdays = $user instanceof FrontendUser && false !== $season ? array_reverse($this->winners->build($season)['matchdays']) : [];
+        $limit = (int) $model->tippspielMatchdays;
+
+        // neueste zuerst; 0 = alle beendeten Spieltage
+        $template->set('matchdays', $limit > 0 ? \array_slice($matchdays, 0, $limit) : $matchdays);
         $template->set('own_id', $user instanceof FrontendUser ? (int) $user->id : 0);
 
         return $template->getResponse();

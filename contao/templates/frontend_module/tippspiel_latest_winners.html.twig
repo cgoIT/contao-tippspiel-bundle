@@ -7,14 +7,22 @@
         <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
-    {% elseif not latest %}
+    {% elseif not matchdays %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_winners'|trans }}</p>
     {% else %}
-        <p>{{ 'tippspiel.latest_winners'|trans([latest.matchday]) }}</p>
-        <ul class="tippspiel-latest-winners">
-        {% for w in latest.winners %}
-            <li{% if w.member == own_id %} class="own"{% endif %}>{{ w.name }} <small>{{ 'tippspiel.points_n'|trans([latest.points]) }}</small></li>
-        {% endfor %}
-        </ul>
+        <table class="tippspiel-latest-winners">
+            <thead><tr><th>{{ 'tippspiel.matchday'|trans }}</th><th>{{ 'tippspiel.member'|trans }}</th><th>{{ 'tippspiel.points'|trans }}</th></tr></thead>
+            <tbody>
+            {% for day in matchdays %}
+                {% for w in day.winners %}
+                    <tr{% if w.member == own_id %} class="own"{% endif %}>
+                        {% if loop.first %}<td rowspan="{{ day.winners|length }}">{{ day.matchday }}</td>{% endif %}
+                        <td>{{ w.name }}</td>
+                        {% if loop.first %}<td rowspan="{{ day.winners|length }}">{{ day.points }}</td>{% endif %}
+                    </tr>
+                {% endfor %}
+            {% endfor %}
+            </tbody>
+        </table>
     {% endif %}
 {% endblock %}

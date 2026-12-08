@@ -10,6 +10,7 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
+use Cgoit\TippspielBundle\Prize\Money;
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use Cgoit\TippspielBundle\Scoring\ScoringMode;
 use Contao\DataContainer;
@@ -27,14 +28,16 @@ $int = static fn (int $default, string $class = 'w25', int|null $sqlDefault = nu
 $money = static fn (int $default): array => [
     'inputType' => 'text',
     'default' => number_format($default, 2, '.', ''),
-    'eval' => ['rgxp' => 'digit', 'tl_class' => 'w25'],
+    'eval' => ['mandatory' => true, 'maxlength' => 12, 'tl_class' => 'w25'],
+    'load_callback' => [static fn ($v) => Money::format($v)],
+    'save_callback' => [static fn ($v) => Money::parse($v)],
     'sql' => ['type' => 'decimal', 'precision' => 8, 'scale' => 2, 'default' => number_format($default, 2, '.', '')],
 ];
 
 $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
-        'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club', 'tl_tippspiel_adjustment', 'tl_tippspiel_bonus_question', 'tl_tippspiel_stake'],
+        'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club', 'tl_tippspiel_adjustment', 'tl_tippspiel_bonus_question', 'tl_tippspiel_stake', 'tl_tippspiel_prize'],
         'switchToEdit' => true,
         'enableVersioning' => true,
         'sql' => [
@@ -60,6 +63,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'children' => ['href' => 'table=tl_tippspiel_fixture', 'icon' => 'children.svg', 'primary' => true],
             'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'group.svg', 'primary' => true],
             'bonus' => ['href' => 'table=tl_tippspiel_bonus_question', 'icon' => 'featured.svg', 'primary' => true],
+            'prizes' => ['href' => 'table=tl_tippspiel_prize', 'icon' => 'featured.svg'],
             'stakes' => ['href' => 'table=tl_tippspiel_stake', 'icon' => 'chart.svg'],
             'adjustments' => ['href' => 'table=tl_tippspiel_adjustment', 'icon' => 'edit.svg'],
             'importFixtures' => ['icon' => 'sync.svg'],
@@ -85,7 +89,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'scoringMode_classic' => 'classicExactPoints,classicDifferencePoints,classicTendencyPoints',
         'scoringMode_classic_without_difference' => 'classicExactPoints,classicTendencyPoints',
         'bonusActive' => 'bonusPoints,bonusRequiredHits,bonusMinimumAccuracy',
-        'prizesActive' => 'stakeAmount,prizeMode,prizeRanks,prizeMatchdayWin,prizeHighest,prizeHighestMode',
+        'prizesActive' => 'stakeAmount,prizeMode,prizeMatchdayWin,prizeHighest,prizeHighestMode',
         'trendsActive' => 'trendsFromMatchday,trendWins,trendDraws,trendLosses,trendWinless,trendUnbeaten,trendFirstWinAfter,trendFirstLossAfter,trendFirstPointAfter,trendFirstDropAfter',
     ],
     'fields' => [
@@ -170,7 +174,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'eval' => ['multiple' => true, 'chosen' => true, 'tl_class' => 'clr'],
             'sql' => 'blob NULL',
         ],
-        // Einsätze und Gewinne (4.3): Verteilung nach Plätzen als Liste, dazu optionale Spieltagspreise
+        // Einsätze und Gewinne (4.3): Verteilung nach Plätzen in tl_tippspiel_prize, dazu optionale Spieltagspreise
         'prizesActive' => [
             'inputType' => 'checkbox',
             'filter' => true,
@@ -185,21 +189,6 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'reference' => &$GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeModes'],
             'eval' => ['tl_class' => 'w25'],
             'sql' => ['type' => 'string', 'length' => 16, 'default' => 'percentage'],
-        ],
-        'prizeRanks' => [
-            'inputType' => 'text',
-            'default' => '35, 20, 15, 12.5, 10, 7.5',
-            'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'long clr'],
-            'save_callback' => [
-                static function ($value) {
-                    if (!preg_match('/^\s*\d+(\.\d+)?(\s*[;,]\s*\d+(\.\d+)?)*\s*$/', (string) $value)) {
-                        throw new RuntimeException($GLOBALS['TL_LANG']['tl_tippspiel_season']['prizeRanksInvalid']);
-                    }
-
-                    return $value;
-                },
-            ],
-            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
         'prizeMatchdayWin' => $money(0),
         'prizeHighest' => $money(0),

@@ -28,7 +28,7 @@ class PrizeServiceTest extends TestCase
     /**
      * @var array<string, mixed>
      */
-    private array $season = ['id' => 1, 'scoringMode' => 'goal_deviation', 'maxPoints' => 10, 'pointsPerDeviation' => 1, 'minPoints' => 1, 'exactBonus' => 2, 'classicExactPoints' => 4, 'classicDifferencePoints' => 3, 'classicTendencyPoints' => 2, 'bonusActive' => 0, 'bonusPoints' => 10, 'bonusRequiredHits' => 9, 'bonusMinimumAccuracy' => 1, 'closingLeadMinutes' => 0, 'prizesActive' => 1, 'stakeAmount' => '20.00', 'prizeMode' => 'percentage', 'prizeRanks' => '50, 30, 20', 'prizeMatchdayWin' => '0', 'prizeHighest' => '0', 'prizeHighestMode' => 'shared'];
+    private array $season = ['id' => 1, 'scoringMode' => 'goal_deviation', 'maxPoints' => 10, 'pointsPerDeviation' => 1, 'minPoints' => 1, 'exactBonus' => 2, 'classicExactPoints' => 4, 'classicDifferencePoints' => 3, 'classicTendencyPoints' => 2, 'bonusActive' => 0, 'bonusPoints' => 10, 'bonusRequiredHits' => 9, 'bonusMinimumAccuracy' => 1, 'closingLeadMinutes' => 0, 'prizesActive' => 1, 'stakeAmount' => '20.00', 'prizeMode' => 'percentage', 'prizeMatchdayWin' => '0', 'prizeHighest' => '0', 'prizeHighestMode' => 'shared'];
 
     protected function setUp(): void
     {
@@ -40,6 +40,7 @@ class PrizeServiceTest extends TestCase
             'CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER)',
             'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER)',
             'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, tippspielPaysStake INTEGER DEFAULT 1)',
+            'CREATE TABLE tl_tippspiel_prize (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, place INTEGER, amount REAL)',
             'CREATE TABLE tl_tippspiel_stake (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, member INTEGER, paidAt INTEGER, note TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, active INTEGER, calcMatchday INTEGER)',
             'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player TEXT)',
@@ -55,6 +56,8 @@ class PrizeServiceTest extends TestCase
 
         $this->db->insert('tl_tippspiel_season', ['id' => 1, 'closingLeadMinutes' => 0]);
 
+        $this->ranks(50, 30, 20);
+
         // zwei beendete Spieltage mit je einem Spiel 2:0; admin tippt immer exakt und gewinnt nichts
         foreach ([[1, 1], [2, 2]] as [$id, $matchday]) {
             $this->db->insert('tl_tippspiel_fixture', ['id' => $id, 'pid' => 1, 'matchday' => $matchday, 'kickoff' => $id, 'status' => 'finished', 'finalHome' => 2, 'finalAway' => 0]);
@@ -63,6 +66,15 @@ class PrizeServiceTest extends TestCase
         // Spieltag 1: anna exakt, bernd und clara knapp (1:0); Spieltag 2: bernd exakt, anna und clara knapp
         foreach ([[7, 1, 2, 0], [8, 1, 1, 0], [9, 1, 1, 0], [10, 1, 2, 0], [7, 2, 1, 0], [8, 2, 2, 0], [9, 2, 1, 0], [10, 2, 2, 0]] as [$member, $fixture, $home, $away]) {
             $this->db->insert('tl_tippspiel_prediction', ['member' => $member, 'fixture' => $fixture, 'goalsHome' => $home, 'goalsAway' => $away]);
+        }
+    }
+
+    private function ranks(float ...$amounts): void
+    {
+        $this->db->executeStatement('DELETE FROM tl_tippspiel_prize');
+
+        foreach (array_values($amounts) as $i => $amount) {
+            $this->db->insert('tl_tippspiel_prize', ['pid' => 1, 'place' => $i + 1, 'amount' => $amount]);
         }
     }
 
@@ -101,10 +113,17 @@ class PrizeServiceTest extends TestCase
 
     public function testImplausibleConfigurationGivesErrorsNotAmounts(): void
     {
-        $this->assertSame(['percentage_sum'], $this->service()->distribution(['prizeRanks' => '50, 30'] + $this->season, 7)['errors']);
-        $this->assertSame(['fixed_sum'], $this->service()->distribution(['prizeMode' => 'fixed', 'prizeRanks' => '30, 20'] + $this->season, 7)['errors']);
+        $this->ranks(50, 30);
+        $this->assertSame(['percentage_sum'], $this->service()->distribution($this->season, 7)['errors']);
+
+        $this->ranks(30, 20);
+        $this->assertSame(['fixed_sum'], $this->service()->distribution(['prizeMode' => 'fixed'] + $this->season, 7)['errors']);
+
+        $this->ranks(50, 30, 20);
         $this->assertSame(['pot_too_small'], $this->service()->distribution(['prizeHighest' => '100'] + $this->season, 7)['errors']);
-        $this->assertSame([], $this->service()->distribution(['prizeMode' => 'fixed', 'prizeRanks' => '30, 20, 10'] + $this->season, 7)['errors']);
+
+        $this->ranks(30, 20, 10);
+        $this->assertSame([], $this->service()->distribution(['prizeMode' => 'fixed'] + $this->season, 7)['errors']);
     }
 
     public function testPaymentsAndNotice(): void
