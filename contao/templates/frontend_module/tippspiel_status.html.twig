@@ -1,0 +1,18 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    <div class="tippspiel-status{{ missing ? ' tippspiel-status--open' : '' }}" role="status">
+        <p class="tippspiel-status__title">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</p>
+        {% if closes_at is null %}
+            <p class="tippspiel-status__text">{{ 'tippspiel.status_closed'|trans }}</p>
+        {% else %}
+            <p class="tippspiel-status__text">
+                {% if missing %}{{ 'tippspiel.status_missing'|trans([missing, open_games]) }}{% else %}{{ 'tippspiel.status_done'|trans }}{% endif %}
+            </p>
+            <p class="tippspiel-status__closing">{{ 'tippspiel.status_closing'|trans }} <time datetime="{{ closes_at|date('c') }}">{{ closes_label }}</time></p>
+        {% endif %}
+        {% if tip_url %}<a class="tippspiel-status__button" href="{{ tip_url }}">{{ (missing ? 'tippspiel.status_tip' : 'tippspiel.status_change')|trans }}</a>{% endif %}
+    </div>
+{% endblock %}

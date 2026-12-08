@@ -1,0 +1,27 @@
+{% extends '@Contao/frontend_module/_base.html.twig' %}
+
+{% trans_default_domain 'contao_tippspiel' %}
+
+{% block content %}
+    {% if rows is empty %}
+        <p class="tippspiel-notice">{{ 'tippspiel.no_ranking'|trans }}</p>
+    {% else %}
+        <ol class="tippspiel-top">
+            {% for row in rows %}
+                <li class="tippspiel-top__row tippspiel-top__row--{{ row.place }}{{ row.own ? ' own' : '' }}"{% if row.own %} aria-current="true"{% endif %}>
+                    <span class="tippspiel-top__place">{{ row.place }}.</span>
+                    <span class="tippspiel-top__name">{{ row.name }}</span>
+                    <span class="tippspiel-top__points">{{ row.points }} {{ 'tippspiel.points'|trans }}</span>
+                </li>
+            {% endfor %}
+            {% if own %}
+                <li class="tippspiel-top__row own tippspiel-top__row--gap" aria-current="true">
+                    <span class="tippspiel-top__place">{{ own.place }}.</span>
+                    <span class="tippspiel-top__name">{{ own.name }}</span>
+                    <span class="tippspiel-top__points">{{ own.points }} {{ 'tippspiel.points'|trans }}</span>
+                </li>
+            {% endif %}
+        </ol>
+        {% if live %}<p class="tippspiel-notice tippspiel-live" role="status">{{ 'tippspiel.live_notice'|trans }}</p>{% endif %}
+    {% endif %}
+{% endblock %}

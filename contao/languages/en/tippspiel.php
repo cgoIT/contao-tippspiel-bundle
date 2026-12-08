@@ -11,6 +11,12 @@ declare(strict_types=1);
  */
 
 $GLOBALS['TL_LANG']['tippspiel'] = [
+    'status_missing' => 'You have not tipped %d of %d games yet.',
+    'status_done' => 'All games are tipped.',
+    'status_closed' => 'All games of this season have kicked off.',
+    'status_closing' => 'Next closing time:',
+    'status_tip' => 'Tip now',
+    'status_change' => 'View or change tips',
     'login_required' => 'Please log in to place your predictions.',
     'no_season' => 'There is no season running at the moment.',
     'matchday_nav' => 'Choose matchday',

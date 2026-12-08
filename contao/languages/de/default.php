@@ -35,3 +35,5 @@ $GLOBALS['TL_LANG']['ERR']['tippspielCorrectionAdminOnly'] = 'Ergebnisse dürfen
 $GLOBALS['TL_LANG']['FMD']['tippspiel'] = 'Tippspiel';
 $GLOBALS['TL_LANG']['FMD']['tippspiel_latest_winners'] = ['Spieltagssieger (kompakt)', 'Sieger des zuletzt beendeten Spieltags, für Startseite und Layout-Spalten'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_stake_notice'] = ['Einsatz-Hinweis', 'Meldung für angemeldete Mitglieder, die den Einsatz noch nicht bezahlt haben; auch als Banner im Layout'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_status'] = ['Spieltag-Status', 'Aktueller Spieltag mit Tippschluss und offenen Tipps, für Startseite und Layout'];
+$GLOBALS['TL_LANG']['FMD']['tippspiel_top_ranking'] = ['Rangliste (kompakt)', 'Die ersten Plätze der Saisonrangliste, für Startseite und Layout-Spalten'];
