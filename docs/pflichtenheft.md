@@ -118,7 +118,7 @@ Eine Frage kann mehrere Antworten verlangen („Welche beiden Vereine steigen ab
 | `BonusQuestion` | Saison, Text, Typ (`club` \| `player`), Anzahl Antworten, **Ende der Frage** (Tippschluss), **wirksam ab Spieltag**, aktiv |
 | `BonusSolution` | Frage, richtige Antwort (Verein oder Spielername); mehrere je Frage möglich (Absteiger, punktgleiche Torschützenkönige) |
 | `BonusPrediction` | Mitglied, Frage, Position, Antwort (Verein oder Spielername als Text), **Abgabezeitpunkt** |
-| `BonusPointsTier` | Frage, **Stichtag**, Punkte je Treffer — mehrere Zeilen je Frage (siehe 5a) |
+| `BonusPointsTier` | Frage, **Stichtag**, Punkte je richtigem Tipp — mehrere Zeilen je Frage (siehe 5a) |
 
 Fragen, Lösungen und Tipps gehören zu einer Saison (und damit zu deren Liga). Es gibt keine
 Spielerstammdaten: die Antwort „Spieler" ist ein Namensfeld (siehe 5a, Spielerfragen).
@@ -272,7 +272,7 @@ Tipp nicht ändert, bekommt mehr Punkte. Das ist gewollt.
 Je Frage gibt es mehrere Punktstaffeln mit einem Stichtag. Gewertet wird die **erste Staffel,
 deren Stichtag nach dem Abgabezeitpunkt des Tipps liegt**. Beispiel:
 
-| Stichtag | Punkte je Treffer |
+| Stichtag | Punkte je richtigem Tipp |
 |---|---|
 | 07.08.2009 | 60 |
 | 16.10.2009 | 30 |
@@ -295,7 +295,7 @@ Abgabezeitpunkt, nicht „zuletzt geändert".
 ### Anzeige
 
 Beim Tippen ist sichtbar, was der Tipp aktuell wert ist und ab wann weniger
-(Badge an der Frage, zum Beispiel „15 Punkte je Treffer").
+(Badge an der Frage, zum Beispiel „15 Punkte je richtigem Tipp").
 
 ### Zeitpunkte wahlweise als Spieltag
 

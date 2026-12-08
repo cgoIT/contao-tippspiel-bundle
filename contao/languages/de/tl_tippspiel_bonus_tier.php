@@ -10,7 +10,7 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
-$GLOBALS['TL_LANG']['tl_tippspiel_bonus_tier']['points'] = ['Punkte je Treffer', ''];
+$GLOBALS['TL_LANG']['tl_tippspiel_bonus_tier']['points'] = ['Punkte je richtigem Tipp', ''];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_tier']['untilMatchday'] = ['Bis Spieltag', 'Tipps bis zum ersten Anstoß dieses Spieltags (abzüglich Vorlauf der Saison) erhalten diese Punkte.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_tier']['untilAt'] = ['Bis Datum', 'Festes Datum; geht dem Spieltag vor.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_tier']['tier_legend'] = 'Staffel';
