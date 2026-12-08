@@ -8,37 +8,42 @@
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
-        {% if stats %}
-            <table class="tippspiel-member-stats">
-                <caption>{{ 'tippspiel.stats_caption'|trans([season.title]) }}</caption>
-                <tbody>
-                    <tr><th scope="row">{{ 'tippspiel.place'|trans }}</th><td>{{ stats.place }}.</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.points'|trans }}</th><td>{{ stats.points }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.tips'|trans }}</th><td>{{ stats.tips }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_exact'|trans }}</th><td>{{ stats.exact }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_other'|trans }}</th><td>{{ stats.other }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_matchday_bonus'|trans }}</th><td>{{ stats.matchdayBonus }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.questions_long'|trans }}</th><td>{{ stats.questions }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_wins'|trans }}</th><td>{{ wins }}</td></tr>
-                </tbody>
-            </table>
-        {% else %}
-            <p class="tippspiel-notice">{{ 'tippspiel.stats_none'|trans }}</p>
-        {% endif %}
+        <div class="tippspiel-profile">
+            <section class="tippspiel-profile__stats">
+                <h2>{{ 'tippspiel.stats_caption'|trans([season.title]) }}</h2>
+                {% if stats %}
+                    <dl class="tippspiel-facts">
+                        <div><dt>{{ 'tippspiel.place'|trans }}</dt><dd>{{ stats.place }}.</dd></div>
+                        <div><dt>{{ 'tippspiel.points'|trans }}</dt><dd>{{ stats.points }}</dd></div>
+                        <div><dt>{{ 'tippspiel.tips'|trans }}</dt><dd>{{ stats.tips }}</dd></div>
+                    </dl>
+                    <table class="tippspiel-member-stats">
+                        <tbody>
+                            <tr><th scope="row">{{ 'tippspiel.stats_exact'|trans }}</th><td>{{ stats.exact }}</td></tr>
+                            <tr><th scope="row">{{ 'tippspiel.stats_other'|trans }}</th><td>{{ stats.other }}</td></tr>
+                            <tr><th scope="row">{{ 'tippspiel.stats_matchday_bonus'|trans }}</th><td>{{ stats.matchdayBonus }}</td></tr>
+                            <tr><th scope="row">{{ 'tippspiel.questions_long'|trans }}</th><td>{{ stats.questions }}</td></tr>
+                            <tr><th scope="row">{{ 'tippspiel.stats_wins'|trans }}</th><td>{{ wins }}</td></tr>
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="tippspiel-notice">{{ 'tippspiel.stats_none'|trans }}</p>
+                {% endif %}
+            </section>
 
-        <table class="tippspiel-member-profile">
-            <caption>{{ 'tippspiel.profile_caption'|trans }}</caption>
-            <tbody>
-                <tr><th scope="row">{{ 'tippspiel.profile_username'|trans }}</th><td>{{ profile.username }}</td></tr>
-                <tr><th scope="row">{{ 'tippspiel.profile_name'|trans }}</th><td>{{ profile.name }}</td></tr>
-                <tr><th scope="row">{{ 'tippspiel.profile_email'|trans }}</th><td>{{ profile.email }}</td></tr>
-                <tr><th scope="row">{{ 'tippspiel.profile_reminder'|trans }}</th><td>{{ (profile.reminder ? 'tippspiel.yes' : 'tippspiel.no')|trans }}</td></tr>
-                <tr><th scope="row">{{ 'tippspiel.profile_ranking_mail'|trans }}</th><td>{{ (profile.ranking ? 'tippspiel.yes' : 'tippspiel.no')|trans }}</td></tr>
-            </tbody>
-        </table>
-
-        {% if edit_url %}
-            <p><a href="{{ edit_url }}" class="tippspiel-button">{{ 'tippspiel.profile_edit'|trans }}</a></p>
-        {% endif %}
+            <section class="tippspiel-profile__data">
+                <div class="tippspiel-profile__head">
+                    <h2>{{ 'tippspiel.profile_caption'|trans }}</h2>
+                    {% if edit_url %}<a href="{{ edit_url }}" class="tippspiel-button">{{ 'tippspiel.profile_edit'|trans }}</a>{% endif %}
+                </div>
+                <dl class="tippspiel-profile__list">
+                    <div><dt>{{ 'tippspiel.profile_username'|trans }}</dt><dd>{{ profile.username }}</dd></div>
+                    <div><dt>{{ 'tippspiel.profile_name'|trans }}</dt><dd>{{ profile.name }}</dd></div>
+                    <div><dt>{{ 'tippspiel.profile_email'|trans }}</dt><dd>{{ profile.email }}</dd></div>
+                    <div><dt>{{ 'tippspiel.profile_reminder'|trans }}</dt><dd><span class="flag flag--{{ profile.reminder ? 'on' : 'off' }}">{{ (profile.reminder ? 'tippspiel.yes' : 'tippspiel.no')|trans }}</span></dd></div>
+                    <div><dt>{{ 'tippspiel.profile_ranking_mail'|trans }}</dt><dd><span class="flag flag--{{ profile.ranking ? 'on' : 'off' }}">{{ (profile.ranking ? 'tippspiel.yes' : 'tippspiel.no')|trans }}</span></dd></div>
+                </dl>
+            </section>
+        </div>
     {% endif %}
 {% endblock %}
