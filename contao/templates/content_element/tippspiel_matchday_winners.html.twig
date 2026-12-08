@@ -14,33 +14,48 @@
             <h3>{{ 'tippspiel.highest_matchday'|trans }}</h3>
             <ul>
             {% for e in data.highest.entries %}
-                <li{% if e.member == own_id %} class="own"{% endif %}>{{ 'tippspiel.highest_entry'|trans([e.name, data.highest.points, e.matchday]) }}</li>
+                <li{% if e.member == own_id %} class="own"{% endif %}>
+                    <strong class="tippspiel-highest__points">{{ data.highest.points }}</strong>
+                    <span class="tippspiel-highest__label">{{ 'tippspiel.points'|trans }}</span>
+                    <span class="tippspiel-highest__who">{{ e.name }} &middot; {{ 'tippspiel.matchday_n'|trans([e.matchday]) }}</span>
+                </li>
             {% endfor %}
             </ul>
         </section>
 
-        <h3>{{ 'tippspiel.matchday_wins'|trans }}</h3>
-        <table class="tippspiel-matchday-wins">
-            <thead><tr><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.wins'|trans }}</th></tr></thead>
-            <tbody>
-            {% for w in data.wins %}
-                <tr{% if w.member == own_id %} class="own"{% endif %}><th scope="row">{{ w.name }}</th><td>{{ w.count }}</td></tr>
-            {% endfor %}
-            </tbody>
-        </table>
+        <div class="tippspiel-winners">
+            <section>
+                <h3>{{ 'tippspiel.matchday_wins'|trans }}</h3>
+                <table class="tippspiel-ranking tippspiel-matchday-wins">
+                    <thead><tr><th scope="col">{{ 'tippspiel.place'|trans }}</th><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.wins'|trans }}</th></tr></thead>
+                    <tbody>
+                    {% for w in data.wins %}
+                        <tr{% if w.member == own_id %} class="own" aria-current="true"{% endif %}>
+                            <td class="place{% if w.place <= 3 %} place--{{ w.place }}{% endif %}"><span class="place__n">{{ w.place }}.</span></td>
+                            <th scope="row">{{ w.name }}</th>
+                            <td class="wins"><span class="wins__bar" style="--w: {{ (w.count / max_wins)|round(3) }}"></span><strong>{{ w.count }}</strong></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
 
-        <h3>{{ 'tippspiel.matchday_winners'|trans }}</h3>
-        <table class="tippspiel-matchday-winners">
-            <thead><tr><th scope="col">{{ 'tippspiel.matchday'|trans }}</th><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.points'|trans }}</th></tr></thead>
-            <tbody>
-            {% for m in data.matchdays %}
-                <tr>
-                    <th scope="row">{{ m.matchday }}</th>
-                    <td>{% for w in m.winners %}{{ w.name }}{{ not loop.last ? ', ' }}{% endfor %}</td>
-                    <td>{{ m.points }}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+            <section>
+                <h3>{{ 'tippspiel.matchday_winners'|trans }}</h3>
+                <table class="tippspiel-ranking tippspiel-matchday-winners">
+                    <thead><tr><th scope="col">{{ 'tippspiel.matchday'|trans }}</th><th scope="col">{{ 'tippspiel.tipper'|trans }}</th><th scope="col">{{ 'tippspiel.points'|trans }}</th></tr></thead>
+                    <tbody>
+                    {% for m in data.matchdays %}
+                        {% set mine = m.winners|filter(w => w.member == own_id)|length > 0 %}
+                        <tr{% if mine %} class="own"{% endif %}>
+                            <th scope="row">{{ m.matchday }}.</th>
+                            <td>{% for w in m.winners %}<span class="winner{{ w.member == own_id ? ' winner--own' : '' }}">{{ w.name }}</span>{% endfor %}</td>
+                            <td><strong>{{ m.points }}</strong></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        </div>
     {% endif %}
 {% endblock %}

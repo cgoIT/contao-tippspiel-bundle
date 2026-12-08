@@ -46,7 +46,18 @@ class TippspielMatchdayWinnersController extends AbstractContentElementControlle
             return $template->getResponse();
         }
 
-        $template->set('data', $this->winners->build($season));
+        $data = $this->winners->build($season);
+        $place = 0;
+
+        foreach ($data['wins'] as $i => &$win) {
+            $place = 0 < $i && $win['count'] === $data['wins'][$i - 1]['count'] ? $place : $i + 1;
+            $win['place'] = $place;
+        }
+
+        unset($win);
+
+        $template->set('data', $data);
+        $template->set('max_wins', max(1, ...array_column($data['wins'], 'count') ?: [1]));
         $template->set('season', $season);
         $template->set('own_id', (int) $user->id);
 
