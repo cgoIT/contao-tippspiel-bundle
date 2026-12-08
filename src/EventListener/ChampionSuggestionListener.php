@@ -18,7 +18,7 @@ use Contao\DataContainer;
 use Doctrine\DBAL\Connection;
 
 /**
- * Ist noch kein Meister eingetragen, zeigt das Feld den Vorschlag aus der Rangliste (gemeinsamer Platz 1 = mehrere Meister).
+ * Ist bei einer abgeschlossenen Saison noch kein Meister eingetragen, zeigt das Feld den Vorschlag aus der Rangliste (gemeinsamer Platz 1 = mehrere Meister).
  * Gespeichert wird erst, wenn der Admin das Formular speichert.
  */
 class ChampionSuggestionListener
@@ -38,7 +38,8 @@ class ChampionSuggestionListener
 
         $season = $this->db->fetchAssociative('SELECT * FROM tl_tippspiel_season WHERE id = ?', [$dc->id]);
 
-        if (false === $season) {
+        // laufende Saison: es gibt noch keinen Meister
+        if (false === $season || $season['active']) {
             return $value;
         }
 
