@@ -40,7 +40,7 @@ class PrizeService
     public function payments(array $season): array
     {
         $payers = $this->payers((int) $season['id']);
-        $paid = array_map('intval', $this->db->fetchFirstColumn('SELECT member FROM tl_tippspiel_stake WHERE pid = ?', [(int) $season['id']]));
+        $paid = array_map('intval', $this->db->fetchFirstColumn('SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1', [(int) $season['id']]));
         $open = array_diff($payers, $paid);
         $names = $this->names();
         $stake = (float) $season['stakeAmount'];
@@ -68,7 +68,7 @@ class PrizeService
         $pays = $this->db->fetchOne('SELECT tippspielPaysStake FROM tl_member WHERE id = ?', [$memberId]);
 
         return false !== $pays && (int) $pays > 0
-            && 0 === (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_stake WHERE pid = ? AND member = ?', [(int) $season['id'], $memberId]);
+            && 0 === (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_stake WHERE pid = ? AND member = ? AND paid = 1', [(int) $season['id'], $memberId]);
     }
 
     /**

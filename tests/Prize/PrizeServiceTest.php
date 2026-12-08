@@ -41,7 +41,7 @@ class PrizeServiceTest extends TestCase
             'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER)',
             'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, tippspielPaysStake INTEGER DEFAULT 1)',
             'CREATE TABLE tl_tippspiel_prize (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, place INTEGER, amount REAL)',
-            'CREATE TABLE tl_tippspiel_stake (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, member INTEGER, paidAt INTEGER, note TEXT)',
+            'CREATE TABLE tl_tippspiel_stake (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, member INTEGER, paid INTEGER DEFAULT 0, paidAt INTEGER, note TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, active INTEGER, calcMatchday INTEGER)',
             'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_tier (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, points INTEGER, untilMatchday INTEGER, untilAt INTEGER)',
@@ -128,7 +128,9 @@ class PrizeServiceTest extends TestCase
 
     public function testPaymentsAndNotice(): void
     {
-        $this->db->insert('tl_tippspiel_stake', ['pid' => 1, 'member' => 7, 'paidAt' => 1, 'note' => '']);
+        $this->db->insert('tl_tippspiel_stake', ['pid' => 1, 'member' => 7, 'paid' => 1, 'paidAt' => 1, 'note' => '']);
+
+        $this->db->insert('tl_tippspiel_stake', ['pid' => 1, 'member' => 8, 'paid' => 0, 'paidAt' => 0, 'note' => '']);
 
         $payments = $this->service()->payments($this->season);
 

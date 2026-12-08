@@ -13,11 +13,13 @@ declare(strict_types=1);
 use Contao\DataContainer;
 use Contao\DC_Table;
 
-// Eingegangener Einsatz eines Mitglieds in einer Saison (4.3): ein Eintrag heißt „bezahlt", wer keinen hat, ist offen.
+// Einsatz eines Mitglieds in einer Saison (4.3): StakeListener legt für alle Zahlungspflichtigen einen Eintrag an,
+// „bezahlt" lässt sich per Symbol umschalten (Datum = heute, in der Bearbeitungsmaske änderbar).
 $GLOBALS['TL_DCA']['tl_tippspiel_stake'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
         'ptable' => 'tl_tippspiel_season',
+        'notCreatable' => true,
         'enableVersioning' => true,
         'sql' => [
             'keys' => [
@@ -29,19 +31,18 @@ $GLOBALS['TL_DCA']['tl_tippspiel_stake'] = [
     'list' => [
         'sorting' => [
             'mode' => DataContainer::MODE_PARENT,
-            'fields' => ['paidAt DESC'],
+            'fields' => ['paid', 'id'],
             'headerFields' => ['title', 'stakeAmount'],
             'disableGrouping' => true,
             'panelLayout' => 'limit',
         ],
-        'label' => [
-            'fields' => ['member', 'paidAt', 'note'],
-            'format' => '%s <span class="tl_gray">bezahlt am %s %s</span>',
+        'operations' => [
+            'edit',
+            'toggle' => ['href' => 'act=toggle&field=paid', 'icon' => 'visible.svg', 'primary' => true],
         ],
-        'operations' => ['edit', 'delete'],
     ],
     'palettes' => [
-        'default' => '{stake_legend},member,paidAt,note',
+        'default' => '{stake_legend},member,paid,paidAt,note',
     ],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
@@ -55,13 +56,19 @@ $GLOBALS['TL_DCA']['tl_tippspiel_stake'] = [
             'inputType' => 'select',
             'foreignKey' => 'tl_member.username',
             'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
-            'eval' => ['mandatory' => true, 'includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
+            'eval' => ['disabled' => true, 'tl_class' => 'w50'],
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
+        'paid' => [
+            'inputType' => 'checkbox',
+            'toggle' => true,
+            'eval' => ['tl_class' => 'w50 m12'],
+            'sql' => ['type' => 'boolean', 'default' => false],
+        ],
+        // leer, solange nicht bezahlt; StakeListener setzt beim Bezahlen das Tagesdatum, wenn keines eingetragen ist
         'paidAt' => [
             'inputType' => 'text',
-            'default' => time(),
-            'eval' => ['rgxp' => 'date', 'mandatory' => true, 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'eval' => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
         'note' => [
