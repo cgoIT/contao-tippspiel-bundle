@@ -605,7 +605,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [ ] **P2.3 Mailversand** (5c) — Admin-Mail an Tipper, Tipperinnerung, Ranglisten-Mail nach Spieltagsende, Abo-Einstellungen im Profil
 - [ ] **P2.4 Mitspielerliste und Profil** — Die Mitspielerliste ist mit der Tipperübersicht (P1.14) erledigt; offen ist das Profil (Lieblingsverein, Statistik je Mitspieler, Abo-Einstellungen aus P2.3); Umfang vor dem Bau abstimmen
 - [x] **P2.5 Spieltagssieger** — einschließlich höchster Spieltag der Saison. Sieger je vollständig beendetem Spieltag (bei völligem Gleichstand mehrere), Siege je Tipper, höchster Spieltagssieg der Saison (bei Gleichstand alle); in abgeschlossenen Saisons zählt ein Spieltag auch mit einem Spiel ohne Ergebnis. Gegen alle Altsaisons geprüft. Zusätzlich das kompakte **Frontend-Modul** „Spieltagssieger (kompakt)" für Startseite und Layout-Spalten (Sieger der zuletzt beendeten Spieltage, Anzahl im Modul einstellbar, 0 = alle); es ist das einzige Modul, alles andere sind Inhaltselemente. Die Geldbeträge folgen mit P2.1
-- [ ] **P2.6 Registrierung mit Freischaltung** (5e)
+- [x] **P2.6 Registrierung mit Freischaltung** (5e) — Contao-Registrierungsmodul ohne E-Mail-Bestätigung: Das Konto bleibt deaktiviert, die Gruppe Tipper ist vorgewählt; der Admin erhält die Contao-Standardmail (Notification Center folgt mit P2.3). Neue Konten tragen den Vermerk Wartet auf Freischaltung (Filter in der Mitgliederliste); das Symbol Freischalten aktiviert das Konto, stellt die Gruppe sicher und schickt dem Tipper eine Mail; Ablehnen = Mitglied löschen. Nicht freigeschaltete Konten sind deaktiviert und zählen damit nirgends. Offen: Spamschutz (das Registrierungsmodul bringt in Contao 5 kein Captcha mit) und eigene Mailtexte mit P2.3
 
 ### Abschluss — Livegang
 
