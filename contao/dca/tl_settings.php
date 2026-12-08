@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
+ *
+ * @copyright  Copyright (c) cgoIT
+ * @author     cgoIT <https://cgo-it.de>
+ * @license    LGPL-3.0-or-later
+ */
+
+use Contao\CoreBundle\DataContainer\PaletteManipulator;
+
+/** Einstellungen des Tippspiels, die nicht an eine Saison gebunden sind (System > Einstellungen). */
+$pages = ['tippspielPageTipping', 'tippspielPageRanking', 'tippspielPageImprint', 'tippspielPagePrivacy', 'tippspielPageProfile'];
+
+foreach ($pages as $field) {
+    $GLOBALS['TL_DCA']['tl_settings']['fields'][$field] = [
+        'inputType' => 'pageTree',
+        'eval' => ['fieldType' => 'radio', 'tl_class' => 'w50 clr'],
+    ];
+}
+
+foreach (['tippspielNotificationReminder', 'tippspielNotificationRanking'] as $field) {
+    $GLOBALS['TL_DCA']['tl_settings']['fields'][$field] = [
+        'inputType' => 'select',
+        'foreignKey' => 'tl_nc_notification.title',
+        'eval' => ['includeBlankOption' => true, 'tl_class' => 'w50'],
+    ];
+}
+
+$GLOBALS['TL_DCA']['tl_settings']['fields']['tippspielReminderHours'] = [
+    'inputType' => 'text',
+    'eval' => ['maxlength' => 64, 'tl_class' => 'w50 clr'],
+];
+
+$GLOBALS['TL_DCA']['tl_settings']['fields']['tippspielRankingMode'] = [
+    'inputType' => 'select',
+    'options' => ['nextday', 'immediate'],
+    'reference' => &$GLOBALS['TL_LANG']['tl_settings']['tippspielRankingModes'],
+    'eval' => ['tl_class' => 'w50 clr'],
+];
+
+$GLOBALS['TL_DCA']['tl_settings']['fields']['tippspielRankingTime'] = [
+    'inputType' => 'text',
+    'eval' => ['maxlength' => 5, 'tl_class' => 'w50'],
+];
+
+PaletteManipulator::create()
+    ->addLegend('tippspiel_legend', null, PaletteManipulator::POSITION_APPEND)
+    ->addField(['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielReminderHours', 'tippspielRankingMode', 'tippspielRankingTime', ...$pages], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
+    ->applyToPalette('default', 'tl_settings')
+;

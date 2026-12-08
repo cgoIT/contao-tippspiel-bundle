@@ -13,12 +13,14 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Tests\Mail;
 
 use Cgoit\TippspielBundle\Mail\MailService;
+use Cgoit\TippspielBundle\Mail\MailSettings;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
-use Symfony\Component\Mailer\MailerInterface;
+use Terminal42\NotificationCenterBundle\NotificationCenter;
+use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
 class MailServiceTest extends TestCase
 {
@@ -31,7 +33,7 @@ class MailServiceTest extends TestCase
         $this->kickoff = (int) (new \DateTimeImmutable('2026-09-12 15:30', new \DateTimeZone('UTC')))->getTimestamp();
 
         $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $this->db->executeStatement('CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, firstname TEXT, email TEXT, disable TEXT, tippspielMailReminder TEXT, tippspielMailRanking TEXT)');
+        $this->db->executeStatement('CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, firstname TEXT, email TEXT, disable TEXT, tippspielPending TEXT, tippspielMailReminder TEXT, tippspielMailRanking TEXT)');
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY, leagueShortcut TEXT, yearStart INTEGER, active INTEGER, closingLeadMinutes INTEGER)');
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)');
         $this->db->executeStatement('CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY, member INTEGER, fixture INTEGER)');
@@ -42,9 +44,9 @@ class MailServiceTest extends TestCase
         $this->db->insert('tl_tippspiel_fixture', ['id' => 10, 'pid' => 2, 'matchday' => 1, 'kickoff' => 1, 'status' => 'finished']);
         $this->db->insert('tl_tippspiel_fixture', ['id' => 11, 'pid' => 1, 'matchday' => 1, 'kickoff' => $this->kickoff, 'status' => 'scheduled']);
 
-        // 1: Vorsaison getippt, offen; 2: Erinnerung abgewählt; 3: deaktiviert; 4: nie getippt; 5: schon getippt
+        // 1 und 4: freigeschaltet, offen (4 ohne bisherigen Tipp); 2: Erinnerung abgewählt; 3: deaktiviert; 5: schon vollständig getippt
         foreach ([[1, '', '1'], [2, '', '0'], [3, '1', '1'], [4, '', '1'], [5, '', '1']] as [$id, $disable, $reminder]) {
-            $this->db->insert('tl_member', ['id' => $id, 'username' => 'u'.$id, 'firstname' => 'Vorname', 'email' => $id.'@example.com', 'disable' => $disable, 'tippspielMailReminder' => $reminder, 'tippspielMailRanking' => '1']);
+            $this->db->insert('tl_member', ['id' => $id, 'username' => 'u'.$id, 'firstname' => 'Vorname', 'email' => $id.'@example.com', 'disable' => $disable, 'tippspielPending' => '', 'tippspielMailReminder' => $reminder, 'tippspielMailRanking' => '1']);
         }
 
         foreach ([1, 2, 3, 5] as $id) {
@@ -54,44 +56,64 @@ class MailServiceTest extends TestCase
         $this->db->insert('tl_tippspiel_prediction', ['member' => 5, 'fixture' => 11]);
     }
 
-    public function testReminderGoesOnceToOpenActiveTippersWithSubscription(): void
+    public function testReminderGoesOnceToApprovedTippersWithOpenTipsAndSubscription(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
-            ->expects($this->once())
-            ->method('send')
+            ->expects($this->exactly(2))
+            ->method('sendNotification')
+            ->with(
+                7,
+                $this->callback(static fn (array $t): bool => 'https://example.com/tippen' === $t['link_main'] && str_ends_with($t['recipient_email'], '@example.com')),
+                'de',
+            )
+            ->willReturn($this->delivered())
         ;
 
         $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class));
 
-        $this->assertSame(1, $service->run('a@example.com', 'Tippspiel'));
-        $this->assertSame(0, $service->run('a@example.com', 'Tippspiel'));
+        $this->assertSame(2, $service->run($this->settings()));
+        $this->assertSame(0, $service->run($this->settings()));
+    }
+
+    public function testPendingMemberGetsNothing(): void
+    {
+        $this->db->update('tl_member', ['tippspielPending' => '1'], ['id' => 4]);
+        $this->db->update('tl_member', ['tippspielPending' => '1'], ['id' => 1]);
+
+        $mailer = $this->createMock(NotificationCenter::class);
+        $mailer
+            ->expects($this->never())
+            ->method('sendNotification')
+        ;
+
+        $this->assertSame(0, (new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class)))->run($this->settings()));
     }
 
     public function testNoReminderBeforeLeadTime(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->never())
-            ->method('send')
+            ->method('sendNotification')
         ;
 
         $service = new MailService($this->db, $mailer, new MockClock('2026-09-10 12:00', 'UTC'), $this->createMock(SeasonRankingService::class));
 
-        $this->assertSame(0, $service->run('a@example.com', 'Tippspiel'));
+        $this->assertSame(0, $service->run($this->settings()));
     }
 
     public function testFailedDeliveryIsRetried(): void
     {
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
-            ->method('send')
+            ->method('sendNotification')
             ->willThrowException(new \RuntimeException('smtp'))
         ;
 
         $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class));
 
-        $this->assertSame(0, $service->run('a@example.com', 'Tippspiel'));
+        $this->assertSame(0, $service->run($this->settings()));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_mail_dispatch'));
     }
 
@@ -112,17 +134,28 @@ class MailServiceTest extends TestCase
             ])
         ;
 
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createMock(NotificationCenter::class);
         $mailer
             ->expects($this->exactly(2))
-            ->method('send')
+            ->method('sendNotification')
+            ->willReturn($this->delivered())
         ;
 
         $early = new MailService($this->db, $mailer, new MockClock('2026-09-13 07:00', 'UTC'), $rankings);
-        $this->assertSame(0, $early->run('a@example.com', 'Tippspiel'));
+        $this->assertSame(0, $early->run($this->settings()));
 
         $service = new MailService($this->db, $mailer, new MockClock('2026-09-13 08:00', 'UTC'), $rankings);
-        $this->assertSame(2, $service->run('a@example.com', 'Tippspiel'));
-        $this->assertSame(0, $service->run('a@example.com', 'Tippspiel'));
+        $this->assertSame(2, $service->run($this->settings()));
+        $this->assertSame(0, $service->run($this->settings()));
+    }
+
+    private function settings(): MailSettings
+    {
+        return new MailSettings(7, 8, [24, 2], false, '08:00', ['tipping' => 'https://example.com/tippen', 'ranking' => 'https://example.com/rangliste'], 'Tippspiel');
+    }
+
+    private function delivered(): ReceiptCollection
+    {
+        return $this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]);
     }
 }
