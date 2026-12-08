@@ -12,8 +12,14 @@
             <p class="tippspiel-notice tippspiel-live" role="status">{{ 'tippspiel.live_table_notice'|trans }}</p>
         {% endif %}
 
+        <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.matchday_nav'|trans }}">
+            {% if prev %}<a href="{{ base_url }}?matchday={{ prev }}" rel="prev">&larr; {{ 'tippspiel.matchday_n'|trans([prev]) }}</a>{% endif %}
+            <strong>{{ 'tippspiel.table_after'|trans([selected]) }}</strong>
+            {% if next %}<a href="{{ base_url }}?matchday={{ next }}" rel="next">{{ 'tippspiel.matchday_n'|trans([next]) }} &rarr;</a>{% endif %}
+        </nav>
+
         <table class="tippspiel-table">
-            <caption>{{ 'tippspiel.table_after'|trans([selected]) }}</caption>
+            <caption class="invisible">{{ 'tippspiel.table_after'|trans([selected]) }}</caption>
             <thead>
                 <tr>
                     <th scope="col">{{ 'tippspiel.place'|trans }}</th>
@@ -29,7 +35,8 @@
             </thead>
             <tbody>
             {% for row in rows %}
-                <tr{% if row.live %} class="live"{% endif %}>
+                {% set zone = rows|length >= 18 ? (row.place <= 4 ? 'cl' : (row.place == 5 ? 'el' : (row.place == 6 ? 'ecl' : (row.place == rows|length - 2 ? 'rel' : (row.place > rows|length - 2 ? 'down' : ''))))) : '' %}
+                <tr class="{{ row.live ? 'live' : '' }}{{ zone ? ' zone zone--' ~ zone : '' }}">
                     <td>{{ row.place }}.</td>
                     <th scope="row">{% if row.logo %}<img class="club-logo" src="/{{ row.logo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ row.name }}{% if row.live %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}</th>
                     <td>{{ row.played }}</td>
@@ -43,6 +50,16 @@
             {% endfor %}
             </tbody>
         </table>
+
+        {% if rows|length >= 18 %}
+        <ul class="tippspiel-zones">
+            <li class="zone--cl">{{ 'tippspiel.zone_cl'|trans }}</li>
+            <li class="zone--el">{{ 'tippspiel.zone_el'|trans }}</li>
+            <li class="zone--ecl">{{ 'tippspiel.zone_ecl'|trans }}</li>
+            <li class="zone--rel">{{ 'tippspiel.zone_rel'|trans }}</li>
+            <li class="zone--down">{{ 'tippspiel.zone_down'|trans }}</li>
+        </ul>
+        {% endif %}
 
         <nav class="tippspiel-matchday-nav" aria-label="{{ 'tippspiel.cutoff'|trans }}">
             <strong>{{ 'tippspiel.cutoff'|trans }}</strong>

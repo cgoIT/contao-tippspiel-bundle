@@ -53,7 +53,11 @@ class TippspielTableController extends AbstractContentElementController
         $template->set('rows', $data['rows']);
         $template->set('live', $data['live']);
         $template->set('matchdays', $rated);
+        $index = array_search($selected, $rated, true);
+
         $template->set('selected', $selected);
+        $template->set('prev', false !== $index ? ($rated[$index - 1] ?? null) : null);
+        $template->set('next', false !== $index ? ($rated[$index + 1] ?? null) : null);
         $template->set('base_url', strtok($request->getUri(), '?'));
 
         return $template->getResponse();

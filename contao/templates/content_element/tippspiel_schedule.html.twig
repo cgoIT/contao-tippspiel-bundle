@@ -23,8 +23,11 @@
             </thead>
             <tbody>
             {% for f in fixtures %}
+                {% if loop.first or fixtures[loop.index0 - 1].kickoff|date('Y-m-d') != f.kickoff|date('Y-m-d') %}
+                    <tr class="day-row"><th colspan="3">{{ ('tippspiel.weekday_' ~ f.kickoff|date('N'))|trans }}, {{ f.kickoff|date('d.m.Y') }}</th></tr>
+                {% endif %}
                 <tr{% if f.isLive %} class="live"{% endif %}>
-                    <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('d.m. H:i') }}</time></td>
+                    <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('H:i') }}</time></td>
                     <th scope="row">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ f.homeName }} &ndash; {% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %} {{ f.awayName }}</th>
                     <td>
                         {% if f.isFinished or f.isLive %}
