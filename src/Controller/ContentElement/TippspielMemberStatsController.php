@@ -18,13 +18,16 @@ use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
+use Contao\CoreBundle\Framework\ContaoFramework;
+use Contao\CoreBundle\Routing\ContentUrlGenerator;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\FrontendUser;
+use Contao\PageModel;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Statistik eines Mitspielers in der Saison: standardmäßig die eigene, über die Auswahl die jedes Tippers der Rangliste.
+ * Profil des angemeldeten Tippers: eigene Statistik der Saison und gespeicherte Daten, mit Link zur Bearbeitung.
  */
 #[AsContentElement(category: 'tippspiel')]
 class TippspielMemberStatsController extends AbstractContentElementController
@@ -33,6 +36,8 @@ class TippspielMemberStatsController extends AbstractContentElementController
         private readonly PredictionService $predictions,
         private readonly SeasonRankingService $ranking,
         private readonly MatchdayWinnersService $winners,
+        private readonly ContaoFramework $framework,
+        private readonly ContentUrlGenerator $urlGenerator,
     ) {
     }
 
@@ -48,30 +53,36 @@ class TippspielMemberStatsController extends AbstractContentElementController
             return $template->getResponse();
         }
 
-        $rows = $this->ranking->build($season, (int) $user->id)['rows'];
-        $requested = $request->query->getInt('member', (int) $user->id);
-        $selected = null;
+        $own = null;
 
-        foreach ($rows as $row) {
-            if ($row['member'] === $requested) {
-                $selected = $row;
+        foreach ($this->ranking->build($season, (int) $user->id)['rows'] as $row) {
+            if ($row['own']) {
+                $own = $row;
             }
         }
 
         $wins = 0;
 
         foreach ($this->winners->build($season)['wins'] as $entry) {
-            if ($entry['member'] === $requested) {
+            if ($entry['member'] === (int) $user->id) {
                 $wins = $entry['count'];
             }
         }
 
+        $editPage = $this->framework->getAdapter(PageModel::class)->findById((int) $model->jumpTo);
+
         $template->set('season', $season);
-        $template->set('rows', $rows);
-        $template->set('selected', $selected);
-        $template->set('selected_id', $requested);
+        $template->set('stats', $own);
         $template->set('wins', $wins);
-        $template->set('base_url', strtok($request->getUri(), '?'));
+        $template->set('profile', [
+            'username' => $user->username,
+            'name' => trim($user->firstname.' '.$user->lastname),
+            'email' => $user->email,
+            'reminder' => (bool) $user->tippspielMailReminder,
+            'ranking' => (bool) $user->tippspielMailRanking,
+        ]);
+
+        $template->set('edit_url', $editPage instanceof PageModel ? $this->urlGenerator->generate($editPage) : null);
 
         return $template->getResponse();
     }

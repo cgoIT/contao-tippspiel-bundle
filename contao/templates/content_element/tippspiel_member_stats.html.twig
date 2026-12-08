@@ -8,32 +8,37 @@
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
-        <form method="get" action="{{ base_url }}" class="tippspiel-member-select">
-            <label for="stats-member">{{ 'tippspiel.tipper'|trans }}</label>
-            <select id="stats-member" name="member" onchange="this.form.submit()">
-                {% for row in rows %}
-                    <option value="{{ row.member }}"{% if row.member == selected_id %} selected{% endif %}>{{ row.name }}</option>
-                {% endfor %}
-            </select>
-            <noscript><button type="submit">{{ 'tippspiel.show'|trans }}</button></noscript>
-        </form>
-
-        {% if selected %}
+        {% if stats %}
             <table class="tippspiel-member-stats">
-                <caption>{{ selected.name }} – {{ season.title }}</caption>
+                <caption>{{ 'tippspiel.stats_caption'|trans({'%season%': season.title}) }}</caption>
                 <tbody>
-                    <tr><th scope="row">{{ 'tippspiel.place'|trans }}</th><td>{{ selected.place }}.</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.points'|trans }}</th><td>{{ selected.points }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.tips'|trans }}</th><td>{{ selected.tips }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_exact'|trans }}</th><td>{{ selected.exact }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_other'|trans }}</th><td>{{ selected.other }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.stats_matchday_bonus'|trans }}</th><td>{{ selected.matchdayBonus }}</td></tr>
-                    <tr><th scope="row">{{ 'tippspiel.questions_long'|trans }}</th><td>{{ selected.questions }}</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.place'|trans }}</th><td>{{ stats.place }}.</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.points'|trans }}</th><td>{{ stats.points }}</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.tips'|trans }}</th><td>{{ stats.tips }}</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.stats_exact'|trans }}</th><td>{{ stats.exact }}</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.stats_other'|trans }}</th><td>{{ stats.other }}</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.stats_matchday_bonus'|trans }}</th><td>{{ stats.matchdayBonus }}</td></tr>
+                    <tr><th scope="row">{{ 'tippspiel.questions_long'|trans }}</th><td>{{ stats.questions }}</td></tr>
                     <tr><th scope="row">{{ 'tippspiel.stats_wins'|trans }}</th><td>{{ wins }}</td></tr>
                 </tbody>
             </table>
         {% else %}
             <p class="tippspiel-notice">{{ 'tippspiel.stats_none'|trans }}</p>
+        {% endif %}
+
+        <table class="tippspiel-member-profile">
+            <caption>{{ 'tippspiel.profile_caption'|trans }}</caption>
+            <tbody>
+                <tr><th scope="row">{{ 'tippspiel.profile_username'|trans }}</th><td>{{ profile.username }}</td></tr>
+                <tr><th scope="row">{{ 'tippspiel.profile_name'|trans }}</th><td>{{ profile.name }}</td></tr>
+                <tr><th scope="row">{{ 'tippspiel.profile_email'|trans }}</th><td>{{ profile.email }}</td></tr>
+                <tr><th scope="row">{{ 'tippspiel.profile_reminder'|trans }}</th><td>{{ (profile.reminder ? 'tippspiel.yes' : 'tippspiel.no')|trans }}</td></tr>
+                <tr><th scope="row">{{ 'tippspiel.profile_ranking_mail'|trans }}</th><td>{{ (profile.ranking ? 'tippspiel.yes' : 'tippspiel.no')|trans }}</td></tr>
+            </tbody>
+        </table>
+
+        {% if edit_url %}
+            <p><a href="{{ edit_url }}" class="tippspiel-button">{{ 'tippspiel.profile_edit'|trans }}</a></p>
         {% endif %}
     {% endif %}
 {% endblock %}

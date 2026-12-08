@@ -23,7 +23,7 @@ $GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_prizes'] = $palette();
 $GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_matchday_winners'] = $palette();
 $GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_bonus_ranking'] = $palette();
 $GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_schedule'] = $palette();
-$GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_member_stats'] = $palette();
+$GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_member_stats'] = $palette('{tippspiel_legend},tippspielSeason,jumpTo;');
 $GLOBALS['TL_DCA']['tl_content']['palettes']['tippspiel_members'] = $palette('{tippspiel_legend},tippspielSeason,tippspielShowRealName;');
 
 $GLOBALS['TL_DCA']['tl_content']['fields']['tippspielSeason'] = [
