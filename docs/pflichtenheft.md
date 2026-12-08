@@ -406,9 +406,9 @@ der Admin im Notification Center, die Erweiterung liefert Standardtexte (de/en) 
 
 **Begriffe**
 
-- *Teilnahme an einer Saison:* Ein Tipper nimmt teil, wenn sein Konto nicht deaktiviert ist und
-  er in dieser Saison mindestens einen Tipp abgegeben hat. Die Teilnahme wird aus den Tipps
-  abgeleitet, nicht gespeichert.
+- *Teilnahme an einer Saison:* Ein Tipper nimmt teil, solange sein Konto nicht deaktiviert ist
+  (auch während der Saison deaktivierbar, etwa wenn er den Einsatz nicht zahlt). Für Einsätze
+  und Pott zählt zusätzlich, wer schon bezahlt hat, auch wenn er später deaktiviert wurde.
 - *Aktiver Tipper:* Vor Saisonstart (noch kein Tipp in der neuen Saison) ist aktiv, wer an der
   Vorsaison teilgenommen hat. Sobald in der laufenden Saison getippt wurde, gilt die Teilnahme
   an der laufenden Saison; wer schon getippt hat, bleibt auch ohne Vorsaison aktiv.

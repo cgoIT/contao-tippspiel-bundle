@@ -28,7 +28,7 @@ class StakeListener
     }
 
     /**
-     * Beim Öffnen der Liste fehlende Einträge anlegen und unbezahlte Einträge von Mitgliedern entfernen, die nicht (mehr) infrage kommen.
+     * Beim Öffnen der Liste fehlende Einträge anlegen und unbezahlte Einträge von Mitgliedern entfernen, die deaktiviert wurden oder nicht mehr zahlen müssen.
      */
     #[AsCallback('tl_tippspiel_stake', 'config.onload')]
     public function sync(DataContainer|null $dc = null): void
@@ -37,15 +37,11 @@ class StakeListener
             return;
         }
 
-        $this->db->executeStatement(
-            'INSERT IGNORE INTO tl_tippspiel_stake (pid, tstamp, member) SELECT ?, ?, id FROM tl_member WHERE tippspielPaysStake = 1',
-            [(int) $dc->id, time()],
-        );
+        // Teilnehmer = zahlungspflichtig und nicht deaktiviert (auch während der Saison)
+        $eligible = "SELECT id FROM tl_member WHERE tippspielPaysStake = 1 AND disable = ''";
 
-        $this->db->executeStatement(
-            'DELETE FROM tl_tippspiel_stake WHERE pid = ? AND paid = 0 AND member NOT IN (SELECT id FROM tl_member WHERE tippspielPaysStake = 1)',
-            [(int) $dc->id],
-        );
+        $this->db->executeStatement("INSERT IGNORE INTO tl_tippspiel_stake (pid, tstamp, member) SELECT ?, ?, id FROM ($eligible) e", [(int) $dc->id, time()]);
+        $this->db->executeStatement("DELETE FROM tl_tippspiel_stake WHERE pid = ? AND paid = 0 AND member NOT IN ($eligible)", [(int) $dc->id]);
     }
 
     /**

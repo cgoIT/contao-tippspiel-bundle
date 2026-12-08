@@ -166,14 +166,15 @@ class PrizeService
     }
 
     /**
-     * @return list<int> aktive Mitglieder mit Einsatzpflicht, die in der Saison getippt haben
+     * @return list<int> Teilnehmer mit Einsatzpflicht (nicht deaktiviert) und wer schon bezahlt hat, auch wenn er inzwischen deaktiviert wurde
      */
     private function payers(int $seasonId): array
     {
         return array_map(
             'intval',
             $this->db->fetchFirstColumn(
-                'SELECT DISTINCT m.id FROM tl_member m JOIN tl_tippspiel_prediction p ON p.member = m.id JOIN tl_tippspiel_fixture f ON f.id = p.fixture WHERE f.pid = ? AND m.tippspielPaysStake = 1 AND m.disable = \'\'',
+                "SELECT id FROM tl_member WHERE tippspielPaysStake = 1 AND disable = ''
+                 UNION SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1",
                 [$seasonId],
             ),
         );
