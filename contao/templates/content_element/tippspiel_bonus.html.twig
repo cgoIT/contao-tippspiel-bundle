@@ -18,6 +18,8 @@
                     {% if rejected[q.id] is defined %}<p class="tippspiel-error" role="alert">{{ ('tippspiel.bonus_reject_' ~ rejected[q.id])|trans }}</p>{% endif %}
                     {% if q.open %}
                         <p class="tippspiel-bonus__worth">{{ (q.until_label ? 'tippspiel.bonus_worth_until' : 'tippspiel.bonus_worth')|trans([q.worth, q.until_label]) }}</p>
+                    {% else %}
+                        <p class="tippspiel-bonus__closed">{{ 'tippspiel.closed'|trans }}</p>
                     {% endif %}
                     {% for pos in 1..q.answers %}
                         {% set a = q.own[pos] ?? null %}
@@ -32,7 +34,6 @@
                         {% endif %}
                         {% if a %}<small class="tippspiel-bonus__meta">{{ 'tippspiel.bonus_submitted_at'|trans([a.at_label, a.worth]) }}</small>{% endif %}
                     {% endfor %}
-                    {% if not q.open %}<p class="tippspiel-bonus__closed">{{ 'tippspiel.closed'|trans }}</p>{% endif %}
                 </fieldset>
             {% endfor %}
             <datalist id="tippspiel-players">{% for p in players %}<option value="{{ p }}">{% endfor %}</datalist>
