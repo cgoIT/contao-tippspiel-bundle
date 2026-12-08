@@ -581,7 +581,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
       Korrekturen berücksichtigt
 - [x] **P1.9 Datenquelle: Spielplan-Import und Ergebnisabgleich** — Client (9), Symfony-Command,
       Contao-Cron; wird **vor P1.3** gebaut. Spiele werden nie von Hand angelegt (siehe 9)
-- [ ] **P1.10 Templates + Design-Umsetzung** (10)
+- [ ] **P1.10 Templates + Design-Umsetzung** (10) — u. a. Platz und Optik des Einsatz-Hinweises festlegen (Banner in der Kopfzeile oder oben im Inhaltsbereich), Spieltagssieger-Modul, Meistersterne, Navigation mit Bildern
 - [x] **P1.11 Vereinstrends auf der Tippseite** (5b; erstes Saisonereignis erst nach so vielen Spielen ohne dieses Ergebnis wie die Trendwende-Schwelle, sonst stünde nach Spieltag 1 bei allen „erster Saisonsieg"; Schwellen je Saison im Backend) — braucht nur Spiele mit Ergebnis;
       zurückstellbar, falls Phase 1 zu groß wird
 - [x] **P1.12 Manuelle Ergebniskorrektur** (9.1) — im Backend am Spiel, vor dem ersten Echtbetrieb. Umgesetzt als Abschnitt „Manuelle Korrektur" am Spiel (Haken, Grund, Vorwert, Benutzer, Zeitpunkt, abweichender Quellstand); Änderung von Ergebnis oder Status eines Quellspiels setzt die Korrektur automatisch, Haken entfernen hebt sie auf
