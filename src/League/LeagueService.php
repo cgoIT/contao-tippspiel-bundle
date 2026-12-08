@@ -57,10 +57,14 @@ class LeagueService
 
         $results = [];
         $liveClubs = [];
+        $form = [];
 
-        foreach ($this->db->fetchAllAssociative('SELECT id, matchday, homeClub, awayClub, status, finalHome, finalAway FROM tl_tippspiel_fixture WHERE pid = ? AND matchday <= ?', [$seasonId, $upTo]) as $f) {
+        foreach ($this->db->fetchAllAssociative('SELECT id, matchday, homeClub, awayClub, status, finalHome, finalAway FROM tl_tippspiel_fixture WHERE pid = ? AND matchday <= ? ORDER BY matchday, kickoff, id', [$seasonId, $upTo]) as $f) {
             if ('finished' === $f['status'] && null !== $f['finalHome'] && null !== $f['finalAway']) {
                 $results[] = [(int) $f['homeClub'], (int) $f['awayClub'], new Scoreline((int) $f['finalHome'], (int) $f['finalAway'])];
+                $diff = (int) $f['finalHome'] <=> (int) $f['finalAway'];
+                $form[(int) $f['homeClub']][] = 1 === $diff ? 'W' : (0 === $diff ? 'D' : 'L');
+                $form[(int) $f['awayClub']][] = 1 === $diff ? 'L' : (0 === $diff ? 'D' : 'W');
             } elseif ('live' === $f['status']) {
                 $results[] = [(int) $f['homeClub'], (int) $f['awayClub'], $this->liveScores->score((int) $f['id'])];
                 $liveClubs[(int) $f['homeClub']] = $liveClubs[(int) $f['awayClub']] = true;
@@ -90,6 +94,7 @@ class LeagueService
                 'difference' => $row->goalDifference(),
                 'points' => $row->points,
                 'adjustment' => $row->adjustment,
+                'form' => \array_slice($form[$row->clubId] ?? [], -5),
                 'live' => isset($liveClubs[$row->clubId]),
             ];
         }
