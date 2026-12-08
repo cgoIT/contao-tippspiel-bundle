@@ -8,7 +8,15 @@
     {% elseif no_season %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% else %}
-        <table class="tippspiel-ranking tippspiel-all-time">
+        <dl class="tippspiel-legend tippspiel-legend--inline">
+            <dt>E</dt><dd>{{ 'tippspiel.exact_long'|trans }}</dd>
+            <dt>T</dt><dd>{{ 'tippspiel.tendency_long'|trans }}</dd>
+            <dt>X</dt><dd>{{ 'tippspiel.extra_long'|trans }}</dd>
+            <dt>B</dt><dd>{{ 'tippspiel.questions_long'|trans }}</dd>
+            <dt>+</dt><dd>{{ 'tippspiel.current_long'|trans }}</dd>
+        </dl>
+
+        <table class="tippspiel-ranking tippspiel-ranking--season tippspiel-all-time">
             <caption class="invisible">{{ 'tippspiel.all_time_ranking'|trans }}</caption>
             <thead>
                 <tr>
@@ -27,7 +35,7 @@
             <tbody>
             {% for row in rows %}
                 <tr{% if row.own %} class="own" aria-current="true"{% endif %}>
-                    <td>{{ row.place }}.</td>
+                    <td class="place{% if row.place <= 3 %} place--{{ row.place }}{% endif %}"><span class="place__n">{{ row.place }}.</span></td>
                     <th scope="row">{{ row.name }}{% for star in stars[row.member]|default([]) %} <span class="champion-star champion-star--{{ star }}" title="{{ 'tippspiel.champion'|trans }}">★</span>{% endfor %}</th>
                     <td>{{ row.seasons }}</td>
                     <td>{{ row.tips }}</td>
@@ -42,12 +50,5 @@
             </tbody>
         </table>
 
-        <dl class="tippspiel-legend">
-            <dt>E</dt><dd>{{ 'tippspiel.exact_long'|trans }}</dd>
-            <dt>T</dt><dd>{{ 'tippspiel.tendency_long'|trans }}</dd>
-            <dt>X</dt><dd>{{ 'tippspiel.extra_long'|trans }}</dd>
-            <dt>B</dt><dd>{{ 'tippspiel.questions_long'|trans }}</dd>
-            <dt>+</dt><dd>{{ 'tippspiel.current_long'|trans }}</dd>
-        </dl>
     {% endif %}
 {% endblock %}
