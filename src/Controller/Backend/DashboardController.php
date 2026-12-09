@@ -50,6 +50,7 @@ class DashboardController extends AbstractBackendController
 
         $t = fn (string $key): string => $this->translator->trans('tippspiel_dashboard.'.$key, [], 'contao_tippspiel_dashboard');
         $backend = fn (array $params): string => $this->router->generate('contao_backend', $params);
+        $card = fn (string $key, string $icon, string $url, string $confirm = ''): array => ['label' => $t($key), 'desc' => $t($key.'_desc'), 'icon' => $icon, 'url' => $url, 'confirm' => '' === $confirm ? '' : $t($confirm)];
         $rt = $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue();
 
         $sections = [];
@@ -58,25 +59,27 @@ class DashboardController extends AbstractBackendController
             $s = static fn (string $table): array => ['do' => 'tippspiel_season', 'table' => $table, 'id' => $selected];
 
             $sections[] = ['title' => $t('season'), 'items' => [
-                ['label' => $t('fixtures'), 'url' => $backend($s('tl_tippspiel_fixture'))],
-                ['label' => $t('clubs'), 'url' => $backend($s('tl_tippspiel_season_club'))],
-                ['label' => $t('squad'), 'url' => $backend($s('tl_tippspiel_squad'))],
-                ['label' => $t('bonus'), 'url' => $backend($s('tl_tippspiel_bonus_question'))],
-                ['label' => $t('stakes'), 'url' => $backend($s('tl_tippspiel_stake'))],
-                ['label' => $t('prizes'), 'url' => $backend($s('tl_tippspiel_prize'))],
-                ['label' => $t('adjustments'), 'url' => $backend($s('tl_tippspiel_adjustment'))],
-                ['label' => $t('edit'), 'url' => $backend(['do' => 'tippspiel_season', 'act' => 'edit', 'id' => $selected])],
-            ], 'actions' => [
-                ['label' => $t('import'), 'url' => $this->router->generate('cgoit_tippspiel_import_season', ['id' => $selected, 'rt' => $rt]), 'confirm' => $t('import_confirm')],
-                ['label' => $t('ranking_mail'), 'url' => $this->router->generate('cgoit_tippspiel_send_ranking_mail', ['id' => $selected, 'rt' => $rt]), 'confirm' => $t('ranking_mail_confirm')],
+                $card('fixtures', 'children.svg', $backend($s('tl_tippspiel_fixture'))),
+                $card('clubs', 'group.svg', $backend($s('tl_tippspiel_season_club'))),
+                $card('squad', 'member.svg', $backend($s('tl_tippspiel_squad'))),
+                $card('bonus', 'featured.svg', $backend($s('tl_tippspiel_bonus_question'))),
+                $card('stakes', 'chart.svg', $backend($s('tl_tippspiel_stake'))),
+                $card('prizes', 'tablewizard.svg', $backend($s('tl_tippspiel_prize'))),
+                $card('adjustments', 'edit.svg', $backend($s('tl_tippspiel_adjustment'))),
+                $card('edit', 'header.svg', $backend(['do' => 'tippspiel_season', 'act' => 'edit', 'id' => $selected])),
+            ],
+                // Aktionen verändern Daten und fragen vorher nach
+                'actions' => [
+                $card('import', 'sync.svg', $this->router->generate('cgoit_tippspiel_import_season', ['id' => $selected, 'rt' => $rt]), 'import_confirm'),
+                $card('ranking_mail', 'resend.svg', $this->router->generate('cgoit_tippspiel_send_ranking_mail', ['id' => $selected, 'rt' => $rt]), 'ranking_mail_confirm'),
             ]];
         }
 
         $sections[] = ['title' => $t('master'), 'items' => [
-            ['label' => $t('all_seasons'), 'url' => $backend(['do' => 'tippspiel_season'])],
-            ['label' => $t('all_clubs'), 'url' => $backend(['do' => 'tippspiel_club'])],
-            ['label' => $t('all_players'), 'url' => $backend(['do' => 'tippspiel_player'])],
-            ['label' => $t('mailings'), 'url' => $backend(['do' => 'tippspiel_mailing'])],
+            $card('all_seasons', 'folderC.svg', $backend(['do' => 'tippspiel_season'])),
+            $card('all_clubs', 'group.svg', $backend(['do' => 'tippspiel_club'])),
+            $card('all_players', 'member.svg', $backend(['do' => 'tippspiel_player'])),
+            $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing'])),
         ]];
 
         $hints = [];

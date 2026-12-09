@@ -19,7 +19,7 @@
                 </form>
             {% endif %}
 
-            <section class="tippspiel-dashboard__box">
+            <section class="tippspiel-dashboard__section">
                 <h2>{{ 'tippspiel_dashboard.hints'|trans }}</h2>
                 <ul class="tippspiel-dashboard__hints">
                     {% for hint in hints %}
@@ -29,20 +29,17 @@
             </section>
 
             {% for section in sections %}
-                <section class="tippspiel-dashboard__box">
+                <section class="tippspiel-dashboard__section">
                     <h2>{{ section.title }}</h2>
-                    <ul>
-                        {% for item in section.items %}
-                            <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+                    <div class="tippspiel-dashboard__cards">
+                        {% for card in section.items|merge(section.actions|default([])) %}
+                            <a class="tippspiel-dashboard__card" href="{{ card.url }}"{% if card.confirm %} onclick="return confirm({{ card.confirm|json_encode|e('html_attr') }})"{% endif %}>
+                                <img src="/system/themes/flexible/icons/{{ card.icon }}" alt="" width="24" height="24">
+                                <strong>{{ card.label }}</strong>
+                                <span>{{ card.desc }}</span>
+                            </a>
                         {% endfor %}
-                    </ul>
-                    {% if section.actions|default %}
-                        <p class="tippspiel-dashboard__actions">
-                            {% for action in section.actions %}
-                                <a class="tl_submit" href="{{ action.url }}" onclick="return confirm({{ action.confirm|json_encode|e('html_attr') }})">{{ action.label }}</a>
-                            {% endfor %}
-                        </p>
-                    {% endif %}
+                    </div>
                 </section>
             {% endfor %}
         </div>

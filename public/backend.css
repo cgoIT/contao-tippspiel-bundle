@@ -5,12 +5,13 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width=%271.8%27 stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.tippspiel-dashboard { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding: 0 16px 16px; }
-.tippspiel-dashboard__season { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
-.tippspiel-dashboard__box { padding: 12px 16px; border: 1px solid var(--border, #ddd); border-radius: 8px; }
-.tippspiel-dashboard__box h2 { margin: 0 0 8px; font-size: 1.1em; }
-.tippspiel-dashboard__box ul { margin: 0; padding: 0; list-style: none; }
-.tippspiel-dashboard__box li { padding: 3px 0; }
+.tippspiel-dashboard { display: grid; gap: 20px; padding: 0 16px 16px; }
+.tippspiel-dashboard__season { display: flex; gap: 8px; align-items: center; }
+.tippspiel-dashboard__section h2 { margin: 0 0 8px; font-size: 1.1em; }
+.tippspiel-dashboard__cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.tippspiel-dashboard__card { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--border, #ddd); border-radius: 8px; text-decoration: none; color: inherit; }
+.tippspiel-dashboard__card:hover { border-color: #f47c00; }
+.tippspiel-dashboard__card span { font-size: .9em; opacity: .75; }
+.tippspiel-dashboard__hints { display: flex; gap: 24px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .tippspiel-dashboard__hints .warn strong { color: #c00; }
 .tippspiel-dashboard__hints .ok strong { color: #2a8a2a; }
-.tippspiel-dashboard__actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
