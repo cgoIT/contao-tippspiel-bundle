@@ -53,7 +53,7 @@ class LeagueService
         $clubs = array_map('intval', $this->db->fetchFirstColumn('SELECT club FROM tl_tippspiel_season_club WHERE pid = ?', [$seasonId]));
 
         $names = $this->db->fetchAllKeyValue('SELECT id, name FROM tl_tippspiel_club');
-        $logos = $this->db->fetchAllAssociativeIndexed("SELECT id, COALESCE(NULLIF(abbreviation, ''), shortName) AS abbr, logo FROM tl_tippspiel_club");
+        $logos = $this->db->fetchAllAssociativeIndexed("SELECT id, COALESCE(NULLIF(abbreviation, ''), shortName) AS abbr, shortName, logo FROM tl_tippspiel_club");
 
         $results = [];
         $liveClubs = [];
@@ -83,6 +83,7 @@ class LeagueService
             $rows[] = [
                 'club' => $row->clubId,
                 'name' => $names[$row->clubId] ?? '#'.$row->clubId,
+                'shortName' => ($logos[$row->clubId]['shortName'] ?? '') ?: ($names[$row->clubId] ?? ''),
                 'logo' => $logos[$row->clubId]['logo'] ?? '',
                 'place' => $row->place,
                 'played' => $row->played,
