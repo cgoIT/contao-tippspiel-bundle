@@ -61,8 +61,8 @@
                             {% for e in q.entries %}
                                 <tr{% if e.member == own_id %} class="own"{% endif %}>
                                     <th scope="row">{{ e.name }}</th>
-                                    <td>{{ e.answers|join(', ') }}</td>
-                                    <td>{{ e.at_label }}</td>
+                                    <td><span class="answer-full">{{ e.answers|join(', ') }}</span><span class="answer-short">{{ e.shortAnswers|join(', ') }}</span></td>
+                                    <td><span class="answer-full">{{ e.at_label }}</span><span class="answer-short">{{ e.at_short }}</span></td>
                                     <td>{% if e.points is null %}<span class="badge badge--open">–</span>{% else %}<span class="badge{{ e.points > 0 ? ' badge--hit' : '' }}">{{ e.points }}</span>{% endif %}</td>
                                 </tr>
                             {% endfor %}

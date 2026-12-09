@@ -34,7 +34,7 @@ class BonusPredictionServiceTest extends TestCase
 
         foreach ([
             'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY, closingLeadMinutes INTEGER)',
-            'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT)',
+            'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT, shortName TEXT DEFAULT "", displayName TEXT DEFAULT "")',
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER)',
             'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, title TEXT, type TEXT, answers INTEGER, active INTEGER, endsMatchday INTEGER, endsAt INTEGER, calcMatchday INTEGER, sorting INTEGER)',
@@ -47,7 +47,7 @@ class BonusPredictionServiceTest extends TestCase
 
         $this->db->insert('tl_tippspiel_season', ['id' => 1, 'closingLeadMinutes' => 10]);
         $this->db->insert('tl_tippspiel_club', ['id' => 1, 'name' => 'Alpha']);
-        $this->db->insert('tl_tippspiel_club', ['id' => 2, 'name' => 'Beta']);
+        $this->db->insert('tl_tippspiel_club', ['id' => 2, 'name' => 'Beta', 'shortName' => 'Be', 'displayName' => 'B-Stadt']);
         $this->db->insert('tl_tippspiel_club', ['id' => 3, 'name' => 'Gamma']);
 
         // Spieltag 1 beginnt in 2 h, Spieltag 2 in 2 Tagen
@@ -133,6 +133,8 @@ class BonusPredictionServiceTest extends TestCase
         $question = $this->service()->overview(1, 7)['questions'][0];
         $this->assertFalse($question['visible']);
         $this->assertSame(['anna'], array_column($question['entries'], 'name'));
+        $this->assertSame(['Alpha'], $question['entries'][0]['answers']);
+        $this->assertSame(['Alpha'], $question['entries'][0]['shortAnswers'], 'ohne Kurznamen gilt der Name');
 
         $this->clock->sleep(14_400);
         $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => 1, 'club' => 1, 'player' => '']);

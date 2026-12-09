@@ -169,6 +169,7 @@ class BonusPredictionService
     {
         $now = $this->clock->now()->getTimestamp();
         $clubs = $this->clubs($seasonId);
+        $short = $this->db->fetchAllKeyValue("SELECT id, COALESCE(NULLIF(displayName, ''), NULLIF(shortName, ''), name) FROM tl_tippspiel_club");
         $schedule = $this->points->schedule($seasonId);
         $first = $this->db->fetchAllKeyValue('SELECT matchday, MIN(kickoff) FROM tl_tippspiel_fixture WHERE pid = ? GROUP BY matchday', [$seasonId]);
         $reached = array_keys(array_filter($first, static fn ($kickoff): bool => (int) $kickoff <= $now));
@@ -203,6 +204,7 @@ class BonusPredictionService
                 $entries[$member]['member'] = $member;
                 $entries[$member]['name'] = (string) ($names[$member] ?? '#'.$member);
                 $entries[$member]['answers'][] = (int) $a['club'] > 0 ? ($clubs[(int) $a['club']] ?? '#'.$a['club']) : (string) $a['player'];
+                $entries[$member]['shortAnswers'][] = (int) $a['club'] > 0 ? (string) ($short[(int) $a['club']] ?? '#'.$a['club']) : (string) $a['player'];
                 $entries[$member]['at'] = max($entries[$member]['at'] ?? 0, (int) $a['submittedAt']);
                 $entries[$member]['points'] = $visible ? ($perQuestion[$id][$member] ?? 0) : null;
             }

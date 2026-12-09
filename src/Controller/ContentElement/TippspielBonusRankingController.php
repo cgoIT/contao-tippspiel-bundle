@@ -64,6 +64,7 @@ class TippspielBonusRankingController extends AbstractContentElementController
 
             foreach ($question['entries'] as &$entry) {
                 $entry['at_label'] = Date::parse('d.m.Y, H:i', (int) $entry['at']);
+                $entry['at_short'] = Date::parse('d.m.y', (int) $entry['at']);
             }
 
             unset($entry);
