@@ -109,6 +109,8 @@ class SquadImporter
             }
         });
 
+        $this->refreshClubs();
+
         return [
             'players' => \count($rows),
             'created' => $created,
@@ -117,6 +119,14 @@ class SquadImporter
             'answers' => $this->linker->linkAnswers($seasonId),
             'goals' => $this->linker->linkGoals($seasonId),
         ];
+    }
+
+    /**
+     * Setzt bei jedem Spieler den Verein der zuletzt importierten Saison (für Filter und Sortierung der Backend-Liste).
+     */
+    private function refreshClubs(): void
+    {
+        $this->db->executeStatement('UPDATE tl_tippspiel_player SET currentClub = COALESCE((SELECT q.club FROM tl_tippspiel_squad q JOIN tl_tippspiel_season s ON s.id = q.pid WHERE q.player = tl_tippspiel_player.id ORDER BY s.yearStart DESC LIMIT 1), 0)');
     }
 
     /**

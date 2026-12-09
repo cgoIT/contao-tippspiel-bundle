@@ -31,7 +31,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
             'mode' => DataContainer::MODE_SORTABLE,
             'fields' => ['lastname', 'firstname'],
             'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
-            'panelLayout' => 'sort,search,limit',
+            'panelLayout' => 'filter;sort,search,limit',
         ],
         'label' => ['fields' => ['name', 'birthdate', 'currentClub', 'sourceIds'], 'showColumns' => true],
         'global_operations' => [
@@ -81,8 +81,15 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
             'sql' => ['type' => 'integer', 'notnull' => false],
         ],
-        // Spalte der Liste (Vereine je Saison), keine Datenbankspalte
-        'currentClub' => ['eval' => ['doNotShow' => true]],
+        // Verein der zuletzt importierten Saison; nur für Filter und Sortierung der Liste, die Spalte zeigt alle Saisons
+        'currentClub' => [
+            'filter' => true,
+            'sorting' => true,
+            'foreignKey' => 'tl_tippspiel_club.name',
+            'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
+            'eval' => ['doNotShow' => true],
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+        ],
         'sourceIds' => ['eval' => ['doNotShow' => true]],
         // Name plus Geburtsdatum in normalisierter Form; erkennt denselben Spieler in späteren Saisons wieder
         'identity' => ['sql' => ['type' => 'string', 'length' => 255, 'default' => '']],
