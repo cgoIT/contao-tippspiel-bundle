@@ -59,7 +59,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_mailing'] = [
         ],
         'message' => [
             'inputType' => 'textarea',
-            'eval' => ['mandatory' => true, 'rows' => 12, 'style' => 'height:240px', 'tl_class' => 'clr'],
+            'eval' => ['mandatory' => true, 'rte' => 'tinyMCE', 'allowHtml' => true, 'helpwizard' => false, 'tl_class' => 'clr'],
             'sql' => ['type' => 'text', 'notnull' => false],
         ],
         'sentAt' => [

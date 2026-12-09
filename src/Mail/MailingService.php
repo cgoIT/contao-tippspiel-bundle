@@ -57,6 +57,21 @@ class MailingService
     }
 
     /**
+     * Der Text kommt aus dem Editor als HTML (vom Contao-Eingabefilter bereinigt); ältere Rundmails sind reiner Text.
+     * Die Platzhalter werden in beiden Fällen mit maskierten Werten ersetzt.
+     *
+     * @param array<string, string> $replace
+     */
+    private function body(string $message, array $replace): string
+    {
+        if (1 === preg_match('/<[a-z][^>]*>/i', $message)) {
+            return strtr($message, array_map(static fn (string $v): string => htmlspecialchars($v), $replace));
+        }
+
+        return nl2br(htmlspecialchars(strtr($message, $replace)));
+    }
+
+    /**
      * @return array{sent: int, failed: int}
      */
     public function send(int $mailingId, int $notification, string $siteName, string $sentBy): array
@@ -81,7 +96,7 @@ class MailingService
                     $notification,
                     $tokens + [
                         'mailing_subject' => strtr((string) $mailing['subject'], $replace),
-                        'mailing_body' => nl2br(htmlspecialchars(strtr((string) $mailing['message'], $replace))),
+                        'mailing_body' => $this->body((string) $mailing['message'], $replace),
                     ],
                     'de',
                 );
