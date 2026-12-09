@@ -3,6 +3,7 @@
 {% trans_default_domain 'contao_tippspiel' %}
 
 {% block content %}
+        {% if tippspiel_styles() %}{% add 'tippspiel_styles' to head %}<link rel="stylesheet" href="{{ asset('bundles/cgoittippspiel/frontend.css') }}">{% endadd %}{% endif %}
     <div class="tippspiel-status{{ missing ? ' tippspiel-status--open' : '' }}" role="status">
         <p class="tippspiel-status__title">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</p>
         {% if closes_at is null %}

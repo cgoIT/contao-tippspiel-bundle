@@ -57,8 +57,13 @@ $GLOBALS['TL_DCA']['tl_settings']['fields']['tippspielSquadDisabled'] = [
     'eval' => ['tl_class' => 'w50 clr'],
 ];
 
+$GLOBALS['TL_DCA']['tl_settings']['fields']['tippspielStylesDisabled'] = [
+    'inputType' => 'checkbox',
+    'eval' => ['tl_class' => 'w50'],
+];
+
 PaletteManipulator::create()
     ->addLegend('tippspiel_legend', null, PaletteManipulator::POSITION_APPEND)
-    ->addField(['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielNotificationAdminRegistration', 'tippspielNotificationApproved', 'tippspielNotificationMailing', 'tippspielNotificationConfirmation', 'tippspielReminderHours', 'tippspielRankingMode', 'tippspielRankingTime', 'tippspielRankingPlaces', 'tippspielSquadDisabled', ...$pages], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
+    ->addField(['tippspielNotificationReminder', 'tippspielNotificationRanking', 'tippspielNotificationAdminRegistration', 'tippspielNotificationApproved', 'tippspielNotificationMailing', 'tippspielNotificationConfirmation', 'tippspielReminderHours', 'tippspielRankingMode', 'tippspielRankingTime', 'tippspielRankingPlaces', 'tippspielSquadDisabled', 'tippspielStylesDisabled', ...$pages], 'tippspiel_legend', PaletteManipulator::POSITION_APPEND)
     ->applyToPalette('default', 'tl_settings')
 ;

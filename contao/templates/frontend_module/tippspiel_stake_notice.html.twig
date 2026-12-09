@@ -1,5 +1,6 @@
 {% extends '@Contao/frontend_module/_base.html.twig' %}
 
 {% block content %}
+        {% if tippspiel_styles() %}{% add 'tippspiel_styles' to head %}<link rel="stylesheet" href="{{ asset('bundles/cgoittippspiel/frontend.css') }}">{% endadd %}{% endif %}
     <div class="tippspiel-stake-notice rte" role="status">{{ message|sanitize_html('contao')|insert_tag_raw }}</div>
 {% endblock %}

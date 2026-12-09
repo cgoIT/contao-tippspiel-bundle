@@ -12,3 +12,4 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_settings']['tippspiel_legend'] = 'Prediction game';
 $GLOBALS['TL_LANG']['tl_settings']['tippspielSquadDisabled'] = ['Disable squad import', 'Turns off the daily retrieval of the player squads (cron) and the tippspiel:squad command. Player questions then use a text field instead of a selection list. Only tick this if you do not offer a top scorer question.'];
+$GLOBALS['TL_LANG']['tl_settings']['tippspielStylesDisabled'] = ['Disable default styling', 'The Tippspiel ships a neutral stylesheet (bundles/cgoittippspiel/frontend.css). Tick this if your theme styles the Tippspiel elements itself. The colours can also be overridden without disabling it, through the CSS variables --primary, --surface, --text and others in :root.'];

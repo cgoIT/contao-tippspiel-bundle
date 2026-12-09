@@ -3,6 +3,7 @@
 {% trans_default_domain 'contao_tippspiel' %}
 
 {% block content %}
+        {% if tippspiel_styles() %}{% add 'tippspiel_styles' to head %}<link rel="stylesheet" href="{{ asset('bundles/cgoittippspiel/frontend.css') }}">{% endadd %}{% endif %}
     {% if rows is empty %}
         <p class="tippspiel-notice">{{ 'tippspiel.no_ranking'|trans }}</p>
     {% else %}

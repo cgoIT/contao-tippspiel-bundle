@@ -3,6 +3,7 @@
 {% trans_default_domain 'contao_tippspiel' %}
 
 {% block content %}
+        {% if tippspiel_styles() %}{% add 'tippspiel_styles' to head %}<link rel="stylesheet" href="{{ asset('bundles/cgoittippspiel/frontend.css') }}">{% endadd %}{% endif %}
     {% if login_required %}
         <p class="tippspiel-notice">{{ 'tippspiel.login_required'|trans }}</p>
     {% elseif no_season %}
