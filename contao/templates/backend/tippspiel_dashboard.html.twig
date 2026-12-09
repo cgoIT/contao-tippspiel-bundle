@@ -21,16 +21,18 @@
 
             <section class="tippspiel-dashboard__section">
                 <h2>{{ 'tippspiel_dashboard.hints'|trans }}</h2>
-                <ul class="tippspiel-dashboard__hints">
+                <div class="tippspiel-dashboard__cards tippspiel-dashboard__info">
+                <div class="tippspiel-dashboard__card"><ul class="tippspiel-dashboard__hints">
                     {% for hint in hints %}
                         <li class="{{ hint.count > 0 ? 'warn' : 'ok' }}"><a href="{{ hint.url }}"><strong>{{ hint.count }}</strong> {{ hint.label }}</a></li>
                     {% endfor %}
-                </ul>
+                </ul></div>
                 {% if syncs|default %}
-                    <ul class="tippspiel-dashboard__hints tippspiel-dashboard__syncs">
+                    <div class="tippspiel-dashboard__card"><ul class="tippspiel-dashboard__hints tippspiel-dashboard__syncs">
                         {% for sync in syncs %}<li>{{ sync.label }}: <strong>{{ sync.when }}</strong></li>{% endfor %}
-                    </ul>
+                    </ul></div>
                 {% endif %}
+                </div>
             </section>
 
             {% for section in sections %}

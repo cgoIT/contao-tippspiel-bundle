@@ -12,6 +12,9 @@
 .tippspiel-dashboard__card { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--border, #ddd); border-radius: 8px; text-decoration: none; color: inherit; }
 .tippspiel-dashboard__card:hover { border-color: #f47c00; }
 .tippspiel-dashboard__card span { font-size: .9em; opacity: .75; }
-.tippspiel-dashboard__hints { display: flex; gap: 24px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.tippspiel-dashboard__info { grid-template-columns: repeat(auto-fit, minmax(320px, max-content)); }
+.tippspiel-dashboard__info .tippspiel-dashboard__card:hover { border-color: var(--border, #ddd); }
+.tippspiel-dashboard__hints { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
 .tippspiel-dashboard__hints .warn strong { color: #c00; }
 .tippspiel-dashboard__hints .ok strong { color: #2a8a2a; }
+.tippspiel-dashboard__syncs { flex-direction: column; gap: 6px; }
