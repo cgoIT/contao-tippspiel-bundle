@@ -13,7 +13,9 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Controller\Backend;
 
 use Contao\CoreBundle\Controller\Backend\AbstractBackendController;
+use Contao\CoreBundle\Security\ContaoCorePermissions;
 use Doctrine\DBAL\Connection;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -32,6 +34,7 @@ class DashboardController extends AbstractBackendController
         private readonly Connection $db,
         private readonly RouterInterface $router,
         private readonly TranslatorInterface $translator,
+        private readonly Security $security,
         #[Autowire(service: 'contao.csrf.token_manager')]
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         #[Autowire(param: 'contao.csrf_token_name')]
@@ -50,7 +53,7 @@ class DashboardController extends AbstractBackendController
 
         $t = fn (string $key): string => $this->translator->trans('tippspiel_dashboard.'.$key, [], 'contao_tippspiel_dashboard');
         $backend = fn (array $params): string => $this->router->generate('contao_backend', $params);
-        $card = fn (string $key, string $icon, string $url, string $confirm = ''): array => ['label' => $t($key), 'desc' => $t($key.'_desc'), 'icon' => $icon, 'url' => $url, 'confirm' => '' === $confirm ? '' : $t($confirm)];
+        $card = fn (string $key, string $icon, string $url, string $confirm = '', string $module = 'tippspiel_season'): array => ['module' => $module, 'label' => $t($key), 'desc' => $t($key.'_desc'), 'icon' => $icon, 'url' => $url, 'confirm' => '' === $confirm ? '' : $t($confirm)];
         $rt = $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue();
 
         $sections = [];
@@ -65,7 +68,7 @@ class DashboardController extends AbstractBackendController
             ]];
             $sections[] = ['title' => $t('group_mail'), 'items' => [
                 $card('ranking_mail', 'resend.svg', $action('cgoit_tippspiel_send_ranking_mail'), 'ranking_mail_confirm'),
-                $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing'])),
+                $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing']), '', 'tippspiel_mailing'),
             ]];
             $sections[] = ['title' => $t('group_bonus'), 'items' => [
                 $card('bonus', 'featured.svg', $backend($s('tl_tippspiel_bonus_question'))),
@@ -82,9 +85,16 @@ class DashboardController extends AbstractBackendController
 
         $sections[] = ['title' => $t('master'), 'items' => [
             $card('all_seasons', 'folderC.svg', $backend(['do' => 'tippspiel_season'])),
-            $card('all_clubs', 'group.svg', $backend(['do' => 'tippspiel_club'])),
-            $card('all_players', 'member.svg', $backend(['do' => 'tippspiel_player'])),
+            $card('all_clubs', 'group.svg', $backend(['do' => 'tippspiel_club']), '', 'tippspiel_club'),
+            $card('all_players', 'member.svg', $backend(['do' => 'tippspiel_player']), '', 'tippspiel_player'),
         ]];
+
+        // Nur Karten zeigen, für deren Modul der Benutzer ein Recht hat; leere Gruppen entfallen
+        foreach ($sections as $i => $section) {
+            $sections[$i]['items'] = array_values(array_filter($section['items'], fn (array $c): bool => $this->security->isGranted(ContaoCorePermissions::USER_CAN_ACCESS_MODULE, $c['module'])));
+        }
+
+        $sections = array_values(array_filter($sections, static fn (array $section): bool => [] !== $section['items']));
 
         $hints = [];
         $synced = $selected > 0 ? $this->db->fetchAssociative('SELECT lastSyncAt, lastSquadAt FROM tl_tippspiel_season WHERE id = ?', [$selected]) : false;
