@@ -17,6 +17,7 @@
         {% if rows is empty %}
             <p class="tippspiel-notice">{{ 'tippspiel.no_ranking'|trans }}</p>
         {% else %}
+            <div class="tippspiel-scroll">
             <table class="tippspiel-ranking">
                 <caption class="invisible">{{ 'tippspiel.matchday_n'|trans([matchday]) }}</caption>
                 <thead>
@@ -56,6 +57,7 @@
                 {% endfor %}
                 </tbody>
             </table>
+            </div>
             {% if has_live %}<p class="tippspiel-matchday-note"><span class="tippspiel-live">{{ 'tippspiel.live'|trans }}</span> {{ 'tippspiel.live_notice'|trans }}</p>{% endif %}
         {% endif %}
     {% endif %}
