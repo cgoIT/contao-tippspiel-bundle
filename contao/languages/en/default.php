@@ -36,3 +36,4 @@ $GLOBALS['TL_LANG']['FMD']['tippspiel_latest_winners'] = ['Matchday winners (com
 $GLOBALS['TL_LANG']['FMD']['tippspiel_stake_notice'] = ['Stake notice', 'Message for logged-in members who have not paid their stake yet; also usable as a banner in the layout'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_status'] = ['Matchday status', 'Current matchday with closing time and open tips, for start page and layout'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_top_ranking'] = ['Ranking (compact)', 'The top places of the season ranking, for start page and layout columns'];
+$GLOBALS['TL_LANG']['MOD']['tippspiel_player'] = ['Players', 'Players from the imported squads'];
