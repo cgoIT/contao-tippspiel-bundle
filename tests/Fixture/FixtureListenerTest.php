@@ -38,7 +38,7 @@ final class FixtureListenerTest extends TestCase
 
     public function testSameClubIsRejected(): void
     {
-        $this->expectExceptionMessage('ERR.tippspielSameClub');
+        $this->expectExceptionMessageIsOrContains('ERR.tippspielSameClub');
 
         $this->listener()->assertDifferentClubs('3', '3');
     }
@@ -53,7 +53,7 @@ final class FixtureListenerTest extends TestCase
 
     public function testFinishedWithoutResultIsRejected(): void
     {
-        $this->expectExceptionMessage('ERR.tippspielFinishedWithoutResult');
+        $this->expectExceptionMessageIsOrContains('ERR.tippspielFinishedWithoutResult');
 
         $this->listener()->assertFinishedHasResult('finished', '2', '');
     }
