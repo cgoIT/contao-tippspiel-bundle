@@ -38,9 +38,11 @@ class BonusPredictionServiceTest extends TestCase
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER)',
             'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, title TEXT, type TEXT, answers INTEGER, active INTEGER, endsMatchday INTEGER, endsAt INTEGER, calcMatchday INTEGER, sorting INTEGER)',
-            'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player TEXT)',
+            'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player TEXT, playerId INTEGER DEFAULT 0)',
+            'CREATE TABLE tl_tippspiel_player (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, firstname TEXT DEFAULT \'\', lastname TEXT DEFAULT \'\')',
+            'CREATE TABLE tl_tippspiel_squad (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player INTEGER)',
             'CREATE TABLE tl_tippspiel_bonus_tier (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, points INTEGER, untilMatchday INTEGER, untilAt INTEGER)',
-            'CREATE TABLE tl_tippspiel_bonus_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, member INTEGER, question INTEGER, position INTEGER, club INTEGER, player TEXT, submittedAt INTEGER)',
+            'CREATE TABLE tl_tippspiel_bonus_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, member INTEGER, question INTEGER, position INTEGER, club INTEGER, player TEXT, playerId INTEGER DEFAULT 0, submittedAt INTEGER)',
         ] as $sql) {
             $this->db->executeStatement($sql);
         }
@@ -143,5 +145,29 @@ class BonusPredictionServiceTest extends TestCase
 
         $this->assertSame(['anna', 'bernd'], array_column($overview['questions'][0]['entries'], 'name'));
         $this->assertSame([['member' => 7, 'name' => 'anna', 'points' => 20], ['member' => 8, 'name' => 'bernd', 'points' => 0]], $overview['ranking']);
+    }
+
+    public function testPlayerQuestionWithSquadAcceptsOnlyPlayerIdsAndKeepsUnmatchedLegacyName(): void
+    {
+        $this->db->insert('tl_tippspiel_bonus_question', ['id' => 3, 'pid' => 1, 'title' => 'Torschützenkönig', 'type' => 'player', 'answers' => 2, 'active' => 1, 'endsMatchday' => 2, 'calcMatchday' => 1, 'sorting' => 3]);
+        $this->db->insert('tl_tippspiel_bonus_tier', ['pid' => 3, 'points' => 20, 'untilMatchday' => 2]);
+        $this->db->insert('tl_tippspiel_player', ['id' => 5, 'name' => 'Harry Kane']);
+        $this->db->insert('tl_tippspiel_squad', ['pid' => 1, 'club' => 1, 'player' => 5]);
+        $this->db->insert('tl_tippspiel_bonus_prediction', ['member' => 7, 'question' => 3, 'position' => 2, 'club' => 0, 'player' => 'Alter Name', 'playerId' => 0, 'submittedAt' => self::T0]);
+
+        $this->assertSame([1 => ['name' => 'Alpha', 'players' => [5 => 'Harry Kane']]], $this->service()->squad(1));
+
+        // Name statt ID, unbekannte ID und ein neuer freier Name werden abgelehnt
+        $this->assertSame([3 => 'invalid'], $this->service()->save(1, 7, [3 => [1 => 'Harry Kane']])['rejected']);
+        $this->assertSame([3 => 'invalid'], $this->service()->save(1, 7, [3 => [1 => '99']])['rejected']);
+        $this->assertSame([3 => 'invalid'], $this->service()->save(1, 7, [3 => [2 => 'Anderer Name']])['rejected']);
+
+        // gültige ID wird mit Namen gespeichert, die bisherige Namensantwort bleibt unverändert zulässig
+        $result = $this->service()->save(1, 7, [3 => [1 => '5', 2 => 'Alter Name']]);
+        $this->assertSame([], $result['rejected']);
+        $this->assertSame(1, $result['saved']);
+        $this->assertSame('Harry Kane', $this->db->fetchOne('SELECT player FROM tl_tippspiel_bonus_prediction WHERE position = 1'));
+        $this->assertSame(5, (int) $this->db->fetchOne('SELECT playerId FROM tl_tippspiel_bonus_prediction WHERE position = 1'));
+        $this->assertSame(0, (int) $this->db->fetchOne('SELECT playerId FROM tl_tippspiel_bonus_prediction WHERE position = 2'));
     }
 }

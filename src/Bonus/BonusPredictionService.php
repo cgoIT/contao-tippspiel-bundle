@@ -53,7 +53,7 @@ class BonusPredictionService
 
             $own = [];
 
-            foreach ($this->db->fetchAllAssociative('SELECT position, club, player, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question = ? AND member = ?', [$id, $memberId]) as $a) {
+            foreach ($this->db->fetchAllAssociative('SELECT position, club, player, playerId, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question = ? AND member = ?', [$id, $memberId]) as $a) {
                 $a['worth'] = $this->scorer->pointsPerHit($tiers, (int) $a['submittedAt']);
                 $own[(int) $a['position']] = $a;
             }
@@ -80,6 +80,24 @@ class BonusPredictionService
     }
 
     /**
+     * Antwort einer Spielerfrage bei vorhandenem Kader: die Spieler-ID aus der Auswahl; ein Name nur, wenn er der bisherigen
+     * (nicht zuordenbaren) Antwort entspricht und unverändert bleibt.
+     *
+     * @param array<int, string>        $players Spieler-ID => Name
+     * @param array<string, mixed>|null $old     bisherige Antwort an dieser Stelle
+     *
+     * @return array{club: int, player: string, playerId: int}|null null, wenn ungültig
+     */
+    private function squadAnswer(string $value, array $players, array|null $old): array|null
+    {
+        if (ctype_digit($value)) {
+            return isset($players[(int) $value]) ? ['club' => 0, 'player' => $players[(int) $value], 'playerId' => (int) $value] : null;
+        }
+
+        return null !== $old && 0 === (int) $old['playerId'] && (string) $old['player'] === $value ? ['club' => 0, 'player' => $value, 'playerId' => 0] : null;
+    }
+
+    /**
      * Vereine der Saison (ID => Name) für die Auswahl.
      *
      * @return array<int, string>
@@ -95,8 +113,31 @@ class BonusPredictionService
         );
     }
 
+    public function squadSource(int $seasonId): string
+    {
+        return trim((string) $this->db->fetchOne('SELECT squadSource FROM tl_tippspiel_season WHERE id = ?', [$seasonId]));
+    }
+
     /**
-     * @param array<int|string, array<int|string, mixed>> $input Frage => Position => Antwort (Vereins-ID oder Name)
+     * Kader der Saison für die zweistufige Spielerauswahl: Verein => Spieler. Leer, wenn für die Saison kein Kader importiert ist
+     * (dann gilt die freie Eingabe).
+     *
+     * @return array<int, array{name: string, players: array<int, string>}> Vereins-ID => Vereinsname und Spieler (ID => Name)
+     */
+    public function squad(int $seasonId): array
+    {
+        $squad = [];
+
+        foreach ($this->db->fetchAllAssociative('SELECT s.club, c.name AS clubName, p.id, p.name FROM tl_tippspiel_squad s JOIN tl_tippspiel_player p ON p.id = s.player JOIN tl_tippspiel_club c ON c.id = s.club WHERE s.pid = ? ORDER BY c.name, p.lastname, p.firstname', [$seasonId]) as $row) {
+            $squad[(int) $row['club']]['name'] = (string) $row['clubName'];
+            $squad[(int) $row['club']]['players'][(int) $row['id']] = (string) $row['name'];
+        }
+
+        return $squad;
+    }
+
+    /**
+     * @param array<int|string, array<int|string, mixed>> $input Frage => Position => Antwort (Vereins-ID, Spieler-ID oder Name)
      *
      * @return array{saved: int, deleted: int, rejected: array<int, string>}
      */
@@ -104,6 +145,12 @@ class BonusPredictionService
     {
         $now = $this->clock->now()->getTimestamp();
         $clubs = $this->clubs($seasonId);
+        $players = [];
+
+        foreach ($this->squad($seasonId) as $club) {
+            $players += $club['players'];
+        }
+
         $saved = $deleted = 0;
         $rejected = [];
 
@@ -123,11 +170,15 @@ class BonusPredictionService
 
             for ($pos = 1; $pos <= $q['answers']; ++$pos) {
                 $value = trim((string) ($input[$id][$pos] ?? ''));
-                $row = 'club' === $q['type'] ? ['club' => (int) $value, 'player' => ''] : ['club' => 0, 'player' => mb_substr($value, 0, 255)];
+                $row = 'club' === $q['type'] ? ['club' => (int) $value, 'player' => '', 'playerId' => 0] : ['club' => 0, 'player' => mb_substr($value, 0, 255), 'playerId' => 0];
+
+                if ('player' === $q['type'] && [] !== $players && '' !== $value) {
+                    $row = $this->squadAnswer($value, $players, $q['own'][$pos] ?? null);
+                }
 
                 if ('' === $value) {
                     $answers[$pos] = null;
-                } elseif ('club' === $q['type'] && !isset($clubs[$row['club']])) {
+                } elseif (null === $row || ('club' === $q['type'] && !isset($clubs[$row['club']]))) {
                     $rejected[$id] = 'invalid';
                     continue 2;
                 } else {
@@ -148,10 +199,10 @@ class BonusPredictionService
                 if (null === $row) {
                     $deleted += null === $old ? 0 : $this->db->delete('tl_tippspiel_bonus_prediction', ['member' => $memberId, 'question' => $id, 'position' => $pos]);
                 } elseif (null === $old) {
-                    $this->db->insert('tl_tippspiel_bonus_prediction', ['tstamp' => $now, 'member' => $memberId, 'question' => $id, 'position' => $pos, 'club' => $row['club'], 'player' => $row['player'], 'submittedAt' => $now]);
+                    $this->db->insert('tl_tippspiel_bonus_prediction', ['tstamp' => $now, 'member' => $memberId, 'question' => $id, 'position' => $pos, 'club' => $row['club'], 'player' => $row['player'], 'playerId' => $row['playerId'], 'submittedAt' => $now]);
                     ++$saved;
                 } elseif (AnswerKey::ofRow($old) !== AnswerKey::ofRow($row)) {
-                    $this->db->update('tl_tippspiel_bonus_prediction', ['tstamp' => $now, 'club' => $row['club'], 'player' => $row['player'], 'submittedAt' => $now], ['member' => $memberId, 'question' => $id, 'position' => $pos]);
+                    $this->db->update('tl_tippspiel_bonus_prediction', ['tstamp' => $now, 'club' => $row['club'], 'player' => $row['player'], 'playerId' => $row['playerId'], 'submittedAt' => $now], ['member' => $memberId, 'question' => $id, 'position' => $pos]);
                     ++$saved;
                 }
             }

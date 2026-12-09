@@ -43,7 +43,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_bonus_solution'] = [
         'operations' => ['edit', 'delete'],
     ],
     'palettes' => [
-        'default' => '{solution_legend},club,player',
+        'default' => '{solution_legend},club,playerId,player',
     ],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
@@ -56,6 +56,13 @@ $GLOBALS['TL_DCA']['tl_tippspiel_bonus_solution'] = [
         'club' => [
             'inputType' => 'select',
             'foreignKey' => 'tl_tippspiel_club.name',
+            'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
+            'eval' => ['includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+        ],
+        'playerId' => [
+            'inputType' => 'select',
+            'foreignKey' => 'tl_tippspiel_player.name',
             'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
             'eval' => ['includeBlankOption' => true, 'chosen' => true, 'tl_class' => 'w50'],
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],

@@ -55,9 +55,12 @@ class BonusPointsService
         $ids = implode(',', array_map('intval', $questions)); // nur Integer
 
         $solutions = $tiers = $answers = [];
+        $solutionRows = $this->db->fetchAllAssociative("SELECT pid, club, player, playerId FROM tl_tippspiel_bonus_solution WHERE pid IN ($ids)");
+        $answerRows = $this->db->fetchAllAssociative("SELECT member, question, club, player, playerId, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question IN ($ids)");
+        $aliases = AnswerKey::aliases([...$solutionRows, ...$answerRows]);
 
-        foreach ($this->db->fetchAllAssociative("SELECT pid, club, player FROM tl_tippspiel_bonus_solution WHERE pid IN ($ids)") as $row) {
-            if (null !== $key = AnswerKey::ofRow($row)) {
+        foreach ($solutionRows as $row) {
+            if (null !== $key = AnswerKey::ofRow($row, $aliases)) {
                 $solutions[(int) $row['pid']][] = $key;
             }
         }
@@ -70,8 +73,8 @@ class BonusPointsService
             }
         }
 
-        foreach ($this->db->fetchAllAssociative("SELECT member, question, club, player, submittedAt FROM tl_tippspiel_bonus_prediction WHERE question IN ($ids)") as $row) {
-            if (null !== $key = AnswerKey::ofRow($row)) {
+        foreach ($answerRows as $row) {
+            if (null !== $key = AnswerKey::ofRow($row, $aliases)) {
                 $answers[(int) $row['question']][(int) $row['member']][] = [$key, (int) $row['submittedAt']];
             }
         }

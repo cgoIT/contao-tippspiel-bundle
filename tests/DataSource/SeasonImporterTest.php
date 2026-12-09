@@ -44,7 +44,7 @@ class SeasonImporterTest extends TestCase
             'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, name TEXT, shortName TEXT, abbreviation TEXT DEFAULT "", logoUrl TEXT, logo TEXT DEFAULT "", externalId INTEGER)',
             'CREATE TABLE tl_tippspiel_season_club (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER)',
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, halftimeHome INTEGER, halftimeAway INTEGER, finalHome INTEGER, finalAway INTEGER, externalId INTEGER, manual INTEGER DEFAULT 0, sourceResult TEXT DEFAULT \'\')',
-            'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER, scorer TEXT, scoringSide TEXT, penalty INTEGER, ownGoal INTEGER, overtime INTEGER, externalId INTEGER)',
+            'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER, scorer TEXT, scoringSide TEXT, penalty INTEGER, ownGoal INTEGER, overtime INTEGER, externalId INTEGER, scorerExternalId INTEGER DEFAULT 0)',
         ] as $sql) {
             $this->db->executeStatement($sql);
         }

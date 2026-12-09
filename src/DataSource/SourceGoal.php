@@ -27,6 +27,7 @@ final readonly class SourceGoal
         public bool $penalty,
         public bool $ownGoal,
         public bool $overtime,
+        public int $scorerId = 0,
     ) {
     }
 }

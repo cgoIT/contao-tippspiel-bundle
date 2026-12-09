@@ -80,6 +80,8 @@ $GLOBALS['TL_DCA']['tl_tippspiel_goal'] = [
         'penalty' => ['inputType' => 'checkbox', 'eval' => ['tl_class' => 'w25'], 'sql' => ['type' => 'boolean', 'default' => false]],
         'ownGoal' => ['inputType' => 'checkbox', 'eval' => ['tl_class' => 'w25'], 'sql' => ['type' => 'boolean', 'default' => false]],
         'overtime' => ['inputType' => 'checkbox', 'eval' => ['tl_class' => 'w25'], 'sql' => ['type' => 'boolean', 'default' => false]],
+        // Kennung des Torschützen bei der Datenquelle (0 = unbekannt); verknüpft das Tor mit einem Spieler
+        'scorerExternalId' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'externalId' => [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],

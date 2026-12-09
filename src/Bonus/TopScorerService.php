@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Bonus;
 
+use Cgoit\TippspielBundle\Squad\PlayerLinker;
+use Cgoit\TippspielBundle\Squad\PlayerLookup;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Clock\ClockInterface;
 
@@ -24,6 +26,8 @@ class TopScorerService
     public function __construct(
         private readonly Connection $db,
         private readonly ClockInterface $clock,
+        private readonly PlayerLookup $lookup,
+        private readonly PlayerLinker $linker,
     ) {
     }
 
@@ -83,33 +87,51 @@ class TopScorerService
             return null;
         }
 
+        $seasonId = (int) $question['pid'];
+        $this->linker->linkGoals($seasonId);
+        $this->linker->linkAnswers($seasonId);
+
         $known = [];
 
-        foreach ($this->db->fetchFirstColumn('SELECT player FROM tl_tippspiel_bonus_solution WHERE pid = ?', [$questionId]) as $name) {
-            $known[AnswerKey::player((string) $name)] = true;
+        foreach ($this->db->fetchAllAssociative('SELECT player, playerId FROM tl_tippspiel_bonus_solution WHERE pid = ?', [$questionId]) as $row) {
+            $known[AnswerKey::player((string) $row['player'])] = true;
+
+            if ((int) $row['playerId'] > 0) {
+                $known[AnswerKey::playerId((int) $row['playerId'])] = true;
+            }
         }
 
-        $kings = $this->topScorers((int) $question['pid']);
+        $kings = $this->topScorers($seasonId);
         $result = ['added' => [], 'aliases' => [], 'unmatched' => []];
 
         foreach (array_keys($kings) as $name) {
-            if (!isset($known[AnswerKey::player($name)])) {
-                $this->insert($questionId, $name);
+            $playerId = $this->playerId($seasonId, $name);
+
+            if (!isset($known[AnswerKey::player($name)]) && !($playerId > 0 && isset($known[AnswerKey::playerId($playerId)]))) {
+                $this->insert($questionId, $name, $playerId);
 
                 $known[AnswerKey::player($name)] = true;
+                $playerId > 0 && $known[AnswerKey::playerId($playerId)] = true;
                 $result['added'][] = $name;
             }
         }
 
-        foreach (array_unique(array_map('strval', $this->db->fetchFirstColumn("SELECT player FROM tl_tippspiel_bonus_prediction WHERE question = ? AND player <> ''", [$questionId]))) as $tip) {
-            if (isset($known[AnswerKey::player($tip)])) {
+        $tips = [];
+
+        foreach ($this->db->fetchAllAssociative("SELECT player, playerId FROM tl_tippspiel_bonus_prediction WHERE question = ? AND player <> ''", [$questionId]) as $row) {
+            $tips[(string) $row['player']] = (int) $row['playerId'];
+        }
+
+        foreach ($tips as $tip => $tipPlayerId) {
+            if (isset($known[AnswerKey::player($tip)]) || ($tipPlayerId > 0 && isset($known[AnswerKey::playerId($tipPlayerId)]))) {
                 continue;
             }
 
             if ($this->matchesAny($tip, array_keys($kings))) {
-                $this->insert($questionId, $tip);
+                $this->insert($questionId, $tip, $tipPlayerId);
 
                 $known[AnswerKey::player($tip)] = true;
+                $tipPlayerId > 0 && $known[AnswerKey::playerId($tipPlayerId)] = true;
                 $result['aliases'][] = $tip;
             } else {
                 $result['unmatched'][] = $tip;
@@ -148,8 +170,21 @@ class TopScorerService
         return [[] === $words ? '' : mb_substr($words[0], 0, 1), (string) $surname];
     }
 
-    private function insert(int $questionId, string $name): void
+    /**
+     * Spieler-ID des Torschützen: über die Torschützen-Kennung der Datenquelle, sonst über den Namen im Kader.
+     */
+    private function playerId(int $seasonId, string $name): int
     {
-        $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => $questionId, 'tstamp' => $this->clock->now()->getTimestamp(), 'club' => 0, 'player' => $name]);
+        $id = $this->db->fetchOne(
+            'SELECT p.id FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid JOIN tl_tippspiel_player p ON p.externalId = g.scorerExternalId WHERE f.pid = ? AND g.scorer = ? AND g.scorerExternalId > 0 LIMIT 1',
+            [$seasonId, $name],
+        );
+
+        return false !== $id ? (int) $id : $this->lookup->find($seasonId, $name);
+    }
+
+    private function insert(int $questionId, string $name, int $playerId = 0): void
+    {
+        $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => $questionId, 'tstamp' => $this->clock->now()->getTimestamp(), 'club' => 0, 'player' => $name, 'playerId' => $playerId]);
     }
 }

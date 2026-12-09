@@ -13,6 +13,8 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Tests\Bonus;
 
 use Cgoit\TippspielBundle\Bonus\TopScorerService;
+use Cgoit\TippspielBundle\Squad\PlayerLinker;
+use Cgoit\TippspielBundle\Squad\PlayerLookup;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
@@ -28,11 +30,13 @@ class TopScorerServiceTest extends TestCase
 
         foreach ([
             'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY, yearStart INTEGER)',
-            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER)',
-            'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, scorer TEXT, ownGoal INTEGER)',
+            'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, homeClub INTEGER DEFAULT 0, awayClub INTEGER DEFAULT 0)',
+            'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, scorer TEXT, ownGoal INTEGER, scoringSide TEXT DEFAULT \'home\', scorerExternalId INTEGER DEFAULT 0)',
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT)',
-            'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER, player TEXT)',
-            'CREATE TABLE tl_tippspiel_bonus_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, question INTEGER, player TEXT)',
+            'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER, player TEXT, playerId INTEGER DEFAULT 0)',
+            'CREATE TABLE tl_tippspiel_bonus_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, question INTEGER, player TEXT, playerId INTEGER DEFAULT 0)',
+            'CREATE TABLE tl_tippspiel_player (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, externalId INTEGER DEFAULT 0)',
+            'CREATE TABLE tl_tippspiel_squad (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player INTEGER)',
         ] as $sql) {
             $this->db->executeStatement($sql);
         }
@@ -56,7 +60,9 @@ class TopScorerServiceTest extends TestCase
 
     private function service(): TopScorerService
     {
-        return new TopScorerService($this->db, new MockClock('@1'));
+        $lookup = new PlayerLookup($this->db);
+
+        return new TopScorerService($this->db, new MockClock('@1'), $lookup, new PlayerLinker($this->db, $lookup));
     }
 
     public function testTopScorersIncludeTiesAndIgnoreOwnGoals(): void
@@ -76,6 +82,21 @@ class TopScorerServiceTest extends TestCase
         // zweiter Lauf ändert nichts
         $this->assertSame([[], [], ['Luis Díaz', 'Harry Brook']], array_values($this->service()->apply(1)));
         $this->assertNull($this->service()->apply(2));
+    }
+
+    public function testApplyStoresPlayerIdOfScorerAndCountsTipsWithThatId(): void
+    {
+        $this->db->insert('tl_tippspiel_player', ['id' => 9, 'name' => 'Harry Kane', 'externalId' => 55]);
+        $this->db->executeStatement("UPDATE tl_tippspiel_goal SET scorerExternalId = 55 WHERE scorer = 'H. Kane'");
+        $this->db->insert('tl_tippspiel_bonus_prediction', ['question' => 1, 'player' => 'Harry Kane', 'playerId' => 9]);
+
+        $result = $this->service()->apply(1);
+
+        $this->assertSame(9, (int) $this->db->fetchOne("SELECT playerId FROM tl_tippspiel_bonus_solution WHERE player = 'H. Kane'"));
+        $this->assertSame(0, (int) $this->db->fetchOne("SELECT playerId FROM tl_tippspiel_bonus_solution WHERE player = 'D. Undav'"));
+        // der Tipp mit Spieler-ID ist durch die Lösung gedeckt und taucht weder als Schreibweise noch als nicht zugeordnet auf
+        $this->assertNotContains('Harry Kane', $result['unmatched']);
+        $this->assertSame(1, (int) $this->db->fetchOne("SELECT COUNT(*) FROM tl_tippspiel_bonus_solution WHERE playerId = 9"));
     }
 
     public function testSuggestionsListScorersWithoutOwnGoalsAlphabetically(): void

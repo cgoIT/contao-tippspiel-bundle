@@ -17,3 +17,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['new'] = ['Antwort hinzufüge
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['edit'] = ['Bearbeiten', 'ID %s bearbeiten'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['delete'] = ['Löschen', 'ID %s löschen'];
 $GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['topScorers'] = ['Torschützenkönig ermitteln', 'Meistertreffer der Saison als Lösung eintragen und abweichend geschriebene Tipps zuordnen'];
+$GLOBALS['TL_LANG']['tl_tippspiel_bonus_solution']['playerId'] = ['Spieler', 'Eindeutige Zuordnung zu einem Spieler aus dem Kader. Hat Vorrang vor dem Namen.'];

@@ -150,6 +150,7 @@ class OpenLigaDbClient implements DataSourceInterface
                 true === ($goal['isPenalty'] ?? false),
                 true === ($goal['isOwnGoal'] ?? false),
                 true === ($goal['isOvertime'] ?? false),
+                (int) ($goal['goalGetterID'] ?? 0),
             );
 
             $previousHome = $scoreHome;

@@ -78,6 +78,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'default' => '{season_legend},title,leagueShortcut,active,yearStart,yearEnd,matchdays,fixturesPerMatchday;'
             .'{scoring_legend},scoringMode;'
             .'{bonus_legend:hide},bonusActive;'
+            .'{squad_legend:hide},squadSource;'
             .'{trend_legend:hide},trendsActive;'
             .'{prize_legend:hide},prizesActive;'
             .'{champion_legend:hide},champions;'
@@ -100,6 +101,12 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'inputType' => 'text',
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
+        // Wikipedia-Seite mit den Kadern der Saison (Titel oder Adresse); leer = kein Kader-Import
+        'squadSource' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 255, 'tl_class' => 'long'],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
         // Kennung der Liga bei der Datenquelle (zum Beispiel „bl1")

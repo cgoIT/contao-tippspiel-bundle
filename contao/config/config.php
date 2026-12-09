@@ -22,6 +22,9 @@ $GLOBALS['BE_MOD']['tippspiel'] = [
     'tippspiel_club' => [
         'tables' => ['tl_tippspiel_club'],
     ],
+    'tippspiel_player' => [
+        'tables' => ['tl_tippspiel_player'],
+    ],
 ];
 
 // Symbol der Modulgruppe in der Backend-Navigation

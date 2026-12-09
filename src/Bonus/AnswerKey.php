@@ -13,13 +13,18 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Bonus;
 
 /**
- * Vergleichsschlüssel einer Antwort: Verein über die ID, Spieler über den Namen ohne Groß-/Kleinschreibung, Leerraum und Akzente.
+ * Vergleichsschlüssel einer Bonusantwort: Vereine und Spieler mit Kennung über ihre ID, übrige Spieler über den normalisierten Namen.
  */
 final class AnswerKey
 {
     public static function club(int $clubId): string
     {
         return 'c:'.$clubId;
+    }
+
+    public static function playerId(int $playerId): string
+    {
+        return 'i:'.$playerId;
     }
 
     public static function player(string $name): string
@@ -31,14 +36,45 @@ final class AnswerKey
     }
 
     /**
-     * @param array{club?: mixed, player?: mixed} $row Datensatz mit den Feldern club (ID oder 0) und player (Name oder leer)
+     * Ordnet Namen, zu denen irgendwo eine Spieler-ID bekannt ist, dieser ID zu; so treffen sich Antworten mit und ohne ID.
+     *
+     * @param iterable<array{club?: mixed, player?: mixed, playerId?: mixed}> $rows
+     *
+     * @return array<string, string> Namensschlüssel => ID-Schlüssel
      */
-    public static function ofRow(array $row): string|null
+    public static function aliases(iterable $rows): array
+    {
+        $aliases = [];
+
+        foreach ($rows as $row) {
+            if ((int) ($row['playerId'] ?? 0) > 0 && '' !== trim((string) ($row['player'] ?? ''))) {
+                $aliases[self::player((string) $row['player'])] = self::playerId((int) $row['playerId']);
+            }
+        }
+
+        return $aliases;
+    }
+
+    /**
+     * @param array{club?: mixed, player?: mixed, playerId?: mixed} $row     Datensatz mit club (ID oder 0), playerId (ID oder 0) und player (Name oder leer)
+     * @param array<string, string>                                 $aliases siehe aliases()
+     */
+    public static function ofRow(array $row, array $aliases = []): string|null
     {
         if ((int) ($row['club'] ?? 0) > 0) {
             return self::club((int) $row['club']);
         }
 
-        return '' !== trim((string) ($row['player'] ?? '')) ? self::player((string) $row['player']) : null;
+        if ((int) ($row['playerId'] ?? 0) > 0) {
+            return self::playerId((int) $row['playerId']);
+        }
+
+        if ('' === trim((string) ($row['player'] ?? ''))) {
+            return null;
+        }
+
+        $key = self::player((string) $row['player']);
+
+        return $aliases[$key] ?? $key;
     }
 }

@@ -14,6 +14,7 @@ namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
 use Cgoit\TippspielBundle\Bonus\BonusPredictionService;
 use Cgoit\TippspielBundle\Bonus\TopScorerService;
+use Cgoit\TippspielBundle\Squad\WikipediaClient;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
 use Contao\ContentModel;
 use Contao\Date;
@@ -36,6 +37,7 @@ class TippspielBonusController extends AbstractContentElementController
         private readonly BonusPredictionService $bonus,
         private readonly PredictionService $predictions,
         private readonly TopScorerService $scorers,
+        private readonly WikipediaClient $wikipedia,
     ) {
     }
 
@@ -79,7 +81,25 @@ class TippspielBonusController extends AbstractContentElementController
         unset($question);
 
         $template->set('questions', $questions);
-        $template->set('players', $this->scorers->suggestions());
+        $squad = $this->bonus->squad($seasonId);
+        $clubOf = [];
+
+        foreach ($squad as $clubId => $club) {
+            foreach (array_keys($club['players']) as $playerId) {
+                $clubOf[$playerId] = $clubId;
+            }
+        }
+
+        $source = [] === $squad ? '' : $this->bonus->squadSource($seasonId);
+
+        if ([] !== $squad) {
+            $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/cgoittippspiel/bonus-player.js|static';
+        }
+
+        $template->set('squad', $squad);
+        $template->set('club_of', $clubOf);
+        $template->set('squad_source_url', '' === $source ? '' : $this->wikipedia->pageUrl($source));
+        $template->set('players', [] === $squad ? $this->scorers->suggestions() : []);
         $template->set('clubs', $this->bonus->clubs($seasonId));
         $template->set('changed', $flash[0] ?? null);
         $template->set('rejected', $flash[1] ?? []);

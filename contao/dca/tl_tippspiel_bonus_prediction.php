@@ -55,6 +55,12 @@ $GLOBALS['TL_DCA']['tl_tippspiel_bonus_prediction'] = [
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
         'player' => ['sql' => ['type' => 'string', 'length' => 255, 'default' => '']],
+        // Eindeutige Kennung des Spielers (0 = nur als Name erfasst, zum Beispiel Altdaten oder freie Eingabe)
+        'playerId' => [
+            'foreignKey' => 'tl_tippspiel_player.name',
+            'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+        ],
         // Zeitpunkt der letzten inhaltlichen Änderung der Antwort; maßgeblich für die Punktstaffel (5a)
         'submittedAt' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
     ],

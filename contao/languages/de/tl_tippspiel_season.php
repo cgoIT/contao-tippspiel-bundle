@@ -82,3 +82,5 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['highestModes'] = ['shared' => 'Preis
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['stakes'] = ['Einsätze', 'Einsätze der Saison ID %s'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['prizes'] = ['Gewinne je Platz', 'Gewinne je Platz der Saison ID %s'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['moneyInvalid'] = 'Bitte einen Betrag wie 12,50 eingeben.';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['squadSource'] = ['Kader-Quelle (Wikipedia)', 'Titel oder Adresse der Wikipedia-Seite mit den Kadern dieser Saison, zum Beispiel „Kader der deutschen Fußball-Bundesliga 2026/27“. Leer: kein Kader-Import für diese Saison. Die Daten stehen unter CC BY-SA 4.0, die Quelle wird im Frontend genannt.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['squad_legend'] = 'Spielerkader';

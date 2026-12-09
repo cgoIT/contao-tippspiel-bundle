@@ -24,3 +24,4 @@ $GLOBALS['TL_LANG']['tl_settings']['tippspielRankingTime'] = ['Ranglisten-Mail: 
 $GLOBALS['TL_LANG']['tl_settings']['tippspielRankingPlaces'] = ['Ranglisten-Mail: Anzahl Plätze', 'Wie viele Plätze die Ranglisten in der Mail zeigen (Standard: 10).'];
 $GLOBALS['TL_LANG']['tl_settings']['tippspielPageTipping'] = ['Seite Tippen', 'Ziel des Links in der Tipperinnerung.'];
 $GLOBALS['TL_LANG']['tl_settings']['tippspielPageRanking'] = ['Seite Rangliste', 'Ziel des Links in der Ranglisten-Mail.'];
+$GLOBALS['TL_LANG']['tl_settings']['tippspielSquadDisabled'] = ['Kader-Import abschalten', 'Schaltet den täglichen Abruf der Spielerkader (Cron) und den Befehl tippspiel:squad ab. Dann gibt es bei Spielerfragen keine Auswahlliste, sondern ein Textfeld. Nur anhaken, wenn keine Torschützenfrage angeboten wird.'];

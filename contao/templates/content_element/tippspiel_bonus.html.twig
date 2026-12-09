@@ -29,6 +29,23 @@
                                 <option value="">&ndash;</option>
                                 {% for id, name in clubs %}<option value="{{ id }}"{{ a and a.club == id ? ' selected' }}>{{ name }}</option>{% endfor %}
                             </select>
+                        {% elseif squad %}
+                            {% set own_club = a and a.playerId ? club_of[a.playerId] ?? 0 : 0 %}
+                            <div class="tippspiel-player-pick" data-club="{{ own_club }}">
+                                <select data-role="club" hidden aria-label="{{ 'tippspiel.bonus_pick_club'|trans }}"{{ off|raw }}>
+                                    <option value="">{{ 'tippspiel.bonus_pick_club'|trans }}</option>
+                                    {% for cid, club in squad %}<option value="{{ cid }}"{{ own_club == cid ? ' selected' }}>{{ club.name }}</option>{% endfor %}
+                                </select>
+                                <select data-role="player" name="bonus[{{ q.id }}][{{ pos }}]" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}"{{ off|raw }}>
+                                    <option value="">{{ 'tippspiel.bonus_pick_player'|trans }}</option>
+                                    {% if a and not a.playerId and a.player %}<option value="{{ a.player }}" selected>{{ a.player }}</option>{% endif %}
+                                    {% for cid, club in squad %}
+                                        <optgroup label="{{ club.name }}" data-club="{{ cid }}">
+                                            {% for pid, pname in club.players %}<option value="{{ pid }}"{{ a and a.playerId == pid ? ' selected' }}>{{ pname }}</option>{% endfor %}
+                                        </optgroup>
+                                    {% endfor %}
+                                </select>
+                            </div>
                         {% else %}
                             <input type="text" maxlength="255" list="tippspiel-players" autocomplete="off" name="bonus[{{ q.id }}][{{ pos }}]" value="{{ a.player ?? '' }}" aria-label="{{ 'tippspiel.bonus_answer_n'|trans([pos]) }}"{{ off|raw }}>
                         {% endif %}
@@ -36,6 +53,7 @@
                     {% endfor %}
                 </fieldset>
             {% endfor %}
+            {% if squad and squad_source_url %}<p class="tippspiel-bonus__source"><small>{{ 'tippspiel.bonus_squad_source'|trans(['<a href="' ~ squad_source_url ~ '" rel="noopener">Wikipedia</a>'])|raw }}</small></p>{% endif %}
             <datalist id="tippspiel-players">{% for p in players %}<option value="{{ p }}">{% endfor %}</datalist>
             <p class="tippspiel-bonus__note">{{ 'tippspiel.bonus_change_note'|trans }}</p>
             <button type="submit">{{ 'tippspiel.submit'|trans }}</button>

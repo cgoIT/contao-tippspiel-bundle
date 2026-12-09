@@ -251,10 +251,11 @@ class SeasonImporter
                 'ownGoal' => (int) $goal->ownGoal,
                 'overtime' => (int) $goal->overtime,
                 'externalId' => $goal->id,
+                'scorerExternalId' => $goal->scorerId,
             ];
         }
 
-        $columns = 'minute, scoreHome, scoreAway, scorer, scoringSide, penalty, ownGoal, overtime, externalId';
+        $columns = 'minute, scoreHome, scoreAway, scorer, scoringSide, penalty, ownGoal, overtime, externalId, scorerExternalId';
         $current = $this->connection->fetchAllAssociative(\sprintf('SELECT %s FROM tl_tippspiel_goal WHERE pid = ? ORDER BY externalId', $columns), [$fixtureId]);
 
         usort($desired, static fn (array $a, array $b): int => $a['externalId'] <=> $b['externalId']);
