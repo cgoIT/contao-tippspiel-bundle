@@ -43,14 +43,14 @@ final class FixtureCorrectionListenerTest extends TestCase
         $this->assertSame([1, 'admin', '1:0 (HZ 1:0), finished'], [$values['manual'], $values['manualBy'], $values['manualPrevious']]);
         $this->assertSame(1_788_264_000, $values['manualAt']);
 
-        $this->expectExceptionMessage('ERR.tippspielCorrectionReason');
+        $this->expectExceptionMessageIsOrContains('ERR.tippspielCorrectionReason');
 
         $this->listener()->apply(['finalHome' => '3'], $this->fixture, 'admin', true);
     }
 
     public function testOnlyAdminsMayCorrect(): void
     {
-        $this->expectExceptionMessage('ERR.tippspielCorrectionAdminOnly');
+        $this->expectExceptionMessageIsOrContains('ERR.tippspielCorrectionAdminOnly');
 
         $this->listener()->apply(['finalHome' => '3', 'manualReason' => 'x'], $this->fixture, 'editor', false);
     }
