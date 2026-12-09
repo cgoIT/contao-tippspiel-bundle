@@ -140,7 +140,7 @@ class TippspielPredictionsController extends AbstractContentElementController
             if (null !== $result) {
                 $score = null === $f['tipHome'] ? null : $this->calculator->calculate($result, new Scoreline((int) $f['tipHome'], (int) $f['tipAway']), $rules);
 
-                $f['points'] = null === $score ? 0 : $score->points;
+                $f['points'] = $score->points ?? 0;
                 $f['exact'] = PredictionAccuracy::Exact === $score?->accuracy;
             }
         }

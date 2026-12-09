@@ -15,7 +15,7 @@ namespace Cgoit\TippspielBundle\Tests\Bonus;
 use Cgoit\TippspielBundle\Bonus\AnswerKey;
 use PHPUnit\Framework\TestCase;
 
-class AnswerKeyTest extends TestCase
+final class AnswerKeyTest extends TestCase
 {
     public function testPlayerIdHasPriorityAndNamesFollowAliases(): void
     {

@@ -37,7 +37,7 @@ class LeagueService
      */
     public function ratedMatchdays(int $seasonId): array
     {
-        return array_map('intval', $this->db->fetchFirstColumn("SELECT DISTINCT matchday FROM tl_tippspiel_fixture WHERE pid = ? AND status IN ('finished', 'live') ORDER BY matchday", [$seasonId]));
+        return array_map(intval(...), $this->db->fetchFirstColumn("SELECT DISTINCT matchday FROM tl_tippspiel_fixture WHERE pid = ? AND status IN ('finished', 'live') ORDER BY matchday", [$seasonId]));
     }
 
     /**
@@ -50,7 +50,7 @@ class LeagueService
     public function table(array $season, int $upTo): array
     {
         $seasonId = (int) $season['id'];
-        $clubs = array_map('intval', $this->db->fetchFirstColumn('SELECT club FROM tl_tippspiel_season_club WHERE pid = ?', [$seasonId]));
+        $clubs = array_map(intval(...), $this->db->fetchFirstColumn('SELECT club FROM tl_tippspiel_season_club WHERE pid = ?', [$seasonId]));
 
         $names = $this->db->fetchAllKeyValue('SELECT id, name FROM tl_tippspiel_club');
         $logos = $this->db->fetchAllAssociativeIndexed("SELECT id, COALESCE(NULLIF(abbreviation, ''), shortName) AS abbr, COALESCE(NULLIF(displayName, ''), shortName) AS shortName, logo FROM tl_tippspiel_club");
@@ -63,6 +63,7 @@ class LeagueService
             if ('finished' === $f['status'] && null !== $f['finalHome'] && null !== $f['finalAway']) {
                 $results[] = [(int) $f['homeClub'], (int) $f['awayClub'], new Scoreline((int) $f['finalHome'], (int) $f['finalAway'])];
                 $diff = (int) $f['finalHome'] <=> (int) $f['finalAway'];
+
                 $form[(int) $f['homeClub']][] = 1 === $diff ? 'W' : (0 === $diff ? 'D' : 'L');
                 $form[(int) $f['awayClub']][] = 1 === $diff ? 'L' : (0 === $diff ? 'D' : 'W');
             } elseif ('live' === $f['status']) {
@@ -83,7 +84,7 @@ class LeagueService
             $rows[] = [
                 'club' => $row->clubId,
                 'name' => $names[$row->clubId] ?? '#'.$row->clubId,
-                'shortName' => ($logos[$row->clubId]['shortName'] ?? '') ?: ($names[$row->clubId] ?? ''),
+                'shortName' => $logos[$row->clubId]['shortName'] ?? '' ?: ($names[$row->clubId] ?? ''),
                 'logo' => $logos[$row->clubId]['logo'] ?? '',
                 'place' => $row->place,
                 'played' => $row->played,

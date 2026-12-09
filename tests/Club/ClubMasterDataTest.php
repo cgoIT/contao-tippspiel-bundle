@@ -20,7 +20,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
-class ClubMasterDataTest extends TestCase
+final class ClubMasterDataTest extends TestCase
 {
     private string $dir;
 
@@ -31,7 +31,7 @@ class ClubMasterDataTest extends TestCase
 
     protected function tearDown(): void
     {
-        (new Filesystem())->remove($this->dir);
+        new Filesystem()->remove($this->dir);
     }
 
     public function testFillsEmptyAbbreviationKeepsManualOneAndStoresLogoLocally(): void
@@ -46,7 +46,7 @@ class ClubMasterDataTest extends TestCase
             ? new MockResponse('<svg><script>alert(1)</script></svg>', ['response_headers' => ['content-type' => 'image/svg+xml']])
             : new MockResponse('<svg xmlns="http://www.w3.org/2000/svg"/>', ['response_headers' => ['content-type' => 'image/svg+xml; charset=utf-8']]));
 
-        $result = (new ClubMasterData($db, $http, new NullLogger(), $this->dir))->complete();
+        $result = new ClubMasterData($db, $http, new NullLogger(), $this->dir)->complete();
 
         $this->assertSame(['abbreviations' => 1, 'logos' => 2], $result);
         $this->assertSame('FCB', $db->fetchOne('SELECT abbreviation FROM tl_tippspiel_club WHERE id = 1'));

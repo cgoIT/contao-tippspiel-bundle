@@ -53,7 +53,7 @@ class DashboardController extends AbstractBackendController
 
         $t = fn (string $key): string => $this->translator->trans('tippspiel_dashboard.'.$key, [], 'contao_tippspiel_dashboard');
         $backend = fn (array $params): string => $this->router->generate('contao_backend', $params);
-        $card = fn (string $key, string $icon, string $url, string $confirm = '', string $module = 'tippspiel_season'): array => ['module' => $module, 'label' => $t($key), 'desc' => $t($key.'_desc'), 'icon' => $icon, 'url' => $url, 'confirm' => '' === $confirm ? '' : $t($confirm)];
+        $card = static fn (string $key, string $icon, string $url, string $confirm = '', string $module = 'tippspiel_season'): array => ['module' => $module, 'label' => $t($key), 'desc' => $t($key.'_desc'), 'icon' => $icon, 'url' => $url, 'confirm' => '' === $confirm ? '' : $t($confirm)];
         $rt = $this->csrfTokenManager->getToken($this->csrfTokenName)->getValue();
 
         $sections = [];
@@ -62,32 +62,50 @@ class DashboardController extends AbstractBackendController
             $s = static fn (string $table): array => ['do' => 'tippspiel_season', 'table' => $table, 'id' => $selected];
             $action = fn (string $route): string => $this->router->generate($route, ['id' => $selected, 'rt' => $rt]);
 
-            $sections[] = ['title' => $t('group_play'), 'items' => [
-                $card('fixtures', 'children.svg', $backend($s('tl_tippspiel_fixture'))),
-                $card('import', 'sync.svg', $action('cgoit_tippspiel_import_season'), 'import_confirm'),
-            ]];
-            $sections[] = ['title' => $t('group_mail'), 'items' => [
-                $card('ranking_mail', 'resend.svg', $action('cgoit_tippspiel_send_ranking_mail'), 'ranking_mail_confirm'),
-                $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing']), '', 'tippspiel_mailing'),
-            ]];
-            $sections[] = ['title' => $t('group_bonus'), 'items' => [
-                $card('bonus', 'featured.svg', $backend($s('tl_tippspiel_bonus_question'))),
-                $card('stakes', 'chart.svg', $backend($s('tl_tippspiel_stake'))),
-                $card('prizes', 'tablewizard.svg', $backend($s('tl_tippspiel_prize'))),
-            ]];
-            $sections[] = ['title' => $t('group_setup'), 'items' => [
-                $card('clubs', 'group.svg', $backend($s('tl_tippspiel_season_club'))),
-                $card('squad', 'member.svg', $backend($s('tl_tippspiel_squad'))),
-                $card('adjustments', 'edit.svg', $backend($s('tl_tippspiel_adjustment'))),
-                $card('edit', 'header.svg', $backend(['do' => 'tippspiel_season', 'act' => 'edit', 'id' => $selected])),
-            ]];
+            $sections[] = [
+                'title' => $t('group_play'),
+                'items' => [
+                    $card('fixtures', 'children.svg', $backend($s('tl_tippspiel_fixture'))),
+                    $card('import', 'sync.svg', $action('cgoit_tippspiel_import_season'), 'import_confirm'),
+                ],
+            ];
+
+            $sections[] = [
+                'title' => $t('group_mail'),
+                'items' => [
+                    $card('ranking_mail', 'resend.svg', $action('cgoit_tippspiel_send_ranking_mail'), 'ranking_mail_confirm'),
+                    $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing']), '', 'tippspiel_mailing'),
+                ],
+            ];
+
+            $sections[] = [
+                'title' => $t('group_bonus'),
+                'items' => [
+                    $card('bonus', 'featured.svg', $backend($s('tl_tippspiel_bonus_question'))),
+                    $card('stakes', 'chart.svg', $backend($s('tl_tippspiel_stake'))),
+                    $card('prizes', 'tablewizard.svg', $backend($s('tl_tippspiel_prize'))),
+                ],
+            ];
+
+            $sections[] = [
+                'title' => $t('group_setup'),
+                'items' => [
+                    $card('clubs', 'group.svg', $backend($s('tl_tippspiel_season_club'))),
+                    $card('squad', 'member.svg', $backend($s('tl_tippspiel_squad'))),
+                    $card('adjustments', 'edit.svg', $backend($s('tl_tippspiel_adjustment'))),
+                    $card('edit', 'header.svg', $backend(['do' => 'tippspiel_season', 'act' => 'edit', 'id' => $selected])),
+                ],
+            ];
         }
 
-        $sections[] = ['title' => $t('master'), 'items' => [
-            $card('all_seasons', 'folderC.svg', $backend(['do' => 'tippspiel_season'])),
-            $card('all_clubs', 'group.svg', $backend(['do' => 'tippspiel_club']), '', 'tippspiel_club'),
-            $card('all_players', 'member.svg', $backend(['do' => 'tippspiel_player']), '', 'tippspiel_player'),
-        ]];
+        $sections[] = [
+            'title' => $t('master'),
+            'items' => [
+                $card('all_seasons', 'folderC.svg', $backend(['do' => 'tippspiel_season'])),
+                $card('all_clubs', 'group.svg', $backend(['do' => 'tippspiel_club']), '', 'tippspiel_club'),
+                $card('all_players', 'member.svg', $backend(['do' => 'tippspiel_player']), '', 'tippspiel_player'),
+            ],
+        ];
 
         // Nur Karten zeigen, für deren Modul der Benutzer ein Recht hat; leere Gruppen entfallen
         foreach ($sections as $i => $section) {
@@ -101,10 +119,14 @@ class DashboardController extends AbstractBackendController
         $when = static fn (mixed $ts): string => (int) $ts > 0 ? date('d.m.Y H:i', (int) $ts) : '–';
 
         if ($selected > 0) {
-            $hints[] = ['label' => $t('hint_scorers'), 'url' => $backend(['do' => 'tippspiel_player', 'unlinked' => 1]), 'count' => (int) $this->db->fetchOne(
-                'SELECT COUNT(DISTINCT g.scorerExternalId) FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid LEFT JOIN tl_tippspiel_player_source s ON s.externalId = g.scorerExternalId WHERE f.pid = ? AND g.ownGoal = 0 AND g.scorerExternalId > 0 AND s.id IS NULL',
-                [$selected],
-            )];
+            $hints[] = [
+                'label' => $t('hint_scorers'),
+                'url' => $backend(['do' => 'tippspiel_player', 'unlinked' => 1]),
+                'count' => (int) $this->db->fetchOne(
+                    'SELECT COUNT(DISTINCT g.scorerExternalId) FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid LEFT JOIN tl_tippspiel_player_source s ON s.externalId = g.scorerExternalId WHERE f.pid = ? AND g.ownGoal = 0 AND g.scorerExternalId > 0 AND s.id IS NULL',
+                    [$selected],
+                ),
+            ];
         }
 
         $hints[] = ['label' => $t('hint_clubs'), 'url' => $backend(['do' => 'tippspiel_club']), 'count' => (int) $this->db->fetchOne("SELECT COUNT(*) FROM tl_tippspiel_club WHERE abbreviation = ''")];

@@ -142,7 +142,7 @@ class SeasonImporter
      */
     private function assignClubs(int $seasonId, array $clubIds, ImportReport $report): void
     {
-        $assigned = array_map('intval', $this->connection->fetchFirstColumn('SELECT club FROM tl_tippspiel_season_club WHERE pid = ?', [$seasonId]));
+        $assigned = array_map(intval(...), $this->connection->fetchFirstColumn('SELECT club FROM tl_tippspiel_season_club WHERE pid = ?', [$seasonId]));
 
         foreach (array_diff($clubIds, $assigned) as $clubId) {
             $this->connection->insert('tl_tippspiel_season_club', ['pid' => $seasonId, 'tstamp' => $this->clock->now()->getTimestamp(), 'club' => $clubId]);

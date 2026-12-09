@@ -17,7 +17,7 @@ use Cgoit\TippspielBundle\Scoring\MatchdayBonusRules;
 use Cgoit\TippspielBundle\Scoring\PredictionAccuracy;
 use PHPUnit\Framework\TestCase;
 
-class MatchdayBonusCalculatorTest extends TestCase
+final class MatchdayBonusCalculatorTest extends TestCase
 {
     /**
      * @return list<PredictionAccuracy>
@@ -32,33 +32,33 @@ class MatchdayBonusCalculatorTest extends TestCase
 
     public function testEightHitsGiveNoBonus(): void
     {
-        $this->assertSame(0, (new MatchdayBonusCalculator())->bonus($this->accuracies(8, 1), new MatchdayBonusRules()));
+        $this->assertSame(0, new MatchdayBonusCalculator()->bonus($this->accuracies(8, 1), new MatchdayBonusRules()));
     }
 
     public function testNineHitsGiveBonus(): void
     {
-        $this->assertSame(10, (new MatchdayBonusCalculator())->bonus($this->accuracies(9, 0), new MatchdayBonusRules()));
+        $this->assertSame(10, new MatchdayBonusCalculator()->bonus($this->accuracies(9, 0), new MatchdayBonusRules()));
     }
 
     public function testNineTipsWithEightHitsGiveNoBonus(): void
     {
-        $this->assertSame(0, (new MatchdayBonusCalculator())->bonus($this->accuracies(8, 1), new MatchdayBonusRules()));
+        $this->assertSame(0, new MatchdayBonusCalculator()->bonus($this->accuracies(8, 1), new MatchdayBonusRules()));
     }
 
     public function testMoreGamesPerMatchdayNeedOnlyTheRequiredHits(): void
     {
-        $this->assertSame(10, (new MatchdayBonusCalculator())->bonus($this->accuracies(9, 1), new MatchdayBonusRules()));
+        $this->assertSame(10, new MatchdayBonusCalculator()->bonus($this->accuracies(9, 1), new MatchdayBonusRules()));
     }
 
     public function testMinimumAccuracyIsRespected(): void
     {
         $rules = new MatchdayBonusRules(minimumAccuracy: PredictionAccuracy::Difference);
 
-        $this->assertSame(0, (new MatchdayBonusCalculator())->bonus($this->accuracies(9, 0), $rules));
+        $this->assertSame(0, new MatchdayBonusCalculator()->bonus($this->accuracies(9, 0), $rules));
     }
 
     public function testZeroRequiredHitsDisablesTheBonus(): void
     {
-        $this->assertSame(0, (new MatchdayBonusCalculator())->bonus($this->accuracies(9, 0), new MatchdayBonusRules(requiredHits: 0)));
+        $this->assertSame(0, new MatchdayBonusCalculator()->bonus($this->accuracies(9, 0), new MatchdayBonusRules(requiredHits: 0)));
     }
 }

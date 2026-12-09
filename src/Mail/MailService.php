@@ -204,8 +204,8 @@ class MailService
 
         if (!$settings->rankingImmediate) {
             $lastKickoff = (int) $this->db->fetchOne('SELECT MAX(kickoff) FROM tl_tippspiel_fixture WHERE pid = ? AND matchday = ?', [$season['id'], $matchday]);
-            [$hour, $minute] = array_map('intval', explode(':', $settings->rankingTime));
-            $due = (new \DateTimeImmutable('@'.$lastKickoff))->setTimezone($now->getTimezone())->modify('tomorrow')->setTime($hour, $minute);
+            [$hour, $minute] = array_map(intval(...), explode(':', $settings->rankingTime));
+            $due = new \DateTimeImmutable('@'.$lastKickoff)->setTimezone($now->getTimezone())->modify('tomorrow')->setTime($hour, $minute);
 
             if ($now < $due) {
                 return 0;

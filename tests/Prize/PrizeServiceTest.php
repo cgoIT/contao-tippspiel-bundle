@@ -21,7 +21,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class PrizeServiceTest extends TestCase
+final class PrizeServiceTest extends TestCase
 {
     private Connection $db;
 
@@ -106,9 +106,9 @@ class PrizeServiceTest extends TestCase
         // Spieltagspreis 5 € je Spieltag (2 Spieltage = 10 €), höchster Spieltag 5 €: für die Plätze bleiben 45 €
         $data = $this->service()->distribution(['prizeMatchdayWin' => '5', 'prizeHighest' => '5'] + $this->season, 7);
 
-        $this->assertSame(45.0, $data['rankPot']);
+        $this->assertEqualsWithDelta(45.0, $data['rankPot'], PHP_FLOAT_EPSILON);
         $this->assertSame([['anna', 1, 5.0], ['bernd', 1, 5.0]], array_map(static fn (array $w): array => [$w['name'], $w['count'], $w['amount']], $data['matchdayWins']));
-        $this->assertSame(5.0, array_sum(array_column($data['highest'], 'amount')));
+        $this->assertEqualsWithDelta(5.0, array_sum(array_column($data['highest'], 'amount')), PHP_FLOAT_EPSILON);
     }
 
     public function testImplausibleConfigurationGivesErrorsNotAmounts(): void

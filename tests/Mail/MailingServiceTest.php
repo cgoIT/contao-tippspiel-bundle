@@ -20,7 +20,7 @@ use Symfony\Component\Clock\MockClock;
 use Terminal42\NotificationCenterBundle\NotificationCenter;
 use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
-class MailingServiceTest extends TestCase
+final class MailingServiceTest extends TestCase
 {
     private Connection $db;
 
@@ -40,7 +40,7 @@ class MailingServiceTest extends TestCase
 
     public function testSkipsAndLogsMembersWithoutMailOrDeactivated(): void
     {
-        $list = (new MailingService($this->db, $this->createMock(NotificationCenter::class), new MockClock()))->recipients('active');
+        $list = new MailingService($this->db, $this->createStub(NotificationCenter::class), new MockClock())->recipients('active');
 
         $this->assertSame(['a', 'e'], array_column($list['recipients'], 'username'));
         $this->assertSame(['b: keine E-Mail-Adresse', 'c: Konto deaktiviert', 'd: wartet auf Freischaltung'], $list['skipped']);
@@ -74,8 +74,8 @@ class MailingServiceTest extends TestCase
 
         $row = $this->db->fetchAssociative('SELECT * FROM tl_tippspiel_mailing WHERE id = 1');
         $this->assertSame('admin', $row['sentBy']);
-        $this->assertStringContainsString('e: smtp', $row['report']);
-        $this->assertStringContainsString('b: keine E-Mail-Adresse', $row['report']);
+        $this->assertStringContainsString('e: smtp', (string) $row['report']);
+        $this->assertStringContainsString('b: keine E-Mail-Adresse', (string) $row['report']);
 
         $this->assertSame(['sent' => 0, 'failed' => 0], $service->send(1, 5, 'Tippspiel', 'admin'), 'zweiter Versand wird verweigert');
     }
@@ -86,16 +86,20 @@ class MailingServiceTest extends TestCase
         $this->db->update('tl_member', ['firstname' => 'A<b>'], ['username' => 'a']);
 
         $bodies = [];
+
         $notifications = $this->createMock(NotificationCenter::class);
-        $notifications->method('sendNotification')->willReturnCallback(
-            function (int $id, array $t) use (&$bodies): ReceiptCollection {
-                $bodies[$t['member_username']] = $t['mailing_body'];
+        $notifications
+            ->method('sendNotification')
+            ->willReturnCallback(
+                function (int $id, array $t) use (&$bodies): ReceiptCollection {
+                    $bodies[$t['member_username']] = $t['mailing_body'];
 
-                return $this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]);
-            },
-        );
+                    return $this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]);
+                },
+            )
+        ;
 
-        (new MailingService($this->db, $notifications, new MockClock('2026-09-01 10:00', 'UTC')))->send(1, 5, 'Tippspiel', 'admin');
+        new MailingService($this->db, $notifications, new MockClock('2026-09-01 10:00', 'UTC'))->send(1, 5, 'Tippspiel', 'admin');
 
         $this->assertSame('<p>Hallo <strong>A&lt;b&gt;</strong></p>', $bodies['a']);
     }

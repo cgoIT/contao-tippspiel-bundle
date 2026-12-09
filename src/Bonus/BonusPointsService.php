@@ -52,7 +52,7 @@ class BonusPointsService
             return [];
         }
 
-        $ids = implode(',', array_map('intval', $questions)); // nur Integer
+        $ids = implode(',', array_map(intval(...), $questions)); // nur Integer
 
         $solutions = $tiers = $answers = [];
         $solutionRows = $this->db->fetchAllAssociative("SELECT pid, club, player, playerId FROM tl_tippspiel_bonus_solution WHERE pid IN ($ids)");

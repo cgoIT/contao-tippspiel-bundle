@@ -65,7 +65,7 @@ class MailingService
     private function body(string $message, array $replace): string
     {
         if (1 === preg_match('/<[a-z][^>]*>/i', $message)) {
-            return strtr($message, array_map(static fn (string $v): string => htmlspecialchars($v), $replace));
+            return strtr($message, array_map(htmlspecialchars(...), $replace));
         }
 
         return nl2br(htmlspecialchars(strtr($message, $replace)));

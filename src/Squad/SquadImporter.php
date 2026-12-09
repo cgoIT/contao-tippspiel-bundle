@@ -22,8 +22,10 @@ use Symfony\Component\Clock\ClockInterface;
  */
 class SquadImporter
 {
-    /** Weniger Spieler gelten als fehlerhafte Seite; der bestehende Kader bleibt dann unverändert. */
-    private const MINIMUM_PLAYERS = 100;
+    /**
+     * Weniger Spieler gelten als fehlerhafte Seite; der bestehende Kader bleibt dann unverändert.
+     */
+    private const int MINIMUM_PLAYERS = 100;
 
     public function __construct(
         private readonly Connection $db,
@@ -62,9 +64,9 @@ class SquadImporter
     }
 
     /**
-     * @throws \RuntimeException
-     *
      * @return array{players: int, created: int, clubs: int, unmatched: list<string>, answers: int, goals: int}
+     *
+     * @throws \RuntimeException
      */
     public function import(int $seasonId): array
     {
@@ -76,7 +78,7 @@ class SquadImporter
 
         $squads = $this->parser->parse($this->client->wikitext($source));
 
-        if (array_sum(array_map('count', $squads)) < self::MINIMUM_PLAYERS) {
+        if (array_sum(array_map(count(...), $squads)) < self::MINIMUM_PLAYERS) {
             throw new \RuntimeException('Die Seite enthält zu wenige Spieler; der Kader bleibt unverändert.');
         }
 
@@ -101,15 +103,18 @@ class SquadImporter
             }
         }
 
-        $this->db->transactional(function () use ($seasonId, $rows): void {
-            $this->db->delete('tl_tippspiel_squad', ['pid' => $seasonId]);
+        $this->db->transactional(
+            function () use ($seasonId, $rows): void {
+                $this->db->delete('tl_tippspiel_squad', ['pid' => $seasonId]);
 
-            foreach ($rows as $row) {
-                $this->db->insert('tl_tippspiel_squad', $row);
-            }
-        });
+                foreach ($rows as $row) {
+                    $this->db->insert('tl_tippspiel_squad', $row);
+                }
+            },
+        );
 
         $this->refreshClubs();
+
         $this->db->update('tl_tippspiel_season', ['lastSquadAt' => $now], ['id' => $seasonId]);
 
         return [
@@ -142,7 +147,7 @@ class SquadImporter
             return [(int) $id, false];
         }
 
-        $this->db->insert('tl_tippspiel_player', ['tstamp' => $now, 'firstname' => $player->firstname, 'lastname' => $player->lastname, 'name' => $player->name(), 'birthdate' => '' === $player->birthdate ? null : (new \DateTimeImmutable($player->birthdate.' 12:00:00', new \DateTimeZone('UTC')))->getTimestamp(), 'identity' => $identity]);
+        $this->db->insert('tl_tippspiel_player', ['tstamp' => $now, 'firstname' => $player->firstname, 'lastname' => $player->lastname, 'name' => $player->name(), 'birthdate' => '' === $player->birthdate ? null : new \DateTimeImmutable($player->birthdate.' 12:00:00', new \DateTimeZone('UTC'))->getTimestamp(), 'identity' => $identity]);
 
         return [(int) $this->db->lastInsertId(), true];
     }

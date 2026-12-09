@@ -90,7 +90,7 @@ final class PointsRegressionTest extends TestCase
         $diffs = [];
 
         foreach ($expected as $matchday => $places) {
-            $rows = (new RankingBuilder())->build(array_map(
+            $rows = new RankingBuilder()->build(array_map(
                 static fn (int $member): RankingStats => $stats[$matchday][$member] ?? new RankingStats($member),
                 array_keys($places),
             ));
@@ -130,10 +130,10 @@ final class PointsRegressionTest extends TestCase
 
         foreach ($expected as $matchday => $places) {
             $upTo = array_filter($stats, static fn (int $day): bool => $day <= $matchday, ARRAY_FILTER_USE_KEY);
-            $total = (new RankingAggregator())->sum(array_map('array_values', $upTo), $questions[$matchday] ?? []);
+            $total = new RankingAggregator()->sum(array_map(array_values(...), $upTo), $questions[$matchday] ?? []);
 
             // Nur Mitglieder, die auch die Referenzrangliste führt; das Altsystem blendet einzelne Mitglieder in einzelnen Saisons aus
-            $rows = (new RankingBuilder())->build(array_values(array_filter($total, static fn (RankingStats $s): bool => $s->tips > 0 && isset($places[$s->memberId]))));
+            $rows = new RankingBuilder()->build(array_values(array_filter($total, static fn (RankingStats $s): bool => $s->tips > 0 && isset($places[$s->memberId]))));
 
             foreach ($rows as $row) {
                 if (($places[$row->stats->memberId] ?? 0) !== $row->place) {
@@ -172,13 +172,13 @@ final class PointsRegressionTest extends TestCase
 
             foreach ($results as $matchday => $day) {
                 $played = array_merge($played, $day);
-                $table = (new LeagueTable())->build(array_keys($clubs), $played, []);
+                $table = new LeagueTable()->build(array_keys($clubs), $played, []);
 
                 foreach ($table as $row) {
                     foreach ($rows as $exp) {
                         if ($exp['season'] === $season && (int) $exp['matchday'] === $matchday && (int) $exp['team'] === $row->clubId) {
                             $actual = [$row->place, $row->played, $row->won, $row->drawn, $row->lost, $row->goalsFor, $row->goalsAgainst, $row->points];
-                            $expected = array_map('intval', [$exp['place'], $exp['played'], $exp['won'], $exp['drawn'], $exp['lost'], $exp['goalsFor'], $exp['goalsAgainst'], $exp['points']]);
+                            $expected = array_map(intval(...), [$exp['place'], $exp['played'], $exp['won'], $exp['drawn'], $exp['lost'], $exp['goalsFor'], $exp['goalsAgainst'], $exp['points']]);
 
                             if ($actual !== $expected) {
                                 $diffs[] = \sprintf('%s/%d/Verein %d: erwartet %s, berechnet %s', $season, $matchday, $row->clubId, implode(',', $expected), implode(',', $actual));

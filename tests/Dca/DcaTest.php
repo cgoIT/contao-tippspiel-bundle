@@ -17,9 +17,9 @@ use Cgoit\TippspielBundle\Scoring\ScoringRules;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class DcaTest extends TestCase
+final class DcaTest extends TestCase
 {
-    private const TABLES = ['club', 'season', 'season_club', 'fixture', 'goal', 'prediction'];
+    private const array TABLES = ['club', 'season', 'season_club', 'fixture', 'goal', 'prediction'];
 
     /**
      * @return iterable<string, array{0: string}>

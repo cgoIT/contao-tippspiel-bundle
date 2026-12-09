@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 /*
  * This file is part of cgoit\contao-tippspiel-bundle for Contao Open Source CMS.
  *

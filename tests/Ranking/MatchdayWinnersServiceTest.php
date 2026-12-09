@@ -17,7 +17,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class MatchdayWinnersServiceTest extends TestCase
+final class MatchdayWinnersServiceTest extends TestCase
 {
     private Connection $db;
 
@@ -55,7 +55,7 @@ class MatchdayWinnersServiceTest extends TestCase
 
     public function testWinnersPerCompletedMatchdayWithSharedWins(): void
     {
-        $data = (new MatchdayWinnersService($this->db))->build($this->season);
+        $data = new MatchdayWinnersService($this->db)->build($this->season);
 
         $this->assertSame([1, 2], array_column($data['matchdays'], 'matchday'));
         $this->assertSame(['anna'], array_column($data['matchdays'][0]['winners'], 'name'));
@@ -65,7 +65,7 @@ class MatchdayWinnersServiceTest extends TestCase
 
     public function testHighestMatchdayWinListsAllTiedEntries(): void
     {
-        $highest = (new MatchdayWinnersService($this->db))->build($this->season)['highest'];
+        $highest = new MatchdayWinnersService($this->db)->build($this->season)['highest'];
 
         $this->assertSame(12, $highest['points']);
         $this->assertSame([[1, 'anna'], [2, 'anna'], [2, 'bernd']], array_map(static fn (array $e): array => [$e['matchday'], $e['name']], $highest['entries']));
@@ -73,9 +73,9 @@ class MatchdayWinnersServiceTest extends TestCase
 
     public function testLatestIsTheLastCompletedMatchday(): void
     {
-        $latest = (new MatchdayWinnersService($this->db))->latest($this->season);
+        $latest = new MatchdayWinnersService($this->db)->latest($this->season);
 
         $this->assertSame([2, 12], [$latest['matchday'] ?? null, $latest['points'] ?? null]);
-        $this->assertNull((new MatchdayWinnersService($this->db))->latest(['id' => 99] + $this->season));
+        $this->assertNull(new MatchdayWinnersService($this->db)->latest(['id' => 99] + $this->season));
     }
 }

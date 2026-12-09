@@ -26,7 +26,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\Clock\MockClock;
 
-class SeasonImporterTest extends TestCase
+final class SeasonImporterTest extends TestCase
 {
     private Connection $db;
 
@@ -66,7 +66,7 @@ class SeasonImporterTest extends TestCase
     {
         $source = $this->source;
 
-        $dataSource = new class($source) implements DataSourceInterface {
+        $dataSource = new readonly class($source) implements DataSourceInterface {
             /**
              * @param list<SourceFixture> $fixtures
              */

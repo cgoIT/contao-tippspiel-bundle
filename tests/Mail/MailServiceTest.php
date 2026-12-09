@@ -23,15 +23,13 @@ use Symfony\Component\Clock\MockClock;
 use Terminal42\NotificationCenterBundle\NotificationCenter;
 use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
-class MailServiceTest extends TestCase
+final class MailServiceTest extends TestCase
 {
     private Connection $db;
 
-    private int $kickoff;
-
     protected function setUp(): void
     {
-        $this->kickoff = (int) (new \DateTimeImmutable('2026-09-12 15:30', new \DateTimeZone('UTC')))->getTimestamp();
+        $kickoff = new \DateTimeImmutable('2026-09-12 15:30', new \DateTimeZone('UTC'))->getTimestamp();
 
         $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         $this->db->executeStatement('CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, firstname TEXT, email TEXT, disable TEXT, tippspielPending TEXT, tippspielMailReminder TEXT, tippspielMailRanking TEXT)');
@@ -46,7 +44,7 @@ class MailServiceTest extends TestCase
         $this->db->insert('tl_tippspiel_season', ['id' => 1, 'leagueShortcut' => 'bl1', 'yearStart' => 2026, 'active' => 1, 'closingLeadMinutes' => 5]);
         $this->db->insert('tl_tippspiel_season', ['id' => 2, 'leagueShortcut' => 'bl1', 'yearStart' => 2025, 'active' => 0, 'closingLeadMinutes' => 5]);
         $this->db->insert('tl_tippspiel_fixture', ['id' => 10, 'pid' => 2, 'matchday' => 1, 'kickoff' => 1, 'status' => 'finished']);
-        $this->db->insert('tl_tippspiel_fixture', ['id' => 11, 'pid' => 1, 'matchday' => 1, 'homeClub' => 1, 'awayClub' => 2, 'kickoff' => $this->kickoff, 'status' => 'scheduled']);
+        $this->db->insert('tl_tippspiel_fixture', ['id' => 11, 'pid' => 1, 'matchday' => 1, 'homeClub' => 1, 'awayClub' => 2, 'kickoff' => $kickoff, 'status' => 'scheduled']);
 
         // 1 und 4: freigeschaltet, offen (4 ohne bisherigen Tipp); 2: Erinnerung abgewählt; 3: deaktiviert; 5: schon vollständig getippt
         foreach ([[1, '', '1'], [2, '', '0'], [3, '1', '1'], [4, '', '1'], [5, '', '1']] as [$id, $disable, $reminder]) {
@@ -74,7 +72,7 @@ class MailServiceTest extends TestCase
             ->willReturn($this->delivered())
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createStub(SeasonRankingService::class), $this->createStub(MatchdayRankingService::class));
 
         $this->assertSame(2, $service->run($this->settings()));
         $this->assertSame(0, $service->run($this->settings()));
@@ -98,15 +96,15 @@ class MailServiceTest extends TestCase
             )
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createStub(SeasonRankingService::class), $this->createStub(MatchdayRankingService::class));
         $settings = new MailSettings(7, 8, [24], false, '08:00', ['tipping' => 'https://example.com/tippen'], 'Tippspiel', 10, 9);
 
         $this->assertTrue($service->confirmTips($this->db->fetchAssociative('SELECT * FROM tl_tippspiel_season WHERE id = 1'), 1, 5, $settings));
-        $this->assertStringContainsString('Heim - Gast   2:1', $tokens['9u5']['tips']);
-        $this->assertStringContainsString('2026', $tokens['9u5']['submitted_at']);
+        $this->assertStringContainsString('Heim - Gast   2:1', (string) $tokens['9u5']['tips']);
+        $this->assertStringContainsString('2026', (string) $tokens['9u5']['submitted_at']);
 
         $service->run($settings);
-        $this->assertStringContainsString('Heim - Gast   noch kein Tipp', $tokens['7u1']['tips']);
+        $this->assertStringContainsString('Heim - Gast   noch kein Tipp', (string) $tokens['7u1']['tips']);
     }
 
     public function testPendingMemberGetsNothing(): void
@@ -120,7 +118,7 @@ class MailServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $this->assertSame(0, (new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class)))->run($this->settings()));
+        $this->assertSame(0, new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createStub(SeasonRankingService::class), $this->createStub(MatchdayRankingService::class))->run($this->settings()));
     }
 
     public function testNoReminderBeforeLeadTime(): void
@@ -131,7 +129,7 @@ class MailServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-10 12:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-10 12:00', 'UTC'), $this->createStub(SeasonRankingService::class), $this->createStub(MatchdayRankingService::class));
 
         $this->assertSame(0, $service->run($this->settings()));
     }
@@ -144,7 +142,7 @@ class MailServiceTest extends TestCase
             ->willThrowException(new \RuntimeException('smtp'))
         ;
 
-        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createMock(SeasonRankingService::class), $this->createMock(MatchdayRankingService::class));
+        $service = new MailService($this->db, $mailer, new MockClock('2026-09-11 16:00', 'UTC'), $this->createStub(SeasonRankingService::class), $this->createStub(MatchdayRankingService::class));
 
         $this->assertSame(0, $service->run($this->settings()));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_mail_dispatch'));
@@ -203,7 +201,7 @@ class MailServiceTest extends TestCase
         $this->assertSame('2', $tokens['u1']['matchday_place']);
         $this->assertSame('aufgestiegen von Platz 2', $tokens['u1']['season_trend']);
         $this->assertSame('unverändert', $tokens['u5']['season_trend']);
-        $this->assertStringContainsString('1. u5 (3 Punkte)', $tokens['u1']['matchday_top']);
+        $this->assertStringContainsString('1. u5 (3 Punkte)', (string) $tokens['u1']['matchday_top']);
     }
 
     private function settings(): MailSettings

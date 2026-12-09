@@ -20,7 +20,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 class WikipediaClient
 {
-    private const USER_AGENT = 'cgoit-contao-tippspiel-bundle/1.0 (Kader-Import; https://cgo-it.de)';
+    private const string USER_AGENT = 'cgoit-contao-tippspiel-bundle/1.0 (Kader-Import; https://cgo-it.de)';
 
     public function __construct(private readonly HttpClientInterface $http)
     {
@@ -36,11 +36,15 @@ class WikipediaClient
         [$host, $title] = $this->resolve($source);
 
         try {
-            $data = $this->http->request('GET', 'https://'.$host.'/w/api.php', [
-                'query' => ['action' => 'parse', 'page' => $title, 'prop' => 'wikitext', 'format' => 'json', 'formatversion' => 2, 'redirects' => 1],
-                'headers' => ['User-Agent' => self::USER_AGENT, 'Accept' => 'application/json'],
-                'timeout' => 20,
-            ])->toArray();
+            $data = $this->http->request(
+                'GET',
+                'https://'.$host.'/w/api.php',
+                [
+                    'query' => ['action' => 'parse', 'page' => $title, 'prop' => 'wikitext', 'format' => 'json', 'formatversion' => 2, 'redirects' => 1],
+                    'headers' => ['User-Agent' => self::USER_AGENT, 'Accept' => 'application/json'],
+                    'timeout' => 20,
+                ],
+            )->toArray();
         } catch (ExceptionInterface $e) {
             throw new \RuntimeException('Wikipedia nicht erreichbar: '.$e->getMessage(), 0, $e);
         }
@@ -85,6 +89,7 @@ class WikipediaClient
         }
 
         parse_str((string) ($url['query'] ?? ''), $query);
+
         $title = \is_string($query['title'] ?? null) ? $query['title'] : rawurldecode((string) preg_replace('#^/wiki/#', '', (string) ($url['path'] ?? '')));
 
         return [$host, str_replace('_', ' ', $title)];

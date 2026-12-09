@@ -27,7 +27,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 class FixtureCorrectionListener
 {
-    private const RESULT_FIELDS = ['halftimeHome', 'halftimeAway', 'finalHome', 'finalAway', 'status'];
+    private const array RESULT_FIELDS = ['halftimeHome', 'halftimeAway', 'finalHome', 'finalAway', 'status'];
 
     public function __construct(
         private readonly Security $security,

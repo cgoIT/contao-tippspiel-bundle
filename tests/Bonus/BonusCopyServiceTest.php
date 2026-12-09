@@ -18,7 +18,7 @@ use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
-class BonusCopyServiceTest extends TestCase
+final class BonusCopyServiceTest extends TestCase
 {
     private Connection $db;
 

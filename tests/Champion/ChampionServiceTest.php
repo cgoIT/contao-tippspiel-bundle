@@ -16,7 +16,7 @@ use Cgoit\TippspielBundle\Champion\ChampionService;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class ChampionServiceTest extends TestCase
+final class ChampionServiceTest extends TestCase
 {
     public function testLatestClosedSeasonIsGoldAndEarlierOnesSilver(): void
     {
@@ -33,7 +33,7 @@ class ChampionServiceTest extends TestCase
         }
 
         // 2025 hat keinen Meister und 2026 läuft noch: golden ist 2024
-        $this->assertSame([7 => ['gold', 'silver'], 9 => ['gold']], (new ChampionService($db))->stars());
+        $this->assertSame([7 => ['gold', 'silver'], 9 => ['gold']], new ChampionService($db)->stars());
     }
 
     public function testBrokenValueYieldsNoChampions(): void

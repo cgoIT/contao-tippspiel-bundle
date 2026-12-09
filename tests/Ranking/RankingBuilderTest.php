@@ -21,7 +21,7 @@ use Cgoit\TippspielBundle\Scoring\ScoringMode;
 use Cgoit\TippspielBundle\Scoring\ScoringRules;
 use PHPUnit\Framework\TestCase;
 
-class RankingBuilderTest extends TestCase
+final class RankingBuilderTest extends TestCase
 {
     /**
      * @param list<RankingStats> $stats
@@ -30,7 +30,7 @@ class RankingBuilderTest extends TestCase
      */
     private function order(array $stats): array
     {
-        return array_map(static fn ($row): array => [$row->stats->memberId, $row->place], (new RankingBuilder())->build($stats));
+        return array_map(static fn ($row): array => [$row->stats->memberId, $row->place], new RankingBuilder()->build($stats));
     }
 
     public function testMorePointsWin(): void
@@ -71,7 +71,7 @@ class RankingBuilderTest extends TestCase
             8 => [1 => new Scoreline(0, 1)],
         ];
 
-        $scored = (new MatchdayScorer())->score($results, $predictions, $rules, new MatchdayBonusRules(10, 2), [9]);
+        $scored = new MatchdayScorer()->score($results, $predictions, $rules, new MatchdayBonusRules(10, 2), [9]);
 
         $byMember = [];
 

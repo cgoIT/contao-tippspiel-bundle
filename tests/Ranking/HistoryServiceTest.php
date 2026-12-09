@@ -20,7 +20,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class HistoryServiceTest extends TestCase
+final class HistoryServiceTest extends TestCase
 {
     private Connection $db;
 

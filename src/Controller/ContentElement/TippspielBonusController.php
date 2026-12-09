@@ -14,13 +14,13 @@ namespace Cgoit\TippspielBundle\Controller\ContentElement;
 
 use Cgoit\TippspielBundle\Bonus\BonusPredictionService;
 use Cgoit\TippspielBundle\Bonus\TopScorerService;
-use Cgoit\TippspielBundle\Squad\WikipediaClient;
 use Cgoit\TippspielBundle\Prediction\PredictionService;
+use Cgoit\TippspielBundle\Squad\WikipediaClient;
 use Contao\ContentModel;
-use Contao\Date;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
+use Contao\Date;
 use Contao\FrontendUser;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;

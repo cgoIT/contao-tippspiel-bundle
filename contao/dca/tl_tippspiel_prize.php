@@ -57,8 +57,8 @@ $GLOBALS['TL_DCA']['tl_tippspiel_prize'] = [
         'amount' => [
             'inputType' => 'text',
             'eval' => ['mandatory' => true, 'maxlength' => 12, 'tl_class' => 'w50'],
-            'load_callback' => [static fn ($v) => Money::format($v)],
-            'save_callback' => [static fn ($v) => Money::parse($v)],
+            'load_callback' => [Money::format(...)],
+            'save_callback' => [Money::parse(...)],
             'sql' => ['type' => 'decimal', 'precision' => 8, 'scale' => 2, 'default' => '0.00'],
         ],
     ],

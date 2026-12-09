@@ -16,7 +16,7 @@ use Cgoit\TippspielBundle\Prediction\ClubTrendService;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class ClubTrendServiceTest extends TestCase
+final class ClubTrendServiceTest extends TestCase
 {
     /**
      * @var array<string, mixed>
@@ -51,12 +51,12 @@ class ClubTrendServiceTest extends TestCase
 
         $db->insert('tl_tippspiel_fixture', ['id' => 7, 'pid' => 1, 'matchday' => 4, 'kickoff' => 7, 'homeClub' => 1, 'awayClub' => 2, 'status' => 'scheduled']);
 
-        $trends = (new ClubTrendService($db))->forMatchday($this->season, 4);
+        $trends = new ClubTrendService($db)->forMatchday($this->season, 4);
 
         $this->assertSame(['win_streak', 3], [$trends[1]->key, $trends[1]->count]);
         $this->assertArrayNotHasKey(2, $trends);
 
-        $this->assertSame([], (new ClubTrendService($db))->forMatchday(['trendsActive' => 0] + $this->season, 4));
-        $this->assertSame([], (new ClubTrendService($db))->forMatchday(['trendsFromMatchday' => 5] + $this->season, 4));
+        $this->assertSame([], new ClubTrendService($db)->forMatchday(['trendsActive' => 0] + $this->season, 4));
+        $this->assertSame([], new ClubTrendService($db)->forMatchday(['trendsFromMatchday' => 5] + $this->season, 4));
     }
 }

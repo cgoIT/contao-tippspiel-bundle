@@ -160,6 +160,6 @@ class SeasonRankingService
      */
     public function ratedMatchdays(int $seasonId): array
     {
-        return array_map('intval', $this->db->fetchFirstColumn("SELECT DISTINCT matchday FROM tl_tippspiel_fixture WHERE pid = ? AND status IN ('finished', 'live') ORDER BY matchday", [$seasonId]));
+        return array_map(intval(...), $this->db->fetchFirstColumn("SELECT DISTINCT matchday FROM tl_tippspiel_fixture WHERE pid = ? AND status IN ('finished', 'live') ORDER BY matchday", [$seasonId]));
     }
 }

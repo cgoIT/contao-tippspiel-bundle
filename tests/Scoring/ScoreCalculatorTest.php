@@ -20,7 +20,7 @@ use Cgoit\TippspielBundle\Scoring\ScoringRules;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class ScoreCalculatorTest extends TestCase
+final class ScoreCalculatorTest extends TestCase
 {
     /**
      * @return iterable<string, array{0: int, 1: int, 2: int, 3: int, 4: int, 5: PredictionAccuracy}>
@@ -41,7 +41,7 @@ class ScoreCalculatorTest extends TestCase
     #[DataProvider('goalDeviationProvider')]
     public function testGoalDeviation(int $home, int $away, int $predictedHome, int $predictedAway, int $points, PredictionAccuracy $accuracy): void
     {
-        $score = (new ScoreCalculator())->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), new ScoringRules(mode: ScoringMode::GoalDeviation));
+        $score = new ScoreCalculator()->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), new ScoringRules(mode: ScoringMode::GoalDeviation));
 
         $this->assertSame($points, $score->points);
         $this->assertSame($accuracy, $score->accuracy);
@@ -62,7 +62,7 @@ class ScoreCalculatorTest extends TestCase
     {
         $rules = new ScoringRules(mode: ScoringMode::GoalDifference);
 
-        $this->assertSame(6, (new ScoreCalculator())->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $rules)->points);
+        $this->assertSame(6, new ScoreCalculator()->calculate(new Scoreline(3, 3), new Scoreline(1, 1), $rules)->points);
     }
 
     /**
@@ -84,7 +84,7 @@ class ScoreCalculatorTest extends TestCase
     {
         $rules = new ScoringRules(mode: $mode);
 
-        $score = (new ScoreCalculator())->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), $rules);
+        $score = new ScoreCalculator()->calculate(new Scoreline($home, $away), new Scoreline($predictedHome, $predictedAway), $rules);
 
         $this->assertSame($points, $score->points);
     }

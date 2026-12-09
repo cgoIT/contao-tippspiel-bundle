@@ -17,7 +17,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
-class WikipediaClientTest extends TestCase
+final class WikipediaClientTest extends TestCase
 {
     public function testResolvesTitlesAndAddressesAndRejectsForeignHosts(): void
     {
@@ -30,16 +30,18 @@ class WikipediaClientTest extends TestCase
         $this->assertSame('', $client->pageUrl('https://example.com/wiki/X'));
 
         $this->expectException(\RuntimeException::class);
+
         $client->resolve('https://example.com/wiki/X');
     }
 
     public function testReadsWikitextAndReportsMissingPages(): void
     {
-        $ok = new WikipediaClient(new MockHttpClient(new MockResponse(json_encode(['parse' => ['wikitext' => 'Inhalt']], \JSON_THROW_ON_ERROR))));
+        $ok = new WikipediaClient(new MockHttpClient(new MockResponse(json_encode(['parse' => ['wikitext' => 'Inhalt']], JSON_THROW_ON_ERROR))));
         $this->assertSame('Inhalt', $ok->wikitext('Seite'));
 
-        $missing = new WikipediaClient(new MockHttpClient(new MockResponse(json_encode(['error' => ['code' => 'missingtitle']], \JSON_THROW_ON_ERROR))));
+        $missing = new WikipediaClient(new MockHttpClient(new MockResponse(json_encode(['error' => ['code' => 'missingtitle']], JSON_THROW_ON_ERROR))));
         $this->expectException(\RuntimeException::class);
+
         $missing->wikitext('Seite');
     }
 }

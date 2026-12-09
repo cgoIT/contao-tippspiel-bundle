@@ -17,7 +17,7 @@ use Cgoit\TippspielBundle\Trend\TrendRules;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class TrendCalculatorTest extends TestCase
+final class TrendCalculatorTest extends TestCase
 {
     /**
      * @return iterable<string, array{string, list<string>}>
@@ -52,7 +52,7 @@ class TrendCalculatorTest extends TestCase
     #[DataProvider('cases')]
     public function testCategories(string $sequence, array $expected): void
     {
-        $trend = (new TrendCalculator())->trend(str_split($sequence), true, new TrendRules());
+        $trend = new TrendCalculator()->trend(str_split($sequence), true, new TrendRules());
 
         $this->assertSame($expected, null === $trend ? [] : [0 === $trend->count ? $trend->key : $trend->key.':'.$trend->count]);
     }

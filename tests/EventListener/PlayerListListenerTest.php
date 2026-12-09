@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RouterInterface;
 
-class PlayerListListenerTest extends TestCase
+final class PlayerListListenerTest extends TestCase
 {
     public function testLabelShowsClubsPerSeasonAndMarksPlayersWithoutSourceId(): void
     {

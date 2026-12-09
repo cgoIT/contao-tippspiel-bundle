@@ -56,6 +56,6 @@ class ChampionService
     {
         $list = \is_string($value) && '' !== $value ? @unserialize($value, ['allowed_classes' => false]) : [];
 
-        return \is_array($list) ? array_values(array_map('intval', $list)) : [];
+        return \is_array($list) ? array_values(array_map(intval(...), $list)) : [];
     }
 }

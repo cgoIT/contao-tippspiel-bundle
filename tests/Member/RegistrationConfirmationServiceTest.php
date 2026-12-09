@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Terminal42\NotificationCenterBundle\NotificationCenter;
 use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
-class RegistrationConfirmationServiceTest extends TestCase
+final class RegistrationConfirmationServiceTest extends TestCase
 {
     private Connection $db;
 
@@ -38,13 +38,20 @@ class RegistrationConfirmationServiceTest extends TestCase
             ->method('sendNotification')
             ->with(
                 5,
-                $this->callback(static fn (array $t): bool => 'admin@example.com' === $t['recipient_email'] && 'Max Muster' === $t['member_fullname']),
+                $this->callback(
+                    function (array $t): bool {
+                        $this->assertSame('admin@example.com', $t['recipient_email']);
+                        $this->assertSame('Max Muster', $t['member_fullname']);
+
+                        return true;
+                    },
+                ),
                 'de',
             )
             ->willReturn($this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]))
         ;
 
-        $this->assertSame('notified', (new RegistrationConfirmationService($this->db, $mailer))->confirm(1, 5, 'admin@example.com', 'Tippspiel'));
+        $this->assertSame('notified', new RegistrationConfirmationService($this->db, $mailer)->confirm(1, 5, 'admin@example.com', 'Tippspiel'));
 
         $row = $this->db->fetchAssociative('SELECT * FROM tl_member WHERE id = 1');
         $this->assertSame([1, 1], [(int) $row['disable'], (int) $row['tippspielPending']]);
@@ -58,7 +65,7 @@ class RegistrationConfirmationServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $this->assertSame('notified_no_mail', (new RegistrationConfirmationService($this->db, $mailer))->confirm(1));
+        $this->assertSame('notified_no_mail', new RegistrationConfirmationService($this->db, $mailer)->confirm(1));
         $this->assertSame(1, (int) $this->db->fetchOne('SELECT disable FROM tl_member WHERE id = 1'));
     }
 
@@ -70,6 +77,6 @@ class RegistrationConfirmationServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $this->assertSame('unknown', (new RegistrationConfirmationService($this->db, $mailer))->confirm(9, 5, 'admin@example.com'));
+        $this->assertSame('unknown', new RegistrationConfirmationService($this->db, $mailer)->confirm(9, 5, 'admin@example.com'));
     }
 }

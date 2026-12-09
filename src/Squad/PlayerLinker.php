@@ -58,7 +58,7 @@ class PlayerLinker
     public function linkGoals(int $seasonId): int
     {
         $linked = 0;
-        $known = array_flip(array_map('intval', $this->db->fetchFirstColumn('SELECT externalId FROM tl_tippspiel_player_source')));
+        $known = array_flip(array_map(intval(...), $this->db->fetchFirstColumn('SELECT externalId FROM tl_tippspiel_player_source')));
 
         $goals = $this->db->fetchAllAssociative(
             "SELECT DISTINCT g.scorerExternalId, g.scorer, CASE WHEN g.scoringSide = 'home' THEN f.homeClub ELSE f.awayClub END AS club

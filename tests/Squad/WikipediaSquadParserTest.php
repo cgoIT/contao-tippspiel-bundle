@@ -15,9 +15,9 @@ namespace Cgoit\TippspielBundle\Tests\Squad;
 use Cgoit\TippspielBundle\Squad\WikipediaSquadParser;
 use PHPUnit\Framework\TestCase;
 
-class WikipediaSquadParserTest extends TestCase
+final class WikipediaSquadParserTest extends TestCase
 {
-    private const WIKITEXT = <<<'WIKI'
+    private const string WIKITEXT = <<<'WIKI'
         == Kader ==
 
         === FC Bayern München ===
@@ -46,7 +46,7 @@ class WikipediaSquadParserTest extends TestCase
 
     public function testParsesClubsPlayersBirthdatesNumbersAndPositions(): void
     {
-        $squads = (new WikipediaSquadParser())->parse(self::WIKITEXT);
+        $squads = new WikipediaSquadParser()->parse(self::WIKITEXT);
 
         $this->assertSame(['FC Bayern München'], array_keys($squads));
         $this->assertSame(['Manuel Neuer', 'Min-jae Kim', 'Nathaniel Brown', 'Rômulo', 'Raphinha'], array_map(static fn ($p): string => $p->name(), $squads['FC Bayern München']));

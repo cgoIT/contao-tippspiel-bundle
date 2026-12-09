@@ -17,11 +17,11 @@ use Cgoit\TippspielBundle\ContaoManager\Plugin;
 use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
 use PHPUnit\Framework\TestCase;
 
-class PluginTest extends TestCase
+final class PluginTest extends TestCase
 {
     public function testRegistersTheBundle(): void
     {
-        $bundles = (new Plugin())->getBundles($this->createStub(ParserInterface::class));
+        $bundles = new Plugin()->getBundles($this->createStub(ParserInterface::class));
 
         $this->assertCount(1, $bundles);
         $this->assertSame(CgoitTippspielBundle::class, $bundles[0]->getName());

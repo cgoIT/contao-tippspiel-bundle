@@ -27,8 +27,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 class OpenLigaDbClient implements DataSourceInterface
 {
-    private const RESULT_HALFTIME = 1;
-    private const RESULT_FINAL = 2;
+    private const int RESULT_HALFTIME = 1;
+    private const int RESULT_FINAL = 2;
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

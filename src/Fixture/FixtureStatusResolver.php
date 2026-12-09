@@ -23,7 +23,7 @@ final class FixtureStatusResolver
     /**
      * Anstoß bis spätestens drei Stunden danach gilt ein unbeendetes Spiel als laufend.
      */
-    private const LIVE_WINDOW = 'PT3H';
+    private const string LIVE_WINDOW = 'PT3H';
 
     public function resolve(bool $finished, Scoreline|null $final, \DateTimeImmutable $kickoff, \DateTimeImmutable $now): FixtureStatus
     {

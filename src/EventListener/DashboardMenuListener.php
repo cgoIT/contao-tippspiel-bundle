@@ -38,7 +38,7 @@ class DashboardMenuListener
             if (str_starts_with((string) $this->requestStack->getCurrentRequest()?->query->get('do'), 'tippspiel_')) {
                 $crumb = $event->getFactory()->createItem('tippspiel_dashboard')->setLabel('MOD.tippspiel_dashboard.0')->setExtra('translation_domain', 'contao_modules')->setExtra('has_siblings', false)->setUri($this->router->generate('cgoit_tippspiel_dashboard'));
                 $event->getTree()->addChild($crumb);
-                (new MenuManipulator())->moveToFirstPosition($crumb);
+                new MenuManipulator()->moveToFirstPosition($crumb);
             }
 
             return;

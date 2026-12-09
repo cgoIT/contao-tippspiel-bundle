@@ -19,7 +19,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class SeasonRankingServiceTest extends TestCase
+final class SeasonRankingServiceTest extends TestCase
 {
     private Connection $db;
 

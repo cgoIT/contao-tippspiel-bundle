@@ -66,7 +66,7 @@ class ClubMasterData
         'VfL Wolfsburg' => 'WOB',
     ];
 
-    private const TYPES = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/gif' => 'gif', 'image/svg+xml' => 'svg'];
+    private const array TYPES = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/gif' => 'gif', 'image/svg+xml' => 'svg'];
 
     public function __construct(
         private readonly Connection $db,

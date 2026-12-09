@@ -18,7 +18,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class FixtureCorrectionListenerTest extends TestCase
+final class FixtureCorrectionListenerTest extends TestCase
 {
     /**
      * @var array<string, mixed>

@@ -22,11 +22,11 @@ use Cgoit\TippspielBundle\Scoring\ScoringRules;
 /**
  * Bewertet die Tipps eines Spieltags: Punkte, Trefferarten und Spieltagsbonus je Mitglied.
  */
-final class MatchdayScorer
+final readonly class MatchdayScorer
 {
     public function __construct(
-        private readonly ScoreCalculator $calculator = new ScoreCalculator(),
-        private readonly MatchdayBonusCalculator $bonus = new MatchdayBonusCalculator(),
+        private ScoreCalculator $calculator = new ScoreCalculator(),
+        private MatchdayBonusCalculator $bonus = new MatchdayBonusCalculator(),
     ) {
     }
 

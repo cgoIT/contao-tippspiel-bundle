@@ -19,9 +19,9 @@ use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
-class MatchdayRankingServiceTest extends TestCase
+final class MatchdayRankingServiceTest extends TestCase
 {
-    private const KICKOFF = 1_800_000_000;
+    private const int KICKOFF = 1_800_000_000;
 
     private Connection $db;
 

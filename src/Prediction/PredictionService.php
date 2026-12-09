@@ -43,7 +43,7 @@ class PredictionService
      */
     public function matchdays(int $seasonId): array
     {
-        return array_map('intval', $this->db->fetchFirstColumn('SELECT DISTINCT matchday FROM tl_tippspiel_fixture WHERE pid = ? ORDER BY matchday', [$seasonId]));
+        return array_map(intval(...), $this->db->fetchFirstColumn('SELECT DISTINCT matchday FROM tl_tippspiel_fixture WHERE pid = ? ORDER BY matchday', [$seasonId]));
     }
 
     /**

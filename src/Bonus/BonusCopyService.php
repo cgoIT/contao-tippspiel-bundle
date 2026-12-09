@@ -52,7 +52,7 @@ class BonusCopyService
         }
 
         $now = $this->clock->now()->getTimestamp();
-        $shift = static fn (mixed $at): int|null => null === $at ? null : (new \DateTimeImmutable('@'.$at))->setTimezone(new \DateTimeZone(date_default_timezone_get()))->modify('+1 year')->getTimestamp();
+        $shift = static fn (mixed $at): int|null => null === $at ? null : new \DateTimeImmutable('@'.$at)->setTimezone(new \DateTimeZone(date_default_timezone_get()))->modify('+1 year')->getTimestamp();
         $copied = 0;
 
         foreach ($this->db->fetchAllAssociative('SELECT * FROM tl_tippspiel_bonus_question WHERE pid = ? ORDER BY sorting, id', [$source]) as $q) {

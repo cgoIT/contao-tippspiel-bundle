@@ -17,11 +17,11 @@ use Cgoit\TippspielBundle\Fixture\FixtureStatusResolver;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use PHPUnit\Framework\TestCase;
 
-class FixtureStatusResolverTest extends TestCase
+final class FixtureStatusResolverTest extends TestCase
 {
     private function resolve(bool $finished, Scoreline|null $final, string $now): FixtureStatus
     {
-        return (new FixtureStatusResolver())->resolve($finished, $final, new \DateTimeImmutable('2026-08-22 18:30:00'), new \DateTimeImmutable($now));
+        return new FixtureStatusResolver()->resolve($finished, $final, new \DateTimeImmutable('2026-08-22 18:30:00'), new \DateTimeImmutable($now));
     }
 
     public function testFutureFixtureIsScheduled(): void

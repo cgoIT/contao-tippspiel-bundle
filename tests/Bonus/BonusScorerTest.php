@@ -17,9 +17,9 @@ use Cgoit\TippspielBundle\Bonus\BonusSchedule;
 use Cgoit\TippspielBundle\Bonus\BonusScorer;
 use PHPUnit\Framework\TestCase;
 
-class BonusScorerTest extends TestCase
+final class BonusScorerTest extends TestCase
 {
-    private const TIERS = [[1000, 60], [2000, 30], [3000, 15]];
+    private const array TIERS = [[1000, 60], [2000, 30], [3000, 15]];
 
     public function testFirstTierAfterSubmissionDecides(): void
     {
@@ -45,7 +45,7 @@ class BonusScorerTest extends TestCase
         $answers = [[AnswerKey::club(7), 500], [AnswerKey::club(9), 1500], [AnswerKey::club(1), 500]];
 
         // zwei Lösungen (Absteiger), ein Tipp daneben: 60 + 30
-        $this->assertSame(90, (new BonusScorer())->score($answers, [AnswerKey::club(7), AnswerKey::club(9)], self::TIERS));
+        $this->assertSame(90, new BonusScorer()->score($answers, [AnswerKey::club(7), AnswerKey::club(9)], self::TIERS));
     }
 
     public function testOpenSolutionAndDuplicateAnswersGiveNothingExtra(): void

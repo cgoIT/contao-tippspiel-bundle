@@ -25,7 +25,7 @@ use Symfony\Component\Routing\RouterInterface;
  */
 class PlayerListListener
 {
-    private const SESSION_KEY = 'tippspiel_player_unlinked';
+    private const string SESSION_KEY = 'tippspiel_player_unlinked';
 
     public function __construct(
         private readonly Connection $db,

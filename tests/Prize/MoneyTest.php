@@ -15,7 +15,7 @@ namespace Cgoit\TippspielBundle\Tests\Prize;
 use Cgoit\TippspielBundle\Prize\Money;
 use PHPUnit\Framework\TestCase;
 
-class MoneyTest extends TestCase
+final class MoneyTest extends TestCase
 {
     public function testFormatsGerman(): void
     {

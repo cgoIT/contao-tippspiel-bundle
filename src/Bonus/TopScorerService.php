@@ -39,7 +39,7 @@ class TopScorerService
     public function suggestions(): array
     {
         return array_map(
-            'strval',
+            strval(...),
             $this->db->fetchFirstColumn(
                 "SELECT DISTINCT g.scorer FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid
              WHERE g.ownGoal = 0 AND g.scorer <> '' AND f.pid IN (SELECT id FROM (SELECT DISTINCT s.id, s.yearStart FROM tl_tippspiel_season s JOIN tl_tippspiel_fixture f2 ON f2.pid = s.id JOIN tl_tippspiel_goal g2 ON g2.pid = f2.id ORDER BY s.yearStart DESC LIMIT 3) recent)
@@ -56,7 +56,7 @@ class TopScorerService
     public function topScorers(int $seasonId): array
     {
         $goals = array_map(
-            'intval',
+            intval(...),
             $this->db->fetchAllKeyValue(
                 "SELECT g.scorer, COUNT(*) FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid
              WHERE f.pid = ? AND g.ownGoal = 0 AND g.scorer <> '' GROUP BY g.scorer",
@@ -88,6 +88,7 @@ class TopScorerService
         }
 
         $seasonId = (int) $question['pid'];
+
         $this->linker->linkGoals($seasonId);
         $this->linker->linkAnswers($seasonId);
 

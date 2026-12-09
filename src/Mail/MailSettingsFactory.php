@@ -24,7 +24,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  */
 class MailSettingsFactory
 {
-    private const PAGES = ['tipping' => 'tippspielPageTipping', 'ranking' => 'tippspielPageRanking'];
+    private const array PAGES = ['tipping' => 'tippspielPageTipping', 'ranking' => 'tippspielPageRanking'];
 
     public function __construct(
         private readonly ContaoFramework $framework,
@@ -37,7 +37,7 @@ class MailSettingsFactory
     {
         $this->framework->initialize();
 
-        $hours = array_values(array_filter(array_map('intval', preg_split('/\D+/', (string) Config::get('tippspielReminderHours'), -1, PREG_SPLIT_NO_EMPTY) ?: []), static fn (int $h): bool => $h > 0));
+        $hours = array_values(array_filter(array_map(intval(...), preg_split('/\D+/', (string) Config::get('tippspielReminderHours'), -1, PREG_SPLIT_NO_EMPTY) ?: []), static fn (int $h): bool => $h > 0));
         $time = (string) Config::get('tippspielRankingTime');
 
         $links = [];

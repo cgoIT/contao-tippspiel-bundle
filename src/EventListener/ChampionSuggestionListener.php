@@ -45,6 +45,6 @@ class ChampionSuggestionListener
 
         $leaders = array_column(array_filter($this->ranking->build($season, 0)['rows'], static fn (array $r): bool => 1 === $r['place']), 'member');
 
-        return [] === $leaders ? $value : serialize(array_map('strval', $leaders));
+        return [] === $leaders ? $value : serialize(array_map(strval(...), $leaders));
     }
 }

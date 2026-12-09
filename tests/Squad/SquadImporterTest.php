@@ -26,7 +26,7 @@ use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
-class SquadImporterTest extends TestCase
+final class SquadImporterTest extends TestCase
 {
     private Connection $db;
 
@@ -78,8 +78,12 @@ class SquadImporterTest extends TestCase
     private function importer(string $wikitext, bool $enabled = true): SquadImporter
     {
         $settings = $this->createStub(SquadSettings::class);
-        $settings->method('enabled')->willReturn($enabled);
-        $http = new MockHttpClient(static fn () => new MockResponse(json_encode(['parse' => ['wikitext' => $wikitext]], \JSON_THROW_ON_ERROR)));
+        $settings
+            ->method('enabled')
+            ->willReturn($enabled)
+        ;
+
+        $http = new MockHttpClient(static fn () => new MockResponse(json_encode(['parse' => ['wikitext' => $wikitext]], JSON_THROW_ON_ERROR)));
 
         return new SquadImporter($this->db, new WikipediaClient($http), new WikipediaSquadParser(), new PlayerLinker($this->db, new PlayerLookup($this->db)), $settings, new MockClock('@100'), new NullLogger());
     }
@@ -124,6 +128,7 @@ class SquadImporterTest extends TestCase
         $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Vor4 Nach0_4', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 24256]);
         $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Vor4 Nach0_4 Ntusu', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 27266]);
         $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Nach0_5 Vor5', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 31]);
+
         // Spieler wechselte: laut Kader bei Beta, das Tor zählt aber für Alpha
         $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Vor7 Nach1_7', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 33]);
         $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'V.Nach0_6', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 32]);
@@ -135,6 +140,7 @@ class SquadImporterTest extends TestCase
         $this->assertSame(2, (int) $this->db->fetchOne("SELECT COUNT(*) FROM tl_tippspiel_player_source s JOIN tl_tippspiel_player p ON p.id = s.pid WHERE p.name = 'Vor4 Nach0_4'"));
         $this->assertSame('Vor5 Nach0_5', $this->db->fetchOne('SELECT p.name FROM tl_tippspiel_player p JOIN tl_tippspiel_player_source s ON s.pid = p.id WHERE s.externalId = 31'));
         $this->assertSame('Vor6 Nach0_6', $this->db->fetchOne('SELECT p.name FROM tl_tippspiel_player p JOIN tl_tippspiel_player_source s ON s.pid = p.id WHERE s.externalId = 32'));
+
         // zweiter Lauf ändert nichts
         $this->assertSame(0, $this->importer($this->wikitext())->import(1)['goals']);
     }

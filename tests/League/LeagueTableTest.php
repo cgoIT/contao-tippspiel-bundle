@@ -16,11 +16,11 @@ use Cgoit\TippspielBundle\League\LeagueTable;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use PHPUnit\Framework\TestCase;
 
-class LeagueTableTest extends TestCase
+final class LeagueTableTest extends TestCase
 {
     public function testCountsPointsGoalsAndSortsByPointsDifferenceGoals(): void
     {
-        $rows = (new LeagueTable())->build(
+        $rows = new LeagueTable()->build(
             [1, 2, 3, 4],
             [
                 [1, 2, new Scoreline(2, 0)],
@@ -42,7 +42,7 @@ class LeagueTableTest extends TestCase
 
     public function testGoalDifferenceThenGoalsDecideBeforeSharedPlace(): void
     {
-        $rows = (new LeagueTable())->build(
+        $rows = new LeagueTable()->build(
             [1, 2, 3, 4],
             [
                 [1, 3, new Scoreline(3, 1)],
@@ -58,14 +58,14 @@ class LeagueTableTest extends TestCase
 
     public function testCompleteTieSharesPlace(): void
     {
-        $rows = (new LeagueTable())->build([1, 2], [[1, 2, new Scoreline(1, 1)]], []);
+        $rows = new LeagueTable()->build([1, 2], [[1, 2, new Scoreline(1, 1)]], []);
 
         $this->assertSame([1, 1], array_map(static fn ($r): int => $r->place, $rows));
     }
 
     public function testAdjustmentChangesPointsAndOrder(): void
     {
-        $rows = (new LeagueTable())->build([1, 2], [[1, 2, new Scoreline(1, 0)]], [1 => -4]);
+        $rows = new LeagueTable()->build([1, 2], [[1, 2, new Scoreline(1, 0)]], [1 => -4]);
 
         $this->assertSame([2, 1], array_map(static fn ($r): int => $r->clubId, $rows));
         $this->assertSame([-1, -4], [$rows[1]->points, $rows[1]->adjustment]);
@@ -73,7 +73,7 @@ class LeagueTableTest extends TestCase
 
     public function testClubsWithoutGamesAreListedAndWinPointsAreConfigurable(): void
     {
-        $rows = (new LeagueTable())->build([1, 2, 9], [[1, 2, new Scoreline(2, 1)]], [], 2, 1);
+        $rows = new LeagueTable()->build([1, 2, 9], [[1, 2, new Scoreline(2, 1)]], [], 2, 1);
 
         $this->assertSame([1, 9, 2], array_map(static fn ($r): int => $r->clubId, $rows));
         $this->assertSame(2, $rows[0]->points);

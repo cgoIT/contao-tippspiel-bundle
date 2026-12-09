@@ -40,7 +40,7 @@ class PrizeService
     public function payments(array $season): array
     {
         $payers = $this->payers((int) $season['id']);
-        $paid = array_map('intval', $this->db->fetchFirstColumn('SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1', [(int) $season['id']]));
+        $paid = array_map(intval(...), $this->db->fetchFirstColumn('SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1', [(int) $season['id']]));
         $open = array_diff($payers, $paid);
         $names = $this->names();
         $stake = (float) $season['stakeAmount'];
@@ -85,7 +85,7 @@ class PrizeService
         $stake = (float) $season['stakeAmount'];
         $pot = $stake * \count($payers);
         $mode = 'fixed' === ($season['prizeMode'] ?? '') ? 'fixed' : 'percentage';
-        $ranks = array_map('floatval', $this->db->fetchFirstColumn('SELECT amount FROM tl_tippspiel_prize WHERE pid = ? ORDER BY place', [$seasonId]));
+        $ranks = array_map(floatval(...), $this->db->fetchFirstColumn('SELECT amount FROM tl_tippspiel_prize WHERE pid = ? ORDER BY place', [$seasonId]));
         $perWin = (float) ($season['prizeMatchdayWin'] ?? 0);
         $matchdayCount = (int) $this->db->fetchOne('SELECT COUNT(DISTINCT matchday) FROM tl_tippspiel_fixture WHERE pid = ?', [$seasonId]);
         $matchdayPot = $perWin * $matchdayCount;
@@ -171,7 +171,7 @@ class PrizeService
     private function payers(int $seasonId): array
     {
         return array_map(
-            'intval',
+            intval(...),
             $this->db->fetchFirstColumn(
                 "SELECT id FROM tl_member WHERE tippspielPaysStake = 1 AND disable = ''
                  UNION SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1",
@@ -185,6 +185,6 @@ class PrizeService
      */
     private function names(): array
     {
-        return array_map('strval', $this->db->fetchAllKeyValue('SELECT id, username FROM tl_member'));
+        return array_map(strval(...), $this->db->fetchAllKeyValue('SELECT id, username FROM tl_member'));
     }
 }

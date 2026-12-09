@@ -17,7 +17,7 @@ use Cgoit\TippspielBundle\Champion\MemberOverviewService;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 
-class MemberOverviewServiceTest extends TestCase
+final class MemberOverviewServiceTest extends TestCase
 {
     public function testListsActiveMembersWithStarsSinceAndSeasonCount(): void
     {
@@ -36,7 +36,7 @@ class MemberOverviewServiceTest extends TestCase
             $db->executeStatement($sql);
         }
 
-        $rows = (new MemberOverviewService($db, new ChampionService($db)))->members(1);
+        $rows = new MemberOverviewService($db, new ChampionService($db))->members(1);
 
         // alphabetisch ohne Beachtung der Schreibweise; gesperrte und in der Saison inaktive Mitglieder fehlen; mehrere Tipps je Saison zählen die Saison nur einmal
         // Mitglieder fehlen, mehrere Tipps je Saison zählen die Saison nur einmal

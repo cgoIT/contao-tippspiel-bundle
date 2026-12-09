@@ -20,7 +20,7 @@ use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
-class TopScorerServiceTest extends TestCase
+final class TopScorerServiceTest extends TestCase
 {
     private Connection $db;
 
@@ -96,9 +96,10 @@ class TopScorerServiceTest extends TestCase
 
         $this->assertSame(9, (int) $this->db->fetchOne("SELECT playerId FROM tl_tippspiel_bonus_solution WHERE player = 'H. Kane'"));
         $this->assertSame(0, (int) $this->db->fetchOne("SELECT playerId FROM tl_tippspiel_bonus_solution WHERE player = 'D. Undav'"));
+
         // der Tipp mit Spieler-ID ist durch die Lösung gedeckt und taucht weder als Schreibweise noch als nicht zugeordnet auf
         $this->assertNotContains('Harry Kane', $result['unmatched']);
-        $this->assertSame(1, (int) $this->db->fetchOne("SELECT COUNT(*) FROM tl_tippspiel_bonus_solution WHERE playerId = 9"));
+        $this->assertSame(1, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_bonus_solution WHERE playerId = 9'));
     }
 
     public function testSuggestionsListScorersWithoutOwnGoalsAlphabetically(): void

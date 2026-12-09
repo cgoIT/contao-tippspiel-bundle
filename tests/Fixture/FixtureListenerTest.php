@@ -17,7 +17,7 @@ use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class FixtureListenerTest extends TestCase
+final class FixtureListenerTest extends TestCase
 {
     private function listener(): FixtureListener
     {

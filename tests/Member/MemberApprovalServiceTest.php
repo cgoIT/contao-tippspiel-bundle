@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Terminal42\NotificationCenterBundle\NotificationCenter;
 use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
-class MemberApprovalServiceTest extends TestCase
+final class MemberApprovalServiceTest extends TestCase
 {
     private Connection $db;
 
@@ -41,13 +41,19 @@ class MemberApprovalServiceTest extends TestCase
             ->method('sendNotification')
             ->with(
                 6,
-                $this->callback(static fn (array $t): bool => 'neu@example.com' === $t['recipient_email']),
+                $this->callback(
+                    function (array $t): bool {
+                        $this->assertSame('neu@example.com', $t['recipient_email']);
+
+                        return true;
+                    },
+                ),
                 'de',
             )
             ->willReturn($this->createConfiguredStub(ReceiptCollection::class, ['count' => 1, 'wereAllDelivered' => true]))
         ;
 
-        $this->assertSame('approved', (new MemberApprovalService($this->db, $mailer))->approve(1, 6, 'Tippspiel'));
+        $this->assertSame('approved', new MemberApprovalService($this->db, $mailer)->approve(1, 6, 'Tippspiel'));
 
         $row = $this->db->fetchAssociative('SELECT * FROM tl_member WHERE id = 1');
         $this->assertSame([0, 0, 'a:1:{i:0;s:1:"4";}'], [(int) $row['disable'], (int) $row['tippspielPending'], $row['groups']]);
@@ -61,7 +67,7 @@ class MemberApprovalServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $this->assertSame('not_pending', (new MemberApprovalService($this->db, $mailer))->approve(2, 6, 'Tippspiel'));
+        $this->assertSame('not_pending', new MemberApprovalService($this->db, $mailer)->approve(2, 6, 'Tippspiel'));
         $this->assertSame(1, (int) $this->db->fetchOne('SELECT disable FROM tl_member WHERE id = 2'));
     }
 
@@ -73,7 +79,7 @@ class MemberApprovalServiceTest extends TestCase
             ->method('sendNotification')
         ;
 
-        $this->assertSame('approved_no_mail', (new MemberApprovalService($this->db, $mailer))->approve(1));
+        $this->assertSame('approved_no_mail', new MemberApprovalService($this->db, $mailer)->approve(1));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT disable FROM tl_member WHERE id = 1'));
     }
 }

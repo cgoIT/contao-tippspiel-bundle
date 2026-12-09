@@ -65,13 +65,17 @@ class PlayerLookup
 
         // Dieselben Namensbestandteile in anderer Reihenfolge oder mit zusätzlichem Namen („Jae-sung Lee“ / „Lee Jae-sung“, „David Mokwa“ / „David Mokwa Ntusu“)
         $wanted = $this->tokens($name);
-        $contained = array_keys(array_filter($players, function (string $n) use ($wanted): bool {
-            $have = $this->tokens($n);
-            $small = \count($wanted) <= \count($have) ? $wanted : $have;
-            $large = $small === $wanted ? $have : $wanted;
 
-            return \count($small) >= 2 && [] === array_diff($small, $large);
-        }));
+        $contained = array_keys(array_filter(
+            $players,
+            function (string $n) use ($wanted): bool {
+                $have = $this->tokens($n);
+                $small = \count($wanted) <= \count($have) ? $wanted : $have;
+                $large = $small === $wanted ? $have : $wanted;
+
+                return \count($small) >= 2 && [] === array_diff($small, $large);
+            },
+        ));
 
         if (1 === \count($contained)) {
             return (int) $contained[0];
@@ -82,11 +86,15 @@ class PlayerLookup
         }
 
         [$initial, $surname] = $this->parts($name);
-        $similar = array_keys(array_filter($players, function (string $n) use ($initial, $surname): bool {
-            [$i, $s] = $this->parts($n);
 
-            return $s === $surname && ('' === $initial || $i === $initial);
-        }));
+        $similar = array_keys(array_filter(
+            $players,
+            function (string $n) use ($initial, $surname): bool {
+                [$i, $s] = $this->parts($n);
+
+                return $s === $surname && ('' === $initial || $i === $initial);
+            },
+        ));
 
         return 1 === \count($similar) ? (int) $similar[0] : 0;
     }

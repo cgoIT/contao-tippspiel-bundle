@@ -66,7 +66,6 @@ class MatchdayRankingService
 
         foreach ($fixtures as &$fixture) {
             $fixture['open'] = $window->isOpen((int) $fixture['kickoff'], $now);
-
             $fixture['isLive'] = $withLive && 'live' === $fixture['status'];
             $fixture['scoreHome'] = $fixture['scoreAway'] = null;
 

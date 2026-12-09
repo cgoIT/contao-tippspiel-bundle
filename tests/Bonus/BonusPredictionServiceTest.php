@@ -19,9 +19,9 @@ use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
-class BonusPredictionServiceTest extends TestCase
+final class BonusPredictionServiceTest extends TestCase
 {
-    private const T0 = 1_800_000_000;
+    private const int T0 = 1_800_000_000;
 
     private Connection $db;
 
@@ -77,7 +77,7 @@ class BonusPredictionServiceTest extends TestCase
         $result = $this->service()->save(1, 7, [1 => [1 => '1', 2 => '3']]);
 
         $this->assertSame(1, $result['saved']);
-        $this->assertSame([self::T0, self::T0 + 60], array_map('intval', $this->db->fetchFirstColumn('SELECT submittedAt FROM tl_tippspiel_bonus_prediction ORDER BY position')));
+        $this->assertSame([self::T0, self::T0 + 60], array_map(intval(...), $this->db->fetchFirstColumn('SELECT submittedAt FROM tl_tippspiel_bonus_prediction ORDER BY position')));
         $this->assertSame(20, $this->service()->questions(1, 7)[0]['worth']);
     }
 

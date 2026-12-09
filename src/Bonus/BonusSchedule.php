@@ -15,18 +15,18 @@ namespace Cgoit\TippspielBundle\Bonus;
 /**
  * Zeitpunkt aus festem Datum oder Spieltag (5a): das Datum geht vor; ein Spieltag steht für den Tippschluss seines ersten Spiels (Staffeln) beziehungsweise das Ende seines letzten Spiels (Ende der Frage, siehe resolveEnd).
  */
-final class BonusSchedule
+final readonly class BonusSchedule
 {
-    private const MATCH_MINUTES = 120;
+    private const int MATCH_MINUTES = 120;
 
     /**
      * @param array<int, int> $firstKickoff Spieltag => Zeitstempel des ersten Anstoßes
      * @param array<int, int> $lastKickoff  Spieltag => Zeitstempel des letzten Anstoßes
      */
     public function __construct(
-        private readonly array $firstKickoff,
-        private readonly int $leadMinutes,
-        private readonly array $lastKickoff = [],
+        private array $firstKickoff,
+        private int $leadMinutes,
+        private array $lastKickoff = [],
     ) {
     }
 

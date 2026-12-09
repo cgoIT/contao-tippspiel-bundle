@@ -29,8 +29,8 @@ $money = static fn (int $default): array => [
     'inputType' => 'text',
     'default' => number_format($default, 2, '.', ''),
     'eval' => ['mandatory' => true, 'maxlength' => 12, 'tl_class' => 'w25'],
-    'load_callback' => [static fn ($v) => Money::format($v)],
-    'save_callback' => [static fn ($v) => Money::parse($v)],
+    'load_callback' => [Money::format(...)],
+    'save_callback' => [Money::parse(...)],
     'sql' => ['type' => 'decimal', 'precision' => 8, 'scale' => 2, 'default' => number_format($default, 2, '.', '')],
 ];
 

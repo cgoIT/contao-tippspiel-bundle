@@ -19,7 +19,7 @@ use Psr\Log\NullLogger;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
-class OpenLigaDbClientTest extends TestCase
+final class OpenLigaDbClientTest extends TestCase
 {
     private function client(MockResponse $response): OpenLigaDbClient
     {

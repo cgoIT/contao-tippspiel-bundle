@@ -105,7 +105,7 @@ class BonusPredictionService
     public function clubs(int $seasonId): array
     {
         return array_map(
-            'strval',
+            strval(...),
             $this->db->fetchAllKeyValue(
                 'SELECT id, name FROM tl_tippspiel_club WHERE id IN (SELECT homeClub FROM tl_tippspiel_fixture WHERE pid = ? UNION SELECT awayClub FROM tl_tippspiel_fixture WHERE pid = ?) ORDER BY name',
                 [$seasonId, $seasonId],
@@ -224,7 +224,7 @@ class BonusPredictionService
         $schedule = $this->points->schedule($seasonId);
         $first = $this->db->fetchAllKeyValue('SELECT matchday, MIN(kickoff) FROM tl_tippspiel_fixture WHERE pid = ? GROUP BY matchday', [$seasonId]);
         $reached = array_keys(array_filter($first, static fn ($kickoff): bool => (int) $kickoff <= $now));
-        $perQuestion = $this->points->perQuestion($seasonId, [] === $reached ? 0 : max(array_map('intval', $reached)));
+        $perQuestion = $this->points->perQuestion($seasonId, [] === $reached ? 0 : max(array_map(intval(...), $reached)));
         $names = $this->db->fetchAllKeyValue('SELECT id, username FROM tl_member');
         $questions = [];
         $ranking = [];
