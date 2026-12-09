@@ -82,6 +82,14 @@ class MailingService
             return ['sent' => 0, 'failed' => 0];
         }
 
+        // Atomar reservieren, damit Reload, Doppelklick oder Abbruch nie zu einem zweiten Versand führen
+        // shortcut: ein abgebrochener Lauf wird nicht fortgesetzt (sentCount zeigt, wie weit er kam); bei Bedarf je Empfänger protokollieren
+        $claimed = $this->db->executeStatement('UPDATE tl_tippspiel_mailing SET sentAt = ?, sentBy = ?, report = ? WHERE id = ? AND sentAt = 0', [$this->clock->now()->getTimestamp(), $sentBy, 'Versand nicht abgeschlossen.', $mailingId]);
+
+        if (1 !== (int) $claimed) {
+            return ['sent' => 0, 'failed' => 0];
+        }
+
         $list = $this->recipients((string) $mailing['circle']);
         $sent = 0;
         $report = $list['skipped'] ? ["Übersprungen:\n".implode("\n", $list['skipped'])] : [];
@@ -106,6 +114,7 @@ class MailingService
                 }
 
                 ++$sent;
+                $this->db->update('tl_tippspiel_mailing', ['sentCount' => $sent], ['id' => $mailingId]);
             } catch (\Throwable $e) {
                 $errors[] = $member['username'].': '.$e->getMessage();
             }

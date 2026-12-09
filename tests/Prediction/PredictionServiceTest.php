@@ -183,4 +183,11 @@ final class PredictionServiceTest extends TestCase
         $this->assertSame(1, (int) $this->service()->season()['id']);
         $this->assertFalse($this->service()->season(99));
     }
+
+    public function testFinishedFixtureWithFutureKickoffTakesNoPrediction(): void
+    {
+        $this->db->update('tl_tippspiel_fixture', ['status' => 'finished'], ['id' => 10]);
+
+        $this->assertSame([10 => 'closed'], $this->service()->save($this->season, 7, [10 => ['home' => '2', 'away' => '1']])->rejected);
+    }
 }

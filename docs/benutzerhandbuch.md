@@ -138,7 +138,7 @@ Der Menüpunkt **Tippspiel** sammelt alles rund um die Runde:
   ![Tipperliste](images/tipper.jpg)
 
 - **Regeln:** wie die Punkte berechnet werden. Die Regeln legt der Betreiber pro Saison fest, deshalb stehen sie hier und nicht in diesem Handbuch.
-- **Gewinne:** Einsatz, Pott und die Gewinnverteilung nach aktuellem Stand. Wer seinen Einsatz noch nicht bezahlt hat, sieht auf jeder Seite einen Hinweis.
+- **Gewinne:** Einsatz, Pott und die Gewinnverteilung der laufenden Saison nach aktuellem Stand (abgeschlossene Saisons zeigen keine Beträge). Wer seinen Einsatz noch nicht bezahlt hat, sieht auf jeder Seite einen Hinweis.
 
   ![Einsätze und Gewinne](images/einsaetze.jpg)
 
@@ -182,7 +182,7 @@ Mit dem Mond-Symbol oben rechts wechselst du zwischen hellem und dunklem Aussehe
 
 **Ich habe vergessen zu tippen, geht das noch?** Ja, solange das Spiel noch nicht angepfiffen ist (abzüglich der Frist). Danach nicht mehr.
 
-**Ein Spiel wurde verlegt, was passiert mit meinem Tipp?** Dein Tipp bleibt erhalten. Die Tippfrist richtet sich nach dem neuen Anstoß.
+**Ein Spiel wurde verlegt, was passiert mit meinem Tipp?** Dein Tipp bleibt erhalten. Die Tippfrist richtet sich nach dem neuen Anstoß, du kannst bis dahin also wieder ändern.
 
 **Mein Ergebnis wurde falsch gewertet.** Ergebnisse kommen automatisch aus einer öffentlichen Datenquelle. Der Betreiber kann ein Ergebnis von Hand korrigieren; die Punkte werden danach neu berechnet.
 

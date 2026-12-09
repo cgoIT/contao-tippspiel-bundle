@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\EventListener;
 
+use Cgoit\TippspielBundle\Member\DeletedMember;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
 use Contao\Date;
@@ -34,6 +35,11 @@ class StakeListener
     public function sync(DataContainer|null $dc = null): void
     {
         if (null === $dc || !$dc->id || null !== Input::get('act') || null !== Input::get('key')) {
+            return;
+        }
+
+        // Die Liste einer abgeschlossenen Saison bleibt, wie sie ist
+        if (!(int) $this->db->fetchOne('SELECT active FROM tl_tippspiel_season WHERE id = ?', [(int) $dc->id])) {
             return;
         }
 
@@ -69,7 +75,7 @@ class StakeListener
     #[AsCallback('tl_tippspiel_stake', 'list.sorting.child_record')]
     public function label(array $row): string
     {
-        $name = (string) $this->db->fetchOne('SELECT username FROM tl_member WHERE id = ?', [(int) $row['member']]) ?: '#'.$row['member'];
+        $name = (string) $this->db->fetchOne('SELECT username FROM tl_member WHERE id = ?', [(int) $row['member']]) ?: DeletedMember::NAME;
 
         $state = $row['paid']
             ? \sprintf('<span class="tl_green">bezahlt am %s</span>', Date::parse(Date::getNumericDateFormat(), (int) $row['paidAt']))

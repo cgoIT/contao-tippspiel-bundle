@@ -43,16 +43,17 @@ final class ClubMasterDataTest extends TestCase
         $db->insert('tl_tippspiel_club', ['id' => 3, 'name' => 'Böse GmbH', 'abbreviation' => '', 'logoUrl' => 'https://x.test/c.svg', 'logo' => '']);
 
         $http = new MockHttpClient(static fn (string $method, string $url): MockResponse => str_ends_with($url, 'c.svg')
-            ? new MockResponse('<svg><script>alert(1)</script></svg>', ['response_headers' => ['content-type' => 'image/svg+xml']])
+            ? new MockResponse('<svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg"><script>alert(1)</script><s:script>alert(2)</s:script><a href="java&#115;cript:alert(3)"><rect/></a></svg>', ['response_headers' => ['content-type' => 'image/svg+xml']])
             : new MockResponse('<svg xmlns="http://www.w3.org/2000/svg"/>', ['response_headers' => ['content-type' => 'image/svg+xml; charset=utf-8']]));
 
         $result = new ClubMasterData($db, $http, new NullLogger(), $this->dir)->complete();
 
-        $this->assertSame(['abbreviations' => 1, 'logos' => 2], $result);
+        $this->assertSame(['abbreviations' => 1, 'logos' => 3], $result);
         $this->assertSame('FCB', $db->fetchOne('SELECT abbreviation FROM tl_tippspiel_club WHERE id = 1'));
         $this->assertSame('DOR', $db->fetchOne('SELECT abbreviation FROM tl_tippspiel_club WHERE id = 2'));
         $this->assertSame('files/tippspiel/logos/1.svg', $db->fetchOne('SELECT logo FROM tl_tippspiel_club WHERE id = 1'));
         $this->assertFileExists($this->dir.'/files/tippspiel/logos/1.svg');
-        $this->assertSame('', $db->fetchOne('SELECT logo FROM tl_tippspiel_club WHERE id = 3'), 'SVG mit Skript wird abgelehnt');
+        $this->assertSame('files/tippspiel/logos/3.svg', $db->fetchOne('SELECT logo FROM tl_tippspiel_club WHERE id = 3'));
+        $this->assertStringNotContainsString('alert', (string) file_get_contents($this->dir.'/files/tippspiel/logos/3.svg'), 'aktive Inhalte werden entfernt');
     }
 }

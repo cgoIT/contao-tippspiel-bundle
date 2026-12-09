@@ -158,6 +158,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'matchday' => 'Matchday',
     'latest_winners' => 'Winners of matchday %d',
     'points_n' => '%d points',
+    'prizes_closed' => 'This season is over.',
     'prizes_inactive' => 'There are no prizes in this season.',
     'prizes_intro' => '%d players take part. The stake is %s € for the season, the pot is %s €.',
     'prizes_rank_pot' => 'Places 1 to %2$d share %1$s €.',

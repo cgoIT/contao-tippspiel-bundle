@@ -15,14 +15,17 @@ namespace Cgoit\TippspielBundle\Controller;
 use Cgoit\TippspielBundle\Mail\MailService;
 use Cgoit\TippspielBundle\Mail\MailSettingsFactory;
 use Contao\CoreBundle\Framework\ContaoFramework;
+use Contao\CoreBundle\Security\ContaoCorePermissions;
 use Contao\Message;
 use Doctrine\DBAL\Connection;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
@@ -43,6 +46,7 @@ class SendRankingMailController
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         #[Autowire(param: 'contao.csrf_token_name')]
         private readonly string $csrfTokenName,
+        private readonly Security $security,
     ) {
     }
 
@@ -50,6 +54,10 @@ class SendRankingMailController
     {
         if (!$this->csrfTokenManager->isTokenValid(new CsrfToken($this->csrfTokenName, (string) $request->query->get('rt')))) {
             throw new BadRequestHttpException('Ungültiges Anfrage-Token.');
+        }
+
+        if (!$this->security->isGranted(ContaoCorePermissions::USER_CAN_ACCESS_MODULE, 'tippspiel_season')) {
+            throw new AccessDeniedException('Keine Berechtigung für diese Aktion.');
         }
 
         $this->framework->initialize();

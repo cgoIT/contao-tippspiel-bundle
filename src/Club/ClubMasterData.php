@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Club;
 
 use Doctrine\DBAL\Connection;
+use enshrined\svgSanitize\Sanitizer;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
@@ -121,8 +122,15 @@ class ClubMasterData
             return null;
         }
 
-        // shortcut: SVG nur grob auf aktive Inhalte geprüft, bei Zweifel ablehnen; bei Bedarf einen SVG-Sanitizer einsetzen
-        if (!isset(self::TYPES[$type]) || '' === $body || \strlen($body) > 1_000_000 || ('svg' === self::TYPES[$type] && 1 === preg_match('/<script|javascript:|\bon\w+\s*=|<foreignObject/i', $body))) {
+        // SVG kann Skript enthalten und wird unter der eigenen Domain ausgeliefert: nur bereinigt speichern
+        if ('svg' === (self::TYPES[$type] ?? '')) {
+            $sanitizer = new Sanitizer();
+            $sanitizer->removeRemoteReferences(true);
+
+            $body = (string) $sanitizer->sanitize($body);
+        }
+
+        if (!isset(self::TYPES[$type]) || '' === $body || \strlen($body) > 1_000_000) {
             $this->logger->warning(\sprintf('Logo von Verein %d abgelehnt (Typ %s).', $id, $type));
 
             return null;

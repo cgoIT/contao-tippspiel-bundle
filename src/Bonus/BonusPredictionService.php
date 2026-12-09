@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Bonus;
 
+use Cgoit\TippspielBundle\Member\DeletedMember;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Clock\ClockInterface;
 
@@ -178,7 +179,7 @@ class BonusPredictionService
 
                 if ('' === $value) {
                     $answers[$pos] = null;
-                } elseif (null === $row || ('club' === $q['type'] && !isset($clubs[$row['club']]))) {
+                } elseif (false !== strpbrk($value, '<>{}') || null === $row || ('club' === $q['type'] && !isset($clubs[$row['club']]))) {
                     $rejected[$id] = 'invalid';
                     continue 2;
                 } else {
@@ -253,7 +254,7 @@ class BonusPredictionService
                 }
 
                 $entries[$member]['member'] = $member;
-                $entries[$member]['name'] = (string) ($names[$member] ?? '#'.$member);
+                $entries[$member]['name'] = (string) ($names[$member] ?? DeletedMember::NAME);
                 $entries[$member]['answers'][] = (int) $a['club'] > 0 ? ($clubs[(int) $a['club']] ?? '#'.$a['club']) : (string) $a['player'];
                 $entries[$member]['shortAnswers'][] = (int) $a['club'] > 0 ? (string) ($short[(int) $a['club']] ?? '#'.$a['club']) : (string) $a['player'];
                 $entries[$member]['at'] = max($entries[$member]['at'] ?? 0, (int) $a['submittedAt']);
@@ -276,7 +277,7 @@ class BonusPredictionService
         $rows = [];
 
         foreach ($ranking as $member => $points) {
-            $rows[] = ['member' => $member, 'name' => (string) ($names[$member] ?? '#'.$member), 'points' => $points];
+            $rows[] = ['member' => $member, 'name' => (string) ($names[$member] ?? DeletedMember::NAME), 'points' => $points];
         }
 
         return ['questions' => $questions, 'ranking' => $rows];

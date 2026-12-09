@@ -133,6 +133,8 @@ Mit dem Stift öffnest du ein Spiel. Dort kannst du Halbzeit- und Endstand sowie
 - löst keine zweite Ranglisten-Mail aus;
 - lässt sich mit „Korrektur aufheben" zurücknehmen, danach gilt beim nächsten Abgleich wieder der Wert der Datenquelle.
 
+Ein laufendes oder beendetes Spiel nimmt keine Tipps mehr an, auch wenn die Anstoßzeit noch in der Zukunft liegt. Wird ein Spiel dagegen auf einen späteren Termin **verlegt**, öffnet die Tippabgabe wieder.
+
 Weicht die Datenquelle später vom korrigierten Wert ab, wird das im Spiel angezeigt, aber nichts überschrieben. Der Filter „Manuell korrigiert" in der Liste zeigt alle Fälle. Ligen ohne Datenquelle pflegst du über **Neues Spiel** von Hand.
 
 ## Bonusfragen
@@ -201,7 +203,7 @@ Tipper sind normale Contao-Mitglieder in der Gruppe „Tipper". Zusätzlich gibt
 3. Konto aktivieren (Gruppe „Tipper" zuweisen). Der Tipper bekommt automatisch eine Mail, dass er sich anmelden kann.
 4. Ablehnen: Konto löschen. Tipps und Ranglisten bleiben unberührt, nicht freigeschaltete Konten tauchen nirgends auf.
 
-Mitglieder, die nicht mehr mitspielen, **deaktivierst** du, statt sie zu löschen; so bleiben Historie und ewige Rangliste erhalten.
+Mitglieder, die nicht mehr mitspielen, **deaktivierst** du, statt sie zu löschen; so bleiben ihre Namen in Historie und ewiger Rangliste stehen. Löschst du ein Mitglied wirklich, bleiben seine Tipps und Einsätze für die Wertung erhalten, angezeigt wird aber „– gelöschter Tipper –", und seine Einträge in den Mailprotokollen werden entfernt.
 
 ## Einsätze und Preise
 
@@ -223,7 +225,7 @@ Karte **Rundmails senden** (Verwaltung › Rundmails).
 1. **Neue Rundmail:** Betreff und Text erfassen, Empfängerkreis wählen (**alle aktiven Tipper** oder **alle Tipper in der Datenbank**).
 2. Beim Versenden fragt Contao mit der Empfängerzahl zurück. Erst nach Bestätigung geht es los.
 3. Jede Mail geht einzeln raus (keine offene Verteilerliste), die Anrede per Platzhalter. Der Versand läuft über die Warteschlange; ein fehlerhafter Empfänger stoppt den Lauf nicht.
-4. Das **Versandprotokoll** zeigt Zeit, Benutzer, Empfängerzahl und Fehler je Empfänger. Mitglieder ohne E-Mail-Adresse oder mit deaktiviertem Konto werden übersprungen und protokolliert. Ein Datensatz wird nur einmal versendet.
+4. Eine Rundmail gilt schon beim Start des Versands als versendet, damit sie nie doppelt rausgeht. Bricht der Lauf ab, steht „Versand nicht abgeschlossen" im Protokoll und die Empfängerzahl zeigt, wie weit er kam; für den Rest legst du eine neue Rundmail an. Das **Versandprotokoll** zeigt Zeit, Benutzer, Empfängerzahl und Fehler je Empfänger. Mitglieder ohne E-Mail-Adresse oder mit deaktiviertem Konto werden übersprungen und protokolliert. Ein Datensatz wird nur einmal versendet.
 
 ### Ranglisten-Mail
 
@@ -241,8 +243,8 @@ Karte **Punktabzüge** (in der Saison: Punktkorrekturen): Hier erfasst du Abzüg
 
 1. Letzte Ergebnisse abgleichen, Bonusfragen **lösen**.
 2. Unter **Meistersterne** den Meister eintragen. Ist das Feld leer, wird der Erste der Rangliste vorgeschlagen; bei Punktgleichheit sind mehrere Meister möglich. Die Sterne erscheinen in Ranglisten und Tipperübersicht.
-3. Preise und Einsätze prüfen, Gewinner informieren (Rundmail).
-4. Saison auf **inaktiv** stellen, neue Saison anlegen und Bonusfragen aus der Vorsaison übernehmen.
+3. **Solange die Saison noch aktiv ist:** die Einsatzliste einmal öffnen, Einsätze und Gewinnbeträge prüfen, notieren und auszahlen, Gewinner informieren (Rundmail).
+4. Saison auf **inaktiv** stellen. Damit ist sie eingefroren: Es zählt nur noch die gespeicherte Einsatzliste, neue Mitglieder ändern nichts mehr, und die Seite „Gewinne" zeigt für diese Saison keine Beträge mehr (die Reihenfolge steht in Rang- und Siegerliste). Danach neue Saison anlegen und Bonusfragen aus der Vorsaison übernehmen.
 
 ## Automatik: Cron und Konsolenbefehle
 

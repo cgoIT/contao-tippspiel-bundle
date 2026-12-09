@@ -43,7 +43,10 @@ class TippspielPrizesController extends AbstractContentElementController
         $template->set('no_season', false === $season);
         $template->set('inactive', false !== $season && !(int) $season['prizesActive']);
 
-        if (!$user instanceof FrontendUser || false === $season || !(int) $season['prizesActive']) {
+        // Abgeschlossene Saisons zeigen keine Beträge mehr; die Reihenfolge steht in Rang- und Siegerliste
+        $template->set('closed', false !== $season && !(int) $season['active']);
+
+        if (!$user instanceof FrontendUser || false === $season || !(int) $season['prizesActive'] || !(int) $season['active']) {
             return $template->getResponse();
         }
 

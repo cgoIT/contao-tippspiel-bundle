@@ -14,6 +14,7 @@ namespace Cgoit\TippspielBundle\Ranking;
 
 use Cgoit\TippspielBundle\Bonus\BonusPointsService;
 use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
+use Cgoit\TippspielBundle\Member\DeletedMember;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use Doctrine\DBAL\Connection;
 
@@ -80,7 +81,7 @@ class SeasonRankingService
         ) as $tip) {
             $member = (int) $tip['member'];
             $predictions[(int) $tip['matchday']][$member][(int) $tip['fixture']] = new Scoreline((int) $tip['goalsHome'], (int) $tip['goalsAway']);
-            $names[$member] = (string) ($tip['username'] ?? '') ?: '#'.$member;
+            $names[$member] = (string) ($tip['username'] ?? '') ?: DeletedMember::NAME;
         }
 
         $rules = SeasonRules::scoring($season);
@@ -118,7 +119,7 @@ class SeasonRankingService
             $rows[] = [
                 'member' => $member,
                 'stats' => $row->stats,
-                'name' => $names[$member] ?? '#'.$member,
+                'name' => $names[$member] ?? DeletedMember::NAME,
                 'own' => $member === $viewerId,
                 'place' => $row->place,
                 'previousPlace' => $before,

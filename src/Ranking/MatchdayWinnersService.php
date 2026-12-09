@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Ranking;
 
+use Cgoit\TippspielBundle\Member\DeletedMember;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use Doctrine\DBAL\Connection;
 
@@ -73,7 +74,7 @@ class MatchdayWinnersService
         ) as $tip) {
             $member = (int) $tip['member'];
             $predictions[(int) $tip['matchday']][$member][(int) $tip['fixture']] = new Scoreline((int) $tip['goalsHome'], (int) $tip['goalsAway']);
-            $names[$member] = (string) ($tip['username'] ?? '') ?: '#'.$member;
+            $names[$member] = (string) ($tip['username'] ?? '') ?: DeletedMember::NAME;
         }
 
         $rules = SeasonRules::scoring($season);
@@ -95,7 +96,7 @@ class MatchdayWinnersService
 
             foreach ($this->builder->build(array_values(array_filter($stats, static fn (RankingStats $s): bool => $s->tips > 0))) as $row) {
                 if (1 === $row->place) {
-                    $winners[] = ['member' => $row->stats->memberId, 'name' => $names[$row->stats->memberId] ?? '#'.$row->stats->memberId];
+                    $winners[] = ['member' => $row->stats->memberId, 'name' => $names[$row->stats->memberId] ?? DeletedMember::NAME];
                     $points = $row->stats->points;
                     $count[$row->stats->memberId] = ($count[$row->stats->memberId] ?? 0) + 1;
                 }
@@ -121,7 +122,7 @@ class MatchdayWinnersService
         $wins = [];
 
         foreach ($count as $member => $n) {
-            $wins[] = ['member' => $member, 'name' => $names[$member] ?? '#'.$member, 'count' => $n];
+            $wins[] = ['member' => $member, 'name' => $names[$member] ?? DeletedMember::NAME, 'count' => $n];
         }
 
         usort($wins, static fn (array $a, array $b): int => $b['count'] <=> $a['count'] ?: strcasecmp($a['name'], $b['name']));

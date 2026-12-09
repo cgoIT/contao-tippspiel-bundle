@@ -28,7 +28,7 @@ final class PrizeServiceTest extends TestCase
     /**
      * @var array<string, mixed>
      */
-    private array $season = ['id' => 1, 'scoringMode' => 'goal_deviation', 'maxPoints' => 10, 'pointsPerDeviation' => 1, 'minPoints' => 1, 'exactBonus' => 2, 'classicExactPoints' => 4, 'classicDifferencePoints' => 3, 'classicTendencyPoints' => 2, 'bonusActive' => 0, 'bonusPoints' => 10, 'bonusRequiredHits' => 9, 'bonusMinimumAccuracy' => 1, 'closingLeadMinutes' => 0, 'prizesActive' => 1, 'stakeAmount' => '20.00', 'prizeMode' => 'percentage', 'prizeMatchdayWin' => '0', 'prizeHighest' => '0', 'prizeHighestMode' => 'shared'];
+    private array $season = ['id' => 1, 'active' => 1, 'scoringMode' => 'goal_deviation', 'maxPoints' => 10, 'pointsPerDeviation' => 1, 'minPoints' => 1, 'exactBonus' => 2, 'classicExactPoints' => 4, 'classicDifferencePoints' => 3, 'classicTendencyPoints' => 2, 'bonusActive' => 0, 'bonusPoints' => 10, 'bonusRequiredHits' => 9, 'bonusMinimumAccuracy' => 1, 'closingLeadMinutes' => 0, 'prizesActive' => 1, 'stakeAmount' => '20.00', 'prizeMode' => 'percentage', 'prizeMatchdayWin' => '0', 'prizeHighest' => '0', 'prizeHighestMode' => 'shared'];
 
     protected function setUp(): void
     {
@@ -139,5 +139,18 @@ final class PrizeServiceTest extends TestCase
         $this->assertTrue($this->service()->owes($this->season, 8));
         $this->assertFalse($this->service()->owes($this->season, 10), 'wer nicht zahlt, bekommt keinen Hinweis');
         $this->assertFalse($this->service()->owes(['prizesActive' => 0] + $this->season, 8));
+    }
+
+    public function testFinishedSeasonOnlyCountsItsStakeList(): void
+    {
+        $this->db->insert('tl_tippspiel_stake', ['pid' => 1, 'member' => 7, 'paid' => 1]);
+        $this->db->insert('tl_tippspiel_stake', ['pid' => 1, 'member' => 8, 'paid' => 0]);
+
+        $closed = ['active' => 0] + $this->season;
+
+        $payments = $this->service()->payments($closed);
+
+        $this->assertSame([2, 1], [$payments['due'], $payments['paid']], 'später dazugekommene Mitglieder zählen nicht');
+        $this->assertFalse($this->service()->owes($closed, 8));
     }
 }

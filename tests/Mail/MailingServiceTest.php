@@ -55,6 +55,8 @@ final class MailingServiceTest extends TestCase
             ->method('sendNotification')
             ->willReturnCallback(
                 function (int $id, array $t) use (&$tokens): ReceiptCollection {
+                    $this->assertGreaterThan(0, (int) $this->db->fetchOne('SELECT sentAt FROM tl_tippspiel_mailing WHERE id = 1'), 'vor dem ersten Versand reserviert');
+
                     if ('e' === $t['member_username']) {
                         throw new \RuntimeException('smtp');
                     }

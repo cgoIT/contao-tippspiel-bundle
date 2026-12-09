@@ -82,7 +82,7 @@ class PredictionService
         );
 
         foreach ($rows as &$row) {
-            $row['open'] = $window->isOpen((int) $row['kickoff'], $now);
+            $row['open'] = 'scheduled' === $row['status'] && $window->isOpen((int) $row['kickoff'], $now);
             $row['closesAt'] = $window->closesAt((int) $row['kickoff']);
         }
 
@@ -104,13 +104,16 @@ class PredictionService
             function () use ($season, $memberId, $input, $window, $now, &$saved, &$deleted, &$rejected): void {
                 foreach ($input as $fixtureId => $goals) {
                     $fixtureId = (int) $fixtureId;
-                    $kickoff = $this->db->fetchOne('SELECT kickoff FROM tl_tippspiel_fixture WHERE id = ? AND pid = ?', [$fixtureId, (int) $season['id']]);
+                    $fixture = $this->db->fetchAssociative('SELECT kickoff, status FROM tl_tippspiel_fixture WHERE id = ? AND pid = ?', [$fixtureId, (int) $season['id']]);
 
-                    if (false === $kickoff) {
+                    if (false === $fixture) {
                         $rejected[$fixtureId] = 'invalid';
 
                         continue;
                     }
+
+                    // Offen bis zum Tippschluss; ein laufendes oder (auch von Hand) beendetes Spiel nimmt nie Tipps an
+                    $open = 'scheduled' === $fixture['status'] && $window->isOpen((int) $fixture['kickoff'], $now);
 
                     $home = trim((string) ($goals['home'] ?? ''));
                     $away = trim((string) ($goals['away'] ?? ''));
@@ -118,7 +121,7 @@ class PredictionService
 
                     if ('' === $home && '' === $away) {
                         // Leer lassen ändert nichts, außer ein offener Tipp wird bewusst zurückgenommen
-                        if (false !== $existing && $window->isOpen((int) $kickoff, $now)) {
+                        if (false !== $existing && $open) {
                             $this->db->delete('tl_tippspiel_prediction', ['id' => $existing['id']]);
                             ++$deleted;
                         }
@@ -143,7 +146,7 @@ class PredictionService
                         continue;
                     }
 
-                    if (!$window->isOpen((int) $kickoff, $now)) {
+                    if (!$open) {
                         $rejected[$fixtureId] = 'closed';
 
                         continue;

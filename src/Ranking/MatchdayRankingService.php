@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Cgoit\TippspielBundle\Ranking;
 
 use Cgoit\TippspielBundle\Fixture\LiveScoreProvider;
+use Cgoit\TippspielBundle\Member\DeletedMember;
 use Cgoit\TippspielBundle\Prediction\PredictionWindow;
 use Cgoit\TippspielBundle\Scoring\Scoreline;
 use Doctrine\DBAL\Connection;
@@ -98,7 +99,7 @@ class MatchdayRankingService
             $member = (int) $tip['member'];
             $predictions[$member][(int) $tip['fixture']] = new Scoreline((int) $tip['goalsHome'], (int) $tip['goalsAway']);
             $raw[$member][(int) $tip['fixture']] = $tip;
-            $names[$member] = (string) ($tip['username'] ?? '') ?: '#'.$member;
+            $names[$member] = (string) ($tip['username'] ?? '') ?: DeletedMember::NAME;
         }
 
         $scored = $this->scorer->score($results, $predictions, SeasonRules::scoring($season), SeasonRules::matchdayBonus($season));

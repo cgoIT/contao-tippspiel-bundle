@@ -10,6 +10,8 @@
         <p class="tippspiel-notice">{{ 'tippspiel.no_season'|trans }}</p>
     {% elseif inactive %}
         <p class="tippspiel-notice">{{ 'tippspiel.prizes_inactive'|trans }}</p>
+    {% elseif closed %}
+        <p class="tippspiel-notice">{{ 'tippspiel.prizes_closed'|trans }}</p>
     {% else %}
         <dl class="tippspiel-facts">
             <div><dt>{{ 'tippspiel.prizes_players'|trans }}</dt><dd>{{ data.payers }}</dd></div>

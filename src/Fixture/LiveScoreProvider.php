@@ -26,7 +26,7 @@ class LiveScoreProvider
 
     public function score(int $fixtureId): Scoreline
     {
-        $goal = $this->db->fetchAssociative('SELECT scoreHome, scoreAway FROM tl_tippspiel_goal WHERE pid = ? ORDER BY minute DESC, id DESC LIMIT 1', [$fixtureId]);
+        $goal = $this->db->fetchAssociative('SELECT scoreHome, scoreAway FROM tl_tippspiel_goal WHERE pid = ? ORDER BY scoreHome + scoreAway DESC, id DESC LIMIT 1', [$fixtureId]);
 
         return false === $goal ? new Scoreline(0, 0) : new Scoreline((int) $goal['scoreHome'], (int) $goal['scoreAway']);
     }

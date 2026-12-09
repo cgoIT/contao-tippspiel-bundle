@@ -170,4 +170,15 @@ final class BonusPredictionServiceTest extends TestCase
         $this->assertSame(5, (int) $this->db->fetchOne('SELECT playerId FROM tl_tippspiel_bonus_prediction WHERE position = 1'));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT playerId FROM tl_tippspiel_bonus_prediction WHERE position = 2'));
     }
+
+    public function testMarkupAndInsertTagsInFreeTextAnswersAreRejected(): void
+    {
+        $this->db->insert('tl_tippspiel_bonus_question', ['id' => 2, 'pid' => 1, 'title' => 'Torschützenkönig', 'type' => 'player', 'answers' => 1, 'active' => 1, 'endsAt' => self::T0 + 1000, 'calcMatchday' => 1, 'sorting' => 2]);
+
+        foreach (['<img src=x onerror=alert(1)>', '{{insert_content::42}}'] as $value) {
+            $this->assertSame([2 => 'invalid'], $this->service()->save(1, 7, [2 => [1 => $value]])['rejected']);
+        }
+
+        $this->assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_tippspiel_bonus_prediction'));
+    }
 }

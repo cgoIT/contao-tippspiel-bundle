@@ -14,13 +14,16 @@ namespace Cgoit\TippspielBundle\Controller;
 
 use Cgoit\TippspielBundle\Bonus\TopScorerService;
 use Contao\CoreBundle\Framework\ContaoFramework;
+use Contao\CoreBundle\Security\ContaoCorePermissions;
 use Contao\Message;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
@@ -38,6 +41,7 @@ class TopScorersController
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         #[Autowire(param: 'contao.csrf_token_name')]
         private readonly string $csrfTokenName,
+        private readonly Security $security,
     ) {
     }
 
@@ -47,16 +51,20 @@ class TopScorersController
             throw new BadRequestHttpException('Ungültiges Anfrage-Token.');
         }
 
+        if (!$this->security->isGranted(ContaoCorePermissions::USER_CAN_ACCESS_MODULE, 'tippspiel_season')) {
+            throw new AccessDeniedException('Keine Berechtigung für diese Aktion.');
+        }
+
         $this->framework->initialize();
         $result = $this->scorers->apply($id);
 
         if (null === $result) {
             Message::addError('Das ist keine Spielerfrage.');
         } else {
-            Message::addConfirmation(\sprintf('Torschützenkönig: %s. Als Schreibweise zugeordnet: %s.', implode(', ', $result['added']) ?: 'nichts Neues', implode(', ', $result['aliases']) ?: 'keine'));
+            Message::addConfirmation(\sprintf('Torschützenkönig: %s. Als Schreibweise zugeordnet: %s.', htmlspecialchars(implode(', ', $result['added'])) ?: 'nichts Neues', htmlspecialchars(implode(', ', $result['aliases'])) ?: 'keine'));
 
             if ([] !== $result['unmatched']) {
-                Message::addInfo('Nicht zugeordnete Tipps (bei Bedarf als weitere Lösung eintragen): '.implode(', ', $result['unmatched']));
+                Message::addInfo('Nicht zugeordnete Tipps (bei Bedarf als weitere Lösung eintragen): '.htmlspecialchars(implode(', ', $result['unmatched'])));
             }
         }
 

@@ -39,6 +39,8 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
         'dataContainer' => DC_Table::class,
         'ctable' => ['tl_tippspiel_fixture', 'tl_tippspiel_season_club', 'tl_tippspiel_adjustment', 'tl_tippspiel_bonus_question', 'tl_tippspiel_stake', 'tl_tippspiel_prize'],
         'switchToEdit' => true,
+        // Liga und Startjahr sind eindeutig, und Einsätze dürfen nicht mitkopiert werden
+        'notCopyable' => true,
         'enableVersioning' => true,
         'sql' => [
             'keys' => [
@@ -69,7 +71,6 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'adjustments' => ['href' => 'table=tl_tippspiel_adjustment', 'icon' => 'edit.svg'],
             'importFixtures' => ['icon' => 'sync.svg'],
             'sendRanking' => ['icon' => 'resend.svg'],
-            'copy',
             'delete',
             'show',
         ],

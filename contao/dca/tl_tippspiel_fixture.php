@@ -146,7 +146,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_fixture'] = [
         // Spiel-ID der Datenquelle; leer bei von Hand angelegten Spielen
         'externalId' => [
             'inputType' => 'text',
-            'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
+            'eval' => ['rgxp' => 'natural', 'doNotCopy' => true, 'tl_class' => 'w50'],
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
             'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
         ],

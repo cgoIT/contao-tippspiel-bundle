@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Cgoit\TippspielBundle\Prize;
 
+use Cgoit\TippspielBundle\Member\DeletedMember;
 use Cgoit\TippspielBundle\Ranking\MatchdayWinnersService;
 use Cgoit\TippspielBundle\Ranking\RankingBuilder;
 use Cgoit\TippspielBundle\Ranking\SeasonRankingService;
@@ -39,7 +40,7 @@ class PrizeService
      */
     public function payments(array $season): array
     {
-        $payers = $this->payers((int) $season['id']);
+        $payers = $this->payers($season);
         $paid = array_map(intval(...), $this->db->fetchFirstColumn('SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1', [(int) $season['id']]));
         $open = array_diff($payers, $paid);
         $names = $this->names();
@@ -50,7 +51,7 @@ class PrizeService
             'due' => \count($payers),
             'paid' => \count(array_intersect($payers, $paid)),
             'paidSum' => $stake * \count(array_intersect($payers, $paid)),
-            'open' => array_values(array_map(static fn (int $id): string => $names[$id] ?? '#'.$id, $open)),
+            'open' => array_values(array_map(static fn (int $id): string => $names[$id] ?? DeletedMember::NAME, $open)),
         ];
     }
 
@@ -61,7 +62,7 @@ class PrizeService
      */
     public function owes(array $season, int $memberId): bool
     {
-        if (!(int) ($season['prizesActive'] ?? 0)) {
+        if (!(int) ($season['prizesActive'] ?? 0) || !(int) $season['active']) {
             return false;
         }
 
@@ -81,7 +82,7 @@ class PrizeService
     public function distribution(array $season, int $viewerId): array
     {
         $seasonId = (int) $season['id'];
-        $payers = $this->payers($seasonId);
+        $payers = $this->payers($season);
         $stake = (float) $season['stakeAmount'];
         $pot = $stake * \count($payers);
         $mode = 'fixed' === ($season['prizeMode'] ?? '') ? 'fixed' : 'percentage';
@@ -108,7 +109,7 @@ class PrizeService
         }
 
         $names = $this->names();
-        $name = static fn (int $id): string => $names[$id] ?? '#'.$id;
+        $name = static fn (int $id): string => $names[$id] ?? DeletedMember::NAME;
 
         // Plätze nur unter den Zahlungspflichtigen; Gleichplatzierte teilen die Summe der von ihnen belegten Gewinnränge
         $stats = array_values(array_map(static fn (array $row) => $row['stats'], array_filter($this->ranking->build($season, $viewerId)['rows'], static fn (array $row): bool => \in_array($row['member'], $payers, true))));
@@ -166,18 +167,20 @@ class PrizeService
     }
 
     /**
-     * @return list<int> Teilnehmer mit Einsatzpflicht (nicht deaktiviert) und wer schon bezahlt hat, auch wenn er inzwischen deaktiviert wurde
+     * Läuft die Saison, zahlt jeder aktive Tipper mit Einsatzpflicht (und wer schon bezahlt hat). Eine abgeschlossene Saison
+     * ist eingefroren: Es zählt nur die gespeicherte Einsatzliste, spätere Mitglieder ändern nichts mehr.
+     *
+     * @param array<string, mixed> $season
+     *
+     * @return list<int>
      */
-    private function payers(int $seasonId): array
+    private function payers(array $season): array
     {
-        return array_map(
-            intval(...),
-            $this->db->fetchFirstColumn(
-                "SELECT id FROM tl_member WHERE tippspielPaysStake = 1 AND disable = ''
-                 UNION SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1",
-                [$seasonId],
-            ),
-        );
+        $sql = (int) $season['active']
+            ? "SELECT id FROM tl_member WHERE tippspielPaysStake = 1 AND disable = '' UNION SELECT member FROM tl_tippspiel_stake WHERE pid = ? AND paid = 1"
+            : 'SELECT member FROM tl_tippspiel_stake WHERE pid = ?';
+
+        return array_map(intval(...), $this->db->fetchFirstColumn($sql, [(int) $season['id']]));
     }
 
     /**
