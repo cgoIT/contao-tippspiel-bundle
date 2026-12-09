@@ -74,7 +74,8 @@ class PlayerLinker
                 continue;
             }
 
-            $id = $this->lookup->find($seasonId, (string) $goal['scorer'], (int) $goal['club']);
+            // Erst im Kader des Vereins, der das Tor erzielt hat; sonst in der ganzen Saison (Wechsel während der Saison)
+            $id = $this->lookup->find($seasonId, (string) $goal['scorer'], (int) $goal['club']) ?: $this->lookup->find($seasonId, (string) $goal['scorer']);
 
             if ($id > 0) {
                 $this->db->insert('tl_tippspiel_player_source', ['pid' => $id, 'tstamp' => time(), 'externalId' => $external, 'name' => trim((string) $goal['scorer'])]);
