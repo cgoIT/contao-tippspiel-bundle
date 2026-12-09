@@ -130,7 +130,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'bonus_pick_club' => 'Choose club',
     'bonus_pick_player' => 'Choose player',
     'bonus_pick_club_first' => 'Choose a club first',
-    'bonus_squad_source' => 'Squads: %s, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" rel="noopener">CC BY-SA 4.0</a>, data adapted',
+    'bonus_squad_source' => 'Squads: %s, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener">CC BY-SA 4.0</a>, data adapted',
     'bonus_answer_n' => 'Answer %d',
     'bonus_overall' => 'Overall standing',
     'bonus_ranking' => 'Bonus ranking',
