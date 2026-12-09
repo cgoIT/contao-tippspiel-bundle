@@ -53,7 +53,7 @@ class WikipediaSquadParser
                 if ('' === $last) {
                     [$first, $last] = ['', $first];
                 }
-            } elseif (1 === preg_match('/\|\s*(?:style="[^"]*"\s*\|\s*)?\[\[(?:[^\]|]*\|)?([^\]|]+)\]\](?:<sup>.*?<\/sup>)?\s*(?:\|\||$)/mu', $row, $m)) {
+            } elseif (1 === preg_match('/^\|\s*(?:\{\{0\}\}\s*)?\d{1,2}\s*\|\|\s*(?:\{\{[^{}]*\}\})?\s*\|\|\s*(?:style="[^"]*"\s*\|\s*)?\[\[(?!Datei:|File:|Bild:)(?:[^\]|]*\|)?([^\]|]+)\]\]/mu', $row, $m)) {
                 // Spieler ohne Vor- und Nachname-Vorlage, nur als Verweis (zum Beispiel „Rômulo“)
                 $words = preg_split('/\s+/u', trim($m[1])) ?: [];
                 $last = (string) array_pop($words);

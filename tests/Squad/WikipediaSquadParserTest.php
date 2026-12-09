@@ -34,6 +34,9 @@ class WikipediaSquadParserTest extends TestCase
         |-
         | 40 || {{BRA|#}} ||style="text-align:left"| [[Rômulo Cardoso|Rômulo]]<sup>1</sup> ||data-sort-value="4"| Sturm || {{Alter|2002|2|8|2026|8|29}} || ||
         |-
+        |[[Datei:Trainer Foto.png|280px]]
+        {{Alter|1980|12|20|2026|8|28}} || Sturm || ||
+        |-
         | 99 || || style="text-align:left" {{PersonZelle||Raphinha}} || data-sort-value="4"| Sturm || || ||
         |}
 
