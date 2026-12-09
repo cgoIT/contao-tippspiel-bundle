@@ -31,6 +31,7 @@ class PlayerListListenerTest extends TestCase
             'CREATE TABLE tl_tippspiel_squad (id INTEGER PRIMARY KEY, pid INTEGER, club INTEGER, player INTEGER)',
             'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT)',
             'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY, yearStart INTEGER)',
+            'CREATE TABLE tl_tippspiel_player_source (id INTEGER PRIMARY KEY, pid INTEGER, externalId INTEGER)',
         ] as $sql) {
             $db->executeStatement($sql);
         }
@@ -42,16 +43,19 @@ class PlayerListListenerTest extends TestCase
         $db->insert('tl_tippspiel_squad', ['pid' => 1, 'club' => 1, 'player' => 7]);
         $db->insert('tl_tippspiel_squad', ['pid' => 2, 'club' => 2, 'player' => 7]);
 
+        $db->insert('tl_tippspiel_player_source', ['pid' => 8, 'externalId' => 55]);
+        $db->insert('tl_tippspiel_player_source', ['pid' => 8, 'externalId' => 56]);
+
         $listener = new PlayerListListener($db, new RequestStack(), $this->createStub(RouterInterface::class));
         $dc = $this->createStub(DataContainer::class);
 
-        $unlinked = $listener->label(['id' => 7, 'externalId' => 0], '', $dc, ['Max Muster', '01.02.1990', '', '0']);
+        $unlinked = $listener->label(['id' => 7], '', $dc, ['Max Muster', '01.02.1990', '', '0']);
         $this->assertSame('<span class="tl_red">Max Muster</span>', $unlinked[0]);
         $this->assertSame('SV Beta (2026/27), FC Alpha (2025/26)', $unlinked[2]);
         $this->assertSame('<span class="tl_red">nicht zugeordnet</span>', $unlinked[3]);
 
-        $linked = $listener->label(['id' => 7, 'externalId' => 55], '', $dc, ['Max Muster', '01.02.1990', '', '55']);
-        $this->assertSame(['Max Muster', '01.02.1990', 'SV Beta (2026/27), FC Alpha (2025/26)', '55'], $linked);
-        $this->assertSame('-', $listener->label(['id' => 99, 'externalId' => 1], '', $dc, ['X', '', '', '1'])[2]);
+        $linked = $listener->label(['id' => 8], '', $dc, ['Max Muster', '01.02.1990', '', '']);
+        $this->assertSame(['Max Muster', '01.02.1990', '-', '55, 56'], $linked);
+        $this->assertSame('-', $listener->label(['id' => 99], '', $dc, ['X', '', '', '1'])[2]);
     }
 }

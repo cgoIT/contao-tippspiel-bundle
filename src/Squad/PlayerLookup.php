@@ -37,6 +37,9 @@ class PlayerLookup
             $name = trim($m[2]).' '.trim($m[1]);
         }
 
+        // „M.Schmetgens“ wie „M. Schmetgens“ behandeln
+        $name = (string) preg_replace('/\.(?=\p{L})/u', '. ', $name);
+
         if ('' === $name) {
             return 0;
         }
@@ -60,6 +63,24 @@ class PlayerLookup
             return 0;
         }
 
+        // Dieselben Namensbestandteile in anderer Reihenfolge oder mit zusätzlichem Namen („Jae-sung Lee“ / „Lee Jae-sung“, „David Mokwa“ / „David Mokwa Ntusu“)
+        $wanted = $this->tokens($name);
+        $contained = array_keys(array_filter($players, function (string $n) use ($wanted): bool {
+            $have = $this->tokens($n);
+            $small = \count($wanted) <= \count($have) ? $wanted : $have;
+            $large = $small === $wanted ? $have : $wanted;
+
+            return \count($small) >= 2 && [] === array_diff($small, $large);
+        }));
+
+        if (1 === \count($contained)) {
+            return (int) $contained[0];
+        }
+
+        if ([] !== $contained) {
+            return 0;
+        }
+
         [$initial, $surname] = $this->parts($name);
         $similar = array_keys(array_filter($players, function (string $n) use ($initial, $surname): bool {
             [$i, $s] = $this->parts($n);
@@ -68,6 +89,14 @@ class PlayerLookup
         }));
 
         return 1 === \count($similar) ? (int) $similar[0] : 0;
+    }
+
+    /**
+     * @return list<string> Namensbestandteile ohne Punkte, normalisiert
+     */
+    private function tokens(string $name): array
+    {
+        return array_values(array_filter(explode(' ', str_replace('.', '', substr(AnswerKey::player($name), 2)))));
     }
 
     /**

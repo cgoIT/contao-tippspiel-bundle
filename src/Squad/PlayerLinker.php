@@ -51,14 +51,14 @@ class PlayerLinker
     }
 
     /**
-     * Merkt sich bei Spielern des Kaders die Torschützen-Kennung der Spieldatenquelle, damit Tore später über die ID zugeordnet werden.
+     * Merkt sich zu Spielern des Kaders die Torschützen-Kennungen der Spieldatenquelle (auch mehrere je Spieler), damit Tore über die ID zugeordnet werden.
      *
      * @return int Anzahl neu verknüpfter Spieler
      */
     public function linkGoals(int $seasonId): int
     {
         $linked = 0;
-        $known = array_flip(array_map('intval', $this->db->fetchFirstColumn('SELECT externalId FROM tl_tippspiel_player WHERE externalId > 0')));
+        $known = array_flip(array_map('intval', $this->db->fetchFirstColumn('SELECT externalId FROM tl_tippspiel_player_source')));
 
         $goals = $this->db->fetchAllAssociative(
             "SELECT DISTINCT g.scorerExternalId, g.scorer, CASE WHEN g.scoringSide = 'home' THEN f.homeClub ELSE f.awayClub END AS club
@@ -76,8 +76,8 @@ class PlayerLinker
 
             $id = $this->lookup->find($seasonId, (string) $goal['scorer'], (int) $goal['club']);
 
-            if ($id > 0 && 0 === (int) $this->db->fetchOne('SELECT externalId FROM tl_tippspiel_player WHERE id = ?', [$id])) {
-                $this->db->update('tl_tippspiel_player', ['externalId' => $external], ['id' => $id]);
+            if ($id > 0) {
+                $this->db->insert('tl_tippspiel_player_source', ['pid' => $id, 'tstamp' => time(), 'externalId' => $external, 'name' => trim((string) $goal['scorer'])]);
                 $known[$external] = true;
                 ++$linked;
             }

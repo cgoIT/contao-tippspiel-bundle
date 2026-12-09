@@ -176,7 +176,7 @@ class TopScorerService
     private function playerId(int $seasonId, string $name): int
     {
         $id = $this->db->fetchOne(
-            'SELECT p.id FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid JOIN tl_tippspiel_player p ON p.externalId = g.scorerExternalId WHERE f.pid = ? AND g.scorer = ? AND g.scorerExternalId > 0 LIMIT 1',
+            'SELECT p.pid FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid JOIN tl_tippspiel_player_source p ON p.externalId = g.scorerExternalId WHERE f.pid = ? AND g.scorer = ? AND g.scorerExternalId > 0 LIMIT 1',
             [$seasonId, $name],
         );
 

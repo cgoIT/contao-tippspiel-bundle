@@ -48,7 +48,7 @@ class PlayerListListener
         }
 
         if ($this->active()) {
-            $GLOBALS['TL_DCA']['tl_tippspiel_player']['list']['sorting']['filter'][] = ['externalId = ?', 0];
+            $GLOBALS['TL_DCA']['tl_tippspiel_player']['list']['sorting']['filter'][] = ['id NOT IN (SELECT pid FROM tl_tippspiel_player_source)'];
         }
 
         if (null === $request || $request->query->has('act')) {
@@ -57,7 +57,7 @@ class PlayerListListener
 
         $scorers = $this->db->fetchAllKeyValue(
             "SELECT DISTINCT g.scorerExternalId, g.scorer FROM tl_tippspiel_goal g JOIN tl_tippspiel_fixture f ON f.id = g.pid JOIN tl_tippspiel_season s ON s.id = f.pid
-             LEFT JOIN tl_tippspiel_player p ON p.externalId = g.scorerExternalId
+             LEFT JOIN tl_tippspiel_player_source p ON p.externalId = g.scorerExternalId
              WHERE s.active = 1 AND g.ownGoal = 0 AND g.scorerExternalId > 0 AND g.scorer <> '' AND p.id IS NULL ORDER BY g.scorer",
         );
 
@@ -74,7 +74,7 @@ class PlayerListListener
 
     /**
      * @param array<string, mixed> $row
-     * @param list<string>         $args die von Contao bereits aufbereiteten Spalten: Name, Geburtsdatum, Verein, Kennung
+     * @param list<string>         $args die von Contao bereits aufbereiteten Spalten: Name, Geburtsdatum, Verein, Kennungen
      *
      * @return list<string>
      */
@@ -88,9 +88,13 @@ class PlayerListListener
 
         $args[2] = implode(', ', array_map(static fn (array $c): string => \sprintf('%s (%d/%02d)', $c['name'], $c['yearStart'], ($c['yearStart'] + 1) % 100), $clubs)) ?: '-';
 
-        if (0 === (int) $row['externalId']) {
+        $ids = $this->db->fetchFirstColumn('SELECT externalId FROM tl_tippspiel_player_source WHERE pid = ? ORDER BY externalId', [$row['id']]);
+
+        if ([] === $ids) {
             $args[0] = '<span class="tl_red">'.$args[0].'</span>';
             $args[3] = '<span class="tl_red">'.$GLOBALS['TL_LANG']['tl_tippspiel_player']['notLinked'].'</span>';
+        } else {
+            $args[3] = implode(', ', $ids);
         }
 
         return $args;

@@ -23,7 +23,7 @@ $GLOBALS['BE_MOD']['tippspiel'] = [
         'tables' => ['tl_tippspiel_club'],
     ],
     'tippspiel_player' => [
-        'tables' => ['tl_tippspiel_player'],
+        'tables' => ['tl_tippspiel_player', 'tl_tippspiel_player_source'],
     ],
 ];
 

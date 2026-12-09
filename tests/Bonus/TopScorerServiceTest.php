@@ -35,7 +35,8 @@ class TopScorerServiceTest extends TestCase
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER, player TEXT, playerId INTEGER DEFAULT 0)',
             'CREATE TABLE tl_tippspiel_bonus_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, question INTEGER, player TEXT, playerId INTEGER DEFAULT 0)',
-            'CREATE TABLE tl_tippspiel_player (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, externalId INTEGER DEFAULT 0)',
+            'CREATE TABLE tl_tippspiel_player (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)',
+            'CREATE TABLE tl_tippspiel_player_source (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, externalId INTEGER, name TEXT DEFAULT \'\')',
             'CREATE TABLE tl_tippspiel_squad (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, club INTEGER, player INTEGER)',
         ] as $sql) {
             $this->db->executeStatement($sql);
@@ -86,7 +87,8 @@ class TopScorerServiceTest extends TestCase
 
     public function testApplyStoresPlayerIdOfScorerAndCountsTipsWithThatId(): void
     {
-        $this->db->insert('tl_tippspiel_player', ['id' => 9, 'name' => 'Harry Kane', 'externalId' => 55]);
+        $this->db->insert('tl_tippspiel_player', ['id' => 9, 'name' => 'Harry Kane']);
+        $this->db->insert('tl_tippspiel_player_source', ['pid' => 9, 'externalId' => 55]);
         $this->db->executeStatement("UPDATE tl_tippspiel_goal SET scorerExternalId = 55 WHERE scorer = 'H. Kane'");
         $this->db->insert('tl_tippspiel_bonus_prediction', ['question' => 1, 'player' => 'Harry Kane', 'playerId' => 9]);
 

@@ -39,7 +39,8 @@ class SquadImporterTest extends TestCase
             "CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY, name TEXT, shortName TEXT DEFAULT '')",
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, homeClub INTEGER, awayClub INTEGER)',
             'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, scorer TEXT, ownGoal INTEGER, scoringSide TEXT, scorerExternalId INTEGER DEFAULT 0)',
-            "CREATE TABLE tl_tippspiel_player (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, firstname TEXT, lastname TEXT, name TEXT, birthdate TEXT DEFAULT '', identity TEXT, externalId INTEGER DEFAULT 0)",
+            "CREATE TABLE tl_tippspiel_player (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, firstname TEXT, lastname TEXT, name TEXT, birthdate TEXT DEFAULT '', identity TEXT)",
+            "CREATE TABLE tl_tippspiel_player_source (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, externalId INTEGER, name TEXT DEFAULT '')",
             'CREATE TABLE tl_tippspiel_squad (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER, player INTEGER, number INTEGER, position TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_question (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT)',
             'CREATE TABLE tl_tippspiel_bonus_solution (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, player TEXT, playerId INTEGER DEFAULT 0)',
@@ -112,8 +113,26 @@ class SquadImporterTest extends TestCase
         $this->assertSame(2, $result['goals']);
         $this->assertSame('Vor1 Nach0_1', $this->db->fetchOne('SELECT player FROM tl_tippspiel_bonus_prediction'));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT playerId FROM tl_tippspiel_bonus_solution'));
-        $this->assertSame('Vor2 Nach0_2', $this->db->fetchOne('SELECT name FROM tl_tippspiel_player WHERE externalId = 777'));
-        $this->assertSame('Vor3 Nach0_3', $this->db->fetchOne('SELECT name FROM tl_tippspiel_player WHERE externalId = 778'));
+        $this->assertSame('Vor2 Nach0_2', $this->db->fetchOne('SELECT p.name FROM tl_tippspiel_player p JOIN tl_tippspiel_player_source s ON s.pid = p.id WHERE s.externalId = 777'));
+        $this->assertSame('Vor3 Nach0_3', $this->db->fetchOne('SELECT p.name FROM tl_tippspiel_player p JOIN tl_tippspiel_player_source s ON s.pid = p.id WHERE s.externalId = 778'));
+    }
+
+    public function testSecondSourceIdAndDifferentNameOrderAreLinkedToTheSamePlayer(): void
+    {
+        // Die Quelle führt dieselbe Person unter zwei Kennungen und unter einem längeren Namen
+        $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Vor4 Nach0_4', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 24256]);
+        $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Vor4 Nach0_4 Ntusu', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 27266]);
+        $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'Nach0_5 Vor5', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 31]);
+        $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'V.Nach0_6', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 32]);
+
+        $result = $this->importer($this->wikitext())->import(1);
+
+        $this->assertSame(4, $result['goals']);
+        $this->assertSame(2, (int) $this->db->fetchOne("SELECT COUNT(*) FROM tl_tippspiel_player_source s JOIN tl_tippspiel_player p ON p.id = s.pid WHERE p.name = 'Vor4 Nach0_4'"));
+        $this->assertSame('Vor5 Nach0_5', $this->db->fetchOne('SELECT p.name FROM tl_tippspiel_player p JOIN tl_tippspiel_player_source s ON s.pid = p.id WHERE s.externalId = 31'));
+        $this->assertSame('Vor6 Nach0_6', $this->db->fetchOne('SELECT p.name FROM tl_tippspiel_player p JOIN tl_tippspiel_player_source s ON s.pid = p.id WHERE s.externalId = 32'));
+        // zweiter Lauf ändert nichts
+        $this->assertSame(0, $this->importer($this->wikitext())->import(1)['goals']);
     }
 
     public function testDisabledImportDoesNothingAndTooSmallPageKeepsSquad(): void

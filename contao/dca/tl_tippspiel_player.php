@@ -23,7 +23,6 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
             'keys' => [
                 'id' => 'primary',
                 'identity' => 'index',
-                'externalId' => 'index',
             ],
         ],
     ],
@@ -34,15 +33,20 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
             'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
             'panelLayout' => 'sort,search,limit',
         ],
-        'label' => ['fields' => ['name', 'birthdate', 'currentClub', 'externalId'], 'showColumns' => true],
+        'label' => ['fields' => ['name', 'birthdate', 'currentClub', 'sourceIds'], 'showColumns' => true],
         'global_operations' => [
             'unlinked' => ['icon' => 'filter.svg', 'primary' => true],
             'all',
         ],
-        'operations' => ['edit', 'delete', 'show'],
+        'operations' => [
+            'edit',
+            'sources' => ['href' => 'table=tl_tippspiel_player_source', 'icon' => 'sync.svg'],
+            'delete',
+            'show',
+        ],
     ],
     'palettes' => [
-        'default' => '{player_legend},firstname,lastname,name,birthdate;{source_legend},externalId',
+        'default' => '{player_legend},firstname,lastname,name,birthdate',
     ],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
@@ -75,13 +79,8 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
         ],
         // Spalte der Liste (Vereine je Saison), keine Datenbankspalte
         'currentClub' => ['eval' => ['doNotShow' => true]],
+        'sourceIds' => ['eval' => ['doNotShow' => true]],
         // Name plus Geburtsdatum in normalisierter Form; erkennt denselben Spieler in späteren Saisons wieder
         'identity' => ['sql' => ['type' => 'string', 'length' => 255, 'default' => '']],
-        // Kennung des Spielers bei der Spieldatenquelle (Torschützen-ID), 0 = noch nicht zugeordnet
-        'externalId' => [
-            'inputType' => 'text',
-            'eval' => ['rgxp' => 'natural', 'tl_class' => 'w50'],
-            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
-        ],
     ],
 ];
