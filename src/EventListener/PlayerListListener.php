@@ -48,7 +48,7 @@ class PlayerListListener
         }
 
         if ($this->active()) {
-            $GLOBALS['TL_DCA']['tl_tippspiel_player']['list']['sorting']['filter'][] = ['id NOT IN (SELECT pid FROM tl_tippspiel_player_source)'];
+            $GLOBALS['TL_DCA']['tl_tippspiel_player']['list']['sorting']['filter'][] = ['id NOT IN (SELECT pid FROM tl_tippspiel_player_source WHERE pid > ?)', 0];
         }
 
         if (null === $request || $request->query->has('act')) {
