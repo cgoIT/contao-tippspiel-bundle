@@ -45,16 +45,21 @@ class WikipediaSquadParser
         $players = [];
 
         foreach (preg_split('/^\|-\s*$/m', $section) ?: [] as $row) {
-            if (1 !== preg_match('/\{\{PersonZelle\|([^{}]*)\}\}/u', $row, $m)) {
+            if (1 === preg_match('/\{\{PersonZelle\|([^{}]*)\}\}/u', $row, $m)) {
+                $args = array_values(array_filter(explode('|', $m[1]), static fn (string $a): bool => !str_contains($a, '=')));
+                $first = trim($args[0] ?? '');
+                $last = trim($args[1] ?? '');
+
+                if ('' === $last) {
+                    [$first, $last] = ['', $first];
+                }
+            } elseif (1 === preg_match('/\|\s*(?:style="[^"]*"\s*\|\s*)?\[\[(?:[^\]|]*\|)?([^\]|]+)\]\](?:<sup>.*?<\/sup>)?\s*(?:\|\||$)/mu', $row, $m)) {
+                // Spieler ohne Vor- und Nachname-Vorlage, nur als Verweis (zum Beispiel „Rômulo“)
+                $words = preg_split('/\s+/u', trim($m[1])) ?: [];
+                $last = (string) array_pop($words);
+                $first = implode(' ', $words);
+            } else {
                 continue;
-            }
-
-            $args = array_values(array_filter(explode('|', $m[1]), static fn (string $a): bool => !str_contains($a, '=')));
-            $first = trim($args[0] ?? '');
-            $last = trim($args[1] ?? '');
-
-            if ('' === $last) {
-                [$first, $last] = ['', $first];
             }
 
             if ('' === $last) {

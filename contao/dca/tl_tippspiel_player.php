@@ -53,12 +53,14 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
         'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'firstname' => [
             'inputType' => 'text',
+            'sorting' => true,
             'search' => true,
             'eval' => ['maxlength' => 128, 'tl_class' => 'w50'],
             'sql' => ['type' => 'string', 'length' => 128, 'default' => ''],
         ],
         'lastname' => [
             'inputType' => 'text',
+            'sorting' => true,
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 128, 'tl_class' => 'w50'],
             'sql' => ['type' => 'string', 'length' => 128, 'default' => ''],
@@ -66,6 +68,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
         // Anzeigename; wird beim Import aus Vor- und Nachname gebildet
         'name' => [
             'inputType' => 'text',
+            'sorting' => true,
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
@@ -73,6 +76,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
         // Zeitstempel (mittags UTC), leer wenn unbekannt; die Anzeige folgt dem Datumsformat der Einstellungen
         'birthdate' => [
             'inputType' => 'text',
+            'sorting' => true,
             'eval' => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'save_callback' => [static fn ($v) => '' === $v ? null : $v],
             'sql' => ['type' => 'integer', 'notnull' => false],

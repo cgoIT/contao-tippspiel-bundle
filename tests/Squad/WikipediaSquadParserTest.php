@@ -32,6 +32,8 @@ class WikipediaSquadParserTest extends TestCase
         |-
         | 11 || || style="text-align:left" {{PersonZelle|Nathaniel|Brown|k=Fußballspieler}} || data-sort-value="2"| Abwehr || {{Alter|2003|6|16|2026|8|28}} || ||
         |-
+        | 40 || {{BRA|#}} ||style="text-align:left"| [[Rômulo Cardoso|Rômulo]]<sup>1</sup> ||data-sort-value="4"| Sturm || {{Alter|2002|2|8|2026|8|29}} || ||
+        |-
         | 99 || || style="text-align:left" {{PersonZelle||Raphinha}} || data-sort-value="4"| Sturm || || ||
         |}
 
@@ -44,9 +46,10 @@ class WikipediaSquadParserTest extends TestCase
         $squads = (new WikipediaSquadParser())->parse(self::WIKITEXT);
 
         $this->assertSame(['FC Bayern München'], array_keys($squads));
-        $this->assertSame(['Manuel Neuer', 'Min-jae Kim', 'Nathaniel Brown', 'Raphinha'], array_map(static fn ($p): string => $p->name(), $squads['FC Bayern München']));
+        $this->assertSame(['Manuel Neuer', 'Min-jae Kim', 'Nathaniel Brown', 'Rômulo', 'Raphinha'], array_map(static fn ($p): string => $p->name(), $squads['FC Bayern München']));
 
-        [$neuer, $kim, , $raphinha] = $squads['FC Bayern München'];
+        [$neuer, $kim, , $romulo, $raphinha] = $squads['FC Bayern München'];
+        $this->assertSame(['2002-02-08', 40, 'Sturm', ''], [$romulo->birthdate, $romulo->number, $romulo->position, $romulo->firstname]);
         $this->assertSame(['1986-03-27', 1, 'Tor'], [$neuer->birthdate, $neuer->number, $neuer->position]);
         $this->assertSame(['1996-11-15', 3, 'Abwehr'], [$kim->birthdate, $kim->number, $kim->position]);
         $this->assertSame(['', 'Raphinha', 99, 'Sturm'], [$raphinha->birthdate, $raphinha->lastname, $raphinha->number, $raphinha->position]);
