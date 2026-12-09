@@ -1,6 +1,6 @@
 /* Symbol vor der Modulgruppe "Tippspiel" in der Backend-Navigation (Pokal) */
 #tl_navigation .group-tippspiel { position: relative; background: none; }
 #tl_navigation .group-tippspiel::before {
-  content: ''; position: absolute; inset: 4px auto auto 4px; inline-size: 14px; block-size: 14px; background: currentColor;
+  content: ''; position: absolute; inset: 2px auto auto 4px; inline-size: 14px; block-size: 14px; background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width=%271.8%27 stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
