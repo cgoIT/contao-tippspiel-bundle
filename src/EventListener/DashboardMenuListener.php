@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RouterInterface;
 
 /**
- * Setzt die Startseite als ersten Eintrag in die Gruppe „Tippspiel“ der Backend-Navigation.
+ * Ersetzt die Module der Gruppe „Tippspiel“ in der Backend-Navigation durch die Verwaltungsseite und ergänzt in deren Listen die Brotkrumen.
  */
 #[AsEventListener]
 class DashboardMenuListener
@@ -59,7 +59,13 @@ class DashboardMenuListener
             ->setCurrent(DashboardController::class === $this->requestStack->getCurrentRequest()?->attributes->get('_controller'))
         ;
 
+        // Die Module sind über die Verwaltungsseite erreichbar und stehen nicht zusätzlich in der Navigation
+        foreach (array_keys($category->getChildren()) as $name) {
+            if (str_starts_with((string) $name, 'tippspiel_')) {
+                $category->removeChild((string) $name);
+            }
+        }
+
         $category->addChild($node);
-        (new MenuManipulator())->moveToPosition($node, 0);
     }
 }

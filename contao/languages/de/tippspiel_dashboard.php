@@ -11,7 +11,7 @@ declare(strict_types=1);
  */
 
 $GLOBALS['TL_LANG']['tippspiel_dashboard'] = [
-    'title' => 'Tippspiel-Übersicht',
+    'title' => 'Tippspiel-Verwaltung',
     'season_select' => 'Saison',
     'hints' => 'Hinweise',
     'season' => 'Saison',

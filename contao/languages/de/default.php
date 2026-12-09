@@ -38,4 +38,4 @@ $GLOBALS['TL_LANG']['FMD']['tippspiel_stake_notice'] = ['Einsatz-Hinweis', 'Meld
 $GLOBALS['TL_LANG']['FMD']['tippspiel_status'] = ['Spieltag-Status', 'Aktueller Spieltag mit Tippschluss und offenen Tipps, für Startseite und Layout'];
 $GLOBALS['TL_LANG']['FMD']['tippspiel_top_ranking'] = ['Rangliste (kompakt)', 'Die ersten Plätze der Saisonrangliste, für Startseite und Layout-Spalten'];
 $GLOBALS['TL_LANG']['MOD']['tippspiel_player'] = ['Spieler', 'Spieler aus den importierten Kadern'];
-$GLOBALS['TL_LANG']['MOD']['tippspiel_dashboard'] = ['Übersicht', 'Einstieg in Saisons, Stammdaten und Hinweise'];
+$GLOBALS['TL_LANG']['MOD']['tippspiel_dashboard'] = ['Verwaltung', 'Einstieg in Saisons, Stammdaten und Hinweise'];
