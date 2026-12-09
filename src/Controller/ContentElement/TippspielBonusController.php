@@ -92,10 +92,6 @@ class TippspielBonusController extends AbstractContentElementController
 
         $source = [] === $squad ? '' : $this->bonus->squadSource($seasonId);
 
-        if ([] !== $squad) {
-            $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/cgoittippspiel/bonus-player.js|static';
-        }
-
         $template->set('squad', $squad);
         $template->set('club_of', $clubOf);
         $template->set('squad_source_url', '' === $source ? '' : $this->wikipedia->pageUrl($source));
