@@ -5,19 +5,19 @@
  * Wer ein eigenes Styling mitbringt, schaltet dieses Stylesheet in den Contao-Einstellungen aus.
  */
 :where(:root) {
-  --font-body: system-ui, sans-serif; --font-head: system-ui, sans-serif;
-  --radius-s: 10px; --radius-m: 12px; --radius-l: 16px; --radius-pill: 999px; --tap: 44px;
-  --bg: #f4f5f7; --surface: #fff; --sunken: #e9ebef; --line: #d7dae0; --text: #14161c; --text-2: #454b57; --text-3: #5a606c; --gold: #d99a00; --gold-soft: #fbefcf; --band: #1f2937; --band-ink: #f5f6fa; --primary: #2563eb; --primary-ink: #fff; --primary-soft: #dbeafe; --primary-2: #1d4ed8; --live: #0369a1; --live-soft: #e0f2fe;
+  --tippspiel-font-body: system-ui, sans-serif; --tippspiel-font-head: system-ui, sans-serif;
+  --tippspiel-radius-s: 10px; --tippspiel-radius-m: 12px; --tippspiel-radius-l: 16px; --tippspiel-radius-pill: 999px; --tippspiel-tap: 44px;
+  --tippspiel-bg: #f4f5f7; --tippspiel-surface: #fff; --tippspiel-sunken: #e9ebef; --tippspiel-line: #d7dae0; --tippspiel-text: #14161c; --tippspiel-text-2: #454b57; --tippspiel-text-3: #5a606c; --tippspiel-gold: #d99a00; --tippspiel-gold-soft: #fbefcf; --tippspiel-band: #1f2937; --tippspiel-band-ink: #f5f6fa; --tippspiel-primary: #2563eb; --tippspiel-primary-ink: #fff; --tippspiel-primary-soft: #dbeafe; --tippspiel-primary-2: #1d4ed8; --tippspiel-live: #0369a1; --tippspiel-live-soft: #e0f2fe;
 }
 @media (prefers-color-scheme: dark) {
-  :where(:root:not([data-theme=light])) { --bg: #0f1115; --surface: #181b21; --sunken: #20242c; --line: #2d323c; --text: #eceef2; --text-2: #b0b6c2; --text-3: #959caa; --gold: #ffc42e; --gold-soft: #3a2f10; --band: #0b0d12; --band-ink: #f5f6fa; --primary: #60a5fa; --primary-ink: #0b1b3a; --primary-soft: #172554; --primary-2: #93c5fd; --live: #38bdf8; --live-soft: #0c2a3c; }
+  :where(:root:not([data-theme=light])) { --tippspiel-bg: #0f1115; --tippspiel-surface: #181b21; --tippspiel-sunken: #20242c; --tippspiel-line: #2d323c; --tippspiel-text: #eceef2; --tippspiel-text-2: #b0b6c2; --tippspiel-text-3: #959caa; --tippspiel-gold: #ffc42e; --tippspiel-gold-soft: #3a2f10; --tippspiel-band: #0b0d12; --tippspiel-band-ink: #f5f6fa; --tippspiel-primary: #60a5fa; --tippspiel-primary-ink: #0b1b3a; --tippspiel-primary-soft: #172554; --tippspiel-primary-2: #93c5fd; --tippspiel-live: #38bdf8; --tippspiel-live-soft: #0c2a3c; }
 }
-:where(:root[data-theme=dark]) { --bg: #0f1115; --surface: #181b21; --sunken: #20242c; --line: #2d323c; --text: #eceef2; --text-2: #b0b6c2; --text-3: #959caa; --gold: #ffc42e; --gold-soft: #3a2f10; --band: #0b0d12; --band-ink: #f5f6fa; --primary: #60a5fa; --primary-ink: #0b1b3a; --primary-soft: #172554; --primary-2: #93c5fd; --live: #38bdf8; --live-soft: #0c2a3c; }
+:where(:root[data-theme=dark]) { --tippspiel-bg: #0f1115; --tippspiel-surface: #181b21; --tippspiel-sunken: #20242c; --tippspiel-line: #2d323c; --tippspiel-text: #eceef2; --tippspiel-text-2: #b0b6c2; --tippspiel-text-3: #959caa; --tippspiel-gold: #ffc42e; --tippspiel-gold-soft: #3a2f10; --tippspiel-band: #0b0d12; --tippspiel-band-ink: #f5f6fa; --tippspiel-primary: #60a5fa; --tippspiel-primary-ink: #0b1b3a; --tippspiel-primary-soft: #172554; --tippspiel-primary-2: #93c5fd; --tippspiel-live: #38bdf8; --tippspiel-live-soft: #0c2a3c; }
 .club-logo { object-fit: contain;   vertical-align: -0.3em;   margin-right: 0.25em; }
 .champion-star { font-size: 0.95em; }
-.champion-star--gold { color: var(--gold); }
-.tippspiel-stake-notice { display: flex;   align-items: center;   gap: 14px;   margin-block: 0 24px;   padding: 14px 18px;   border-radius: var(--radius-l);   background: var(--gold-soft);   color: var(--text);   border: 1px solid var(--gold); }
-.tippspiel-stake-notice::before { content: "€";   flex: none;   display: grid;   place-items: center;   inline-size: 34px;   block-size: 34px;   border-radius: 50%;   background: var(--gold);   color: #fff;   font: 700 18px/1 var(--font-head); }
+.champion-star--gold { color: var(--tippspiel-gold); }
+.tippspiel-stake-notice { display: flex;   align-items: center;   gap: 14px;   margin-block: 0 24px;   padding: 14px 18px;   border-radius: var(--tippspiel-radius-l);   background: var(--tippspiel-gold-soft);   color: var(--tippspiel-text);   border: 1px solid var(--tippspiel-gold); }
+.tippspiel-stake-notice::before { content: "€";   flex: none;   display: grid;   place-items: center;   inline-size: 34px;   block-size: 34px;   border-radius: 50%;   background: var(--tippspiel-gold);   color: #fff;   font: 700 18px/1 var(--tippspiel-font-head); }
 .tippspiel-stake-notice p { margin: 0;   max-inline-size: none; }
 .tippspiel-stake-notice a { color: inherit;   font-weight: 600;   text-decoration: underline; }
 .tippspiel-predictions { display: grid;   gap: 24px;   align-items: start;   margin-block-start: 8px; }
@@ -25,52 +25,52 @@
   .tippspiel-predictions { grid-template-columns: minmax(0, 1fr) 280px; }
 }
 .tippspiel-predictions input[type=number] { inline-size: 48px;   display: inline-block;   text-align: center;   padding-inline: 4px; }
-.tippspiel-predictions input[type=number]:focus { outline: none;   border-color: var(--primary);   box-shadow: 0 0 0 3px var(--primary-soft); }
+.tippspiel-predictions input[type=number]:focus { outline: none;   border-color: var(--tippspiel-primary);   box-shadow: 0 0 0 3px var(--tippspiel-primary-soft); }
 .tippspiel-predictions td { white-space: nowrap; }
 .tippspiel-predictions__main { min-inline-size: 0;   overflow-x: auto; }
 .tippspiel-predictions table { inline-size: 100%; }
 .tippspiel-predictions .tippspiel-matchday-nav { margin-block-start: 0; }
 .tippspiel-predictions .match { display: flex;   flex-wrap: nowrap;   align-items: center;   gap: 4px 12px;   white-space: nowrap; }
 .tippspiel-predictions .team { display: inline-flex;   align-items: center;   gap: 6px; }
-.tippspiel-predictions .match__sep { color: var(--text-2);   font-weight: 400; }
+.tippspiel-predictions .match__sep { color: var(--tippspiel-text-2);   font-weight: 400; }
 .tippspiel-predictions .club-logo { margin: 0;   vertical-align: baseline; }
-.tippspiel-predictions tr.day-row th { padding: 44px 7px 8px;   font: 700 13px/1.2 var(--font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--text-2);   border-block-end: 2px solid var(--line); }
+.tippspiel-predictions tr.day-row th { padding: 44px 7px 8px;   font: 700 13px/1.2 var(--tippspiel-font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--tippspiel-text-2);   border-block-end: 2px solid var(--tippspiel-line); }
 .tippspiel-predictions tr.day-row + tr > * { border-block-start: 0; }
 .tippspiel-predictions tbody tr.day-row:first-child th { padding-block-start: 8px; }
-.tippspiel-predictions tr.time-start:not(.day-row + tr) > * { border-block-start: 2px solid var(--line); }
-.tippspiel-predictions td.exact strong { color: var(--primary); }
-.tippspiel-predictions td .tippspiel-live { color: var(--live);   font-weight: 700; }
+.tippspiel-predictions tr.time-start:not(.day-row + tr) > * { border-block-start: 2px solid var(--tippspiel-line); }
+.tippspiel-predictions td.exact strong { color: var(--tippspiel-primary); }
+.tippspiel-predictions td .tippspiel-live { color: var(--tippspiel-live);   font-weight: 700; }
 .tippspiel-predictions tbody td:first-child { font-variant-numeric: tabular-nums;   font-weight: 600; }
-.tippspiel-predictions .club-trends { margin-block-start: 2px;   font-weight: 400;   font-size: 12px;   line-height: 1.4;   color: var(--text-2); }
-.tippspiel-predictions__aside { padding: 20px;   background: var(--surface);   border: 1px solid var(--line);   border-radius: 18px; }
+.tippspiel-predictions .club-trends { margin-block-start: 2px;   font-weight: 400;   font-size: 12px;   line-height: 1.4;   color: var(--tippspiel-text-2); }
+.tippspiel-predictions__aside { padding: 20px;   background: var(--tippspiel-surface);   border: 1px solid var(--tippspiel-line);   border-radius: 18px; }
 @media (min-width: 1120px) {
   .tippspiel-predictions__aside { position: sticky;     inset-block-start: 16px; }
 }
 .tippspiel-predictions__aside p { margin: 0 0 8px; }
 .tippspiel-predictions__aside button { inline-size: 100%;   margin-block-start: 8px; }
-.tippspiel-predictions__status { font: 600 20px/1.3 var(--font-head);   margin-block-end: 12px; }
-.tippspiel-predictions__hint { font-size: 13px;   color: var(--text-2); }
+.tippspiel-predictions__status { font: 600 20px/1.3 var(--tippspiel-font-head);   margin-block-end: 12px; }
+.tippspiel-predictions__hint { font-size: 13px;   color: var(--tippspiel-text-2); }
 .tippspiel-ranking { inline-size: 100%; }
 .tippspiel-ranking thead th.game { text-align: center;   white-space: nowrap; }
-.tippspiel-ranking .game__result { display: block;   margin-block-start: 4px;   font-weight: 700;   color: var(--text); }
-.tippspiel-ranking .game--live .game__result { color: var(--live); }
+.tippspiel-ranking .game__result { display: block;   margin-block-start: 4px;   font-weight: 700;   color: var(--tippspiel-text); }
+.tippspiel-ranking .game--live .game__result { color: var(--tippspiel-live); }
 .tippspiel-ranking .game__result small { font-size: 10px;   letter-spacing: 0.06em;   text-transform: uppercase; }
 .tippspiel-ranking tbody td:not(:first-child) { text-align: center;   white-space: nowrap;   font-variant-numeric: tabular-nums; }
-.tippspiel-ranking sup { margin-inline-start: 2px;   font-size: 0.72em;   font-weight: 600;   color: var(--text-2); }
-.tippspiel-ranking td.hit { background: var(--primary-soft); }
-.tippspiel-ranking td.exact { background: var(--gold-soft);   font-weight: 700;   box-shadow: inset 0 0 0 1px var(--gold); }
-.tippspiel-ranking td.hit sup { color: var(--primary-2);   font-weight: 700; }
-.tippspiel-ranking td.exact sup { color: var(--text);   font-weight: 700; }
-.tippspiel-ranking td.live { color: var(--live); }
-.tippspiel-ranking td.live sup { color: var(--live); }
-.tippspiel-ranking tr.own > * { background-color: var(--sunken); }
-.tippspiel-ranking tr.own td.hit { background: var(--primary-soft); }
-.tippspiel-ranking tr.own td.exact { background: var(--gold-soft); }
-.tippspiel-ranking tr.own th[scope=row] { box-shadow: inset 3px 0 0 var(--primary); }
-.tippspiel-matchday-note { font-size: 13px;   color: var(--text-2); }
-.tippspiel-live { color: var(--live);   font-weight: 700;   text-transform: uppercase;   font-size: 11px;   letter-spacing: 0.06em; }
-.tippspiel-legend { display: grid;   grid-template-columns: auto 1fr;   gap: 4px 12px;   margin-block: 24px 0;   font-size: 13px;   color: var(--text-2); }
-.tippspiel-legend dt { font-weight: 700;   color: var(--text); }
+.tippspiel-ranking sup { margin-inline-start: 2px;   font-size: 0.72em;   font-weight: 600;   color: var(--tippspiel-text-2); }
+.tippspiel-ranking td.hit { background: var(--tippspiel-primary-soft); }
+.tippspiel-ranking td.exact { background: var(--tippspiel-gold-soft);   font-weight: 700;   box-shadow: inset 0 0 0 1px var(--tippspiel-gold); }
+.tippspiel-ranking td.hit sup { color: var(--tippspiel-primary-2);   font-weight: 700; }
+.tippspiel-ranking td.exact sup { color: var(--tippspiel-text);   font-weight: 700; }
+.tippspiel-ranking td.live { color: var(--tippspiel-live); }
+.tippspiel-ranking td.live sup { color: var(--tippspiel-live); }
+.tippspiel-ranking tr.own > * { background-color: var(--tippspiel-sunken); }
+.tippspiel-ranking tr.own td.hit { background: var(--tippspiel-primary-soft); }
+.tippspiel-ranking tr.own td.exact { background: var(--tippspiel-gold-soft); }
+.tippspiel-ranking tr.own th[scope=row] { box-shadow: inset 3px 0 0 var(--tippspiel-primary); }
+.tippspiel-matchday-note { font-size: 13px;   color: var(--tippspiel-text-2); }
+.tippspiel-live { color: var(--tippspiel-live);   font-weight: 700;   text-transform: uppercase;   font-size: 11px;   letter-spacing: 0.06em; }
+.tippspiel-legend { display: grid;   grid-template-columns: auto 1fr;   gap: 4px 12px;   margin-block: 24px 0;   font-size: 13px;   color: var(--tippspiel-text-2); }
+.tippspiel-legend dt { font-weight: 700;   color: var(--tippspiel-text); }
 .tippspiel-legend dd { margin: 0; }
 .tippspiel-matchday-nav:has(> a[rel]) { display: grid;   grid-template-columns: 1fr auto 1fr;   gap: 12px;   margin-block-end: 20px; }
 .tippspiel-matchday-nav:has(> a[rel]) > a[rel=prev] { grid-column: 1;   justify-self: start; }
@@ -78,45 +78,45 @@
 .tippspiel-matchday-nav:has(> a[rel]) > a[rel=next] { grid-column: 3;   justify-self: end; }
 .tippspiel-matchday-nav { display: flex;   flex-wrap: wrap;   align-items: center;   gap: 8px 12px;   margin-block-start: 24px;   font-size: 14px; }
 .tippspiel-matchday-nav ul { display: flex;   flex-wrap: wrap;   gap: 6px;   margin: 0;   padding: 0;   list-style: none; }
-.tippspiel-matchday-nav a, .tippspiel-matchday-nav strong[aria-current] { display: inline-flex;   align-items: center;   justify-content: center;   min-inline-size: 36px;   min-block-size: 36px;   padding: 0 8px;   border-radius: var(--radius-s);   border: 1px solid var(--line);   background: var(--surface);   text-decoration: none;   font-weight: 600; }
-.tippspiel-matchday-nav strong[aria-current] { background: var(--primary);   border-color: var(--primary);   color: var(--primary-ink); }
-.club-trends { display: grid;   gap: 2px;   margin-block-start: 4px;   font-weight: 400;   font-size: 12px;   color: var(--text-2); }
+.tippspiel-matchday-nav a, .tippspiel-matchday-nav strong[aria-current] { display: inline-flex;   align-items: center;   justify-content: center;   min-inline-size: 36px;   min-block-size: 36px;   padding: 0 8px;   border-radius: var(--tippspiel-radius-s);   border: 1px solid var(--tippspiel-line);   background: var(--tippspiel-surface);   text-decoration: none;   font-weight: 600; }
+.tippspiel-matchday-nav strong[aria-current] { background: var(--tippspiel-primary);   border-color: var(--tippspiel-primary);   color: var(--tippspiel-primary-ink); }
+.club-trends { display: grid;   gap: 2px;   margin-block-start: 4px;   font-weight: 400;   font-size: 12px;   color: var(--tippspiel-text-2); }
 .tippspiel-predictions th[scope=row] { text-align: start; }
 .tippspiel-status { display: grid;   gap: 4px; }
 .tippspiel-status p { margin: 0; }
-.tippspiel-status__title { font: 700 13px/1.2 var(--font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--text-2); }
-.tippspiel-status__text { font: 600 24px/1.25 var(--font-head); }
-.tippspiel-status__closing { color: var(--text-2); }
-.tippspiel-status__button { justify-self: start;   margin-block-start: 16px;   padding: 12px 22px;   border-radius: var(--radius-m);   background: var(--primary);   color: var(--primary-ink);   font-weight: 700;   text-decoration: none; }
-.tippspiel-status:not(.tippspiel-status--open) .tippspiel-status__button { background: transparent;   color: var(--primary-2);   border: 1px solid var(--line); }
+.tippspiel-status__title { font: 700 13px/1.2 var(--tippspiel-font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--tippspiel-text-2); }
+.tippspiel-status__text { font: 600 24px/1.25 var(--tippspiel-font-head); }
+.tippspiel-status__closing { color: var(--tippspiel-text-2); }
+.tippspiel-status__button { justify-self: start;   margin-block-start: 16px;   padding: 12px 22px;   border-radius: var(--tippspiel-radius-m);   background: var(--tippspiel-primary);   color: var(--tippspiel-primary-ink);   font-weight: 700;   text-decoration: none; }
+.tippspiel-status:not(.tippspiel-status--open) .tippspiel-status__button { background: transparent;   color: var(--tippspiel-primary-2);   border: 1px solid var(--tippspiel-line); }
 .tippspiel-top { list-style: none;   margin: 0;   padding: 0; }
 .tippspiel-top__row { display: grid;   grid-template-columns: 2.4em 1fr auto;   gap: 8px;   align-items: baseline;   padding: 9px 4px; }
-.tippspiel-top__row + .tippspiel-top__row { border-block-start: 1px solid var(--line); }
+.tippspiel-top__row + .tippspiel-top__row { border-block-start: 1px solid var(--tippspiel-line); }
 .tippspiel-top__row--1 { font-weight: 700; }
-.tippspiel-top__row.own { background: var(--primary-soft);   border-radius: var(--radius-m);   padding-inline: 10px;   margin-inline: -6px; }
-.tippspiel-top__place { font-weight: 700;   color: var(--text-2); }
-.tippspiel-top__points { font-variant-numeric: tabular-nums;   color: var(--text-2); }
+.tippspiel-top__row.own { background: var(--tippspiel-primary-soft);   border-radius: var(--tippspiel-radius-m);   padding-inline: 10px;   margin-inline: -6px; }
+.tippspiel-top__place { font-weight: 700;   color: var(--tippspiel-text-2); }
+.tippspiel-top__points { font-variant-numeric: tabular-nums;   color: var(--tippspiel-text-2); }
 .tippspiel-bonus { display: grid;   gap: 16px;   align-items: stretch;   margin-block-start: 8px; }
 @media (min-width: 900px) {
   .tippspiel-bonus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.tippspiel-bonus fieldset { display: flex;   flex-direction: column;   gap: 8px;   margin: 0;   padding: 18px 20px;   background: var(--surface);   border: 1px solid var(--line);   border-radius: 18px;   min-inline-size: 0; }
-.tippspiel-bonus legend { float: left;   inline-size: 100%;   margin: 0 0 4px;   padding: 0;   font: 700 17px/1.35 var(--font-head); }
+.tippspiel-bonus fieldset { display: flex;   flex-direction: column;   gap: 8px;   margin: 0;   padding: 18px 20px;   background: var(--tippspiel-surface);   border: 1px solid var(--tippspiel-line);   border-radius: 18px;   min-inline-size: 0; }
+.tippspiel-bonus legend { float: left;   inline-size: 100%;   margin: 0 0 4px;   padding: 0;   font: 700 17px/1.35 var(--tippspiel-font-head); }
 .tippspiel-bonus :is(select, input[type=text]):first-of-type { margin-block-start: auto; }
-.tippspiel-bonus select:disabled, .tippspiel-bonus input[type=text]:disabled { background: var(--sunken);   color: var(--text);   opacity: 1;   font-weight: 600;   cursor: not-allowed; }
-.tippspiel-bonus select, .tippspiel-bonus input[type=text] { inline-size: 100%;   padding: 10px 12px;   border: 1px solid var(--line);   border-radius: var(--radius-m);   background: var(--surface);   color: var(--text);   font: inherit; }
-.tippspiel-bonus input[type=text]:focus { outline: none;   border-color: var(--primary);   box-shadow: 0 0 0 3px var(--primary-soft); }
+.tippspiel-bonus select:disabled, .tippspiel-bonus input[type=text]:disabled { background: var(--tippspiel-sunken);   color: var(--tippspiel-text);   opacity: 1;   font-weight: 600;   cursor: not-allowed; }
+.tippspiel-bonus select, .tippspiel-bonus input[type=text] { inline-size: 100%;   padding: 10px 12px;   border: 1px solid var(--tippspiel-line);   border-radius: var(--tippspiel-radius-m);   background: var(--tippspiel-surface);   color: var(--tippspiel-text);   font: inherit; }
+.tippspiel-bonus input[type=text]:focus { outline: none;   border-color: var(--tippspiel-primary);   box-shadow: 0 0 0 3px var(--tippspiel-primary-soft); }
 .tippspiel-bonus .tippspiel-player-pick { display: grid;   gap: 8px; }
 .tippspiel-bonus .tippspiel-player-pick:first-of-type { margin-block-start: auto; }
 .tippspiel-bonus .tippspiel-player-pick select { margin-block-start: 0; }
 .tippspiel-bonus p { margin: 0; }
-.tippspiel-bonus__worth { align-self: flex-start;   padding: 6px 10px;   border-radius: var(--radius-s);   line-height: 1.4;   background: var(--gold-soft);   font-size: 13px;   font-weight: 600; }
-.tippspiel-bonus__meta { color: var(--text-2);   font-size: 12px; }
-.tippspiel-bonus p.tippspiel-bonus__source { grid-column: 1/-1;   margin: 0;   max-inline-size: none;   font-size: 12px;   color: var(--text-2); }
-.tippspiel-bonus__note { grid-column: 1/-1;   margin: 0;   font-size: 13px;   color: var(--text-2); }
-.tippspiel-bonus__closed { align-self: flex-start;   padding: 6px 10px;   border-radius: var(--radius-s);   line-height: 1.4;   background: var(--sunken);   font-size: 13px;   font-weight: 700;   color: var(--text-2); }
-.tippspiel-bonus fieldset.closed { background: var(--bg); }
-.tippspiel-bonus .tippspiel-error { color: var(--primary-2);   font-weight: 600; }
+.tippspiel-bonus__worth { align-self: flex-start;   padding: 6px 10px;   border-radius: var(--tippspiel-radius-s);   line-height: 1.4;   background: var(--tippspiel-gold-soft);   font-size: 13px;   font-weight: 600; }
+.tippspiel-bonus__meta { color: var(--tippspiel-text-2);   font-size: 12px; }
+.tippspiel-bonus p.tippspiel-bonus__source { grid-column: 1/-1;   margin: 0;   max-inline-size: none;   font-size: 12px;   color: var(--tippspiel-text-2); }
+.tippspiel-bonus__note { grid-column: 1/-1;   margin: 0;   font-size: 13px;   color: var(--tippspiel-text-2); }
+.tippspiel-bonus__closed { align-self: flex-start;   padding: 6px 10px;   border-radius: var(--tippspiel-radius-s);   line-height: 1.4;   background: var(--tippspiel-sunken);   font-size: 13px;   font-weight: 700;   color: var(--tippspiel-text-2); }
+.tippspiel-bonus fieldset.closed { background: var(--tippspiel-bg); }
+.tippspiel-bonus .tippspiel-error { color: var(--tippspiel-primary-2);   font-weight: 600; }
 .tippspiel-bonus button { grid-column: 1/-1; }
 .tippspiel-ranking--season { table-layout: fixed; }
 .tippspiel-ranking--season th:nth-child(1), .tippspiel-ranking--season td:nth-child(1) { inline-size: 120px;   white-space: nowrap; }
@@ -124,9 +124,9 @@
 .tippspiel-ranking--season td:not(:nth-child(1)):not(:nth-child(2)), .tippspiel-ranking--season th:not(:nth-child(1)):not(:nth-child(2)) { text-align: end;   font-variant-numeric: tabular-nums; }
 .tippspiel-ranking--season th:nth-child(2) { text-align: start; }
 .tippspiel-ranking--season .place__n { display: inline-block;   min-inline-size: 2em;   font-weight: 700; }
-.tippspiel-ranking--season .trend { margin-inline-start: 4px;   font-size: 12px;   font-weight: 600;   color: var(--text-3); }
+.tippspiel-ranking--season .trend { margin-inline-start: 4px;   font-size: 12px;   font-weight: 600;   color: var(--tippspiel-text-3); }
 .tippspiel-ranking--season .trend-up { color: #15803d; }
-.tippspiel-ranking--season .trend-down { color: var(--primary); }
+.tippspiel-ranking--season .trend-down { color: var(--tippspiel-primary); }
 .tippspiel-ranking--season .place--1 .place__n { color: #c28a00; }
 .tippspiel-ranking--season .place--2 .place__n { color: #8b94a1; }
 .tippspiel-ranking--season .place--3 .place__n { color: #b0703a; }
@@ -146,17 +146,17 @@
 .tippspiel-bonus-page .tippspiel-bonus-ranking .place--1 .place__n { color: #c28a00; }
 .tippspiel-bonus-page .tippspiel-bonus-ranking .place--2 .place__n { color: #8b94a1; }
 .tippspiel-bonus-page .tippspiel-bonus-ranking .place--3 .place__n { color: #b0703a; }
-.tippspiel-bonus-page tr.own > * { background-color: var(--sunken); }
-.tippspiel-bonus-page tr.own > :nth-child(2) { box-shadow: inset 3px 0 0 var(--primary); }
+.tippspiel-bonus-page tr.own > * { background-color: var(--tippspiel-sunken); }
+.tippspiel-bonus-page tr.own > :nth-child(2) { box-shadow: inset 3px 0 0 var(--tippspiel-primary); }
 .tippspiel-bonus-page .tippspiel-bonus-nav ul { display: grid;   gap: 6px;   margin: 0;   padding: 0;   list-style: none; }
-.tippspiel-bonus-page .tippspiel-bonus-nav a, .tippspiel-bonus-page .tippspiel-bonus-nav strong { display: block;   padding: 10px 14px;   border-radius: var(--radius-m);   border: 1px solid var(--line);   background: var(--surface);   text-decoration: none;   font-weight: 600;   font-size: 14px;   line-height: 1.35;   color: var(--text); }
-.tippspiel-bonus-page .tippspiel-bonus-nav a:hover { border-color: var(--primary); }
-.tippspiel-bonus-page .tippspiel-bonus-nav strong { background: var(--primary);   border-color: var(--primary);   color: var(--primary-ink); }
+.tippspiel-bonus-page .tippspiel-bonus-nav a, .tippspiel-bonus-page .tippspiel-bonus-nav strong { display: block;   padding: 10px 14px;   border-radius: var(--tippspiel-radius-m);   border: 1px solid var(--tippspiel-line);   background: var(--tippspiel-surface);   text-decoration: none;   font-weight: 600;   font-size: 14px;   line-height: 1.35;   color: var(--tippspiel-text); }
+.tippspiel-bonus-page .tippspiel-bonus-nav a:hover { border-color: var(--tippspiel-primary); }
+.tippspiel-bonus-page .tippspiel-bonus-nav strong { background: var(--tippspiel-primary);   border-color: var(--tippspiel-primary);   color: var(--tippspiel-primary-ink); }
 .tippspiel-bonus-page .tippspiel-bonus-page__main > h3 { margin-block: 0 12px;   font-size: 20px; }
 .tippspiel-bonus-page .tippspiel-bonus-answers h3 { margin-block: 0 4px;   font-size: 20px; }
 .tippspiel-bonus-page .tippspiel-matchday-note { margin-block: 0 12px;   max-inline-size: none; }
 .tippspiel-bonus-page .tippspiel-bonus-entries { inline-size: 100%; }
-.tippspiel-bonus-page .badge { display: inline-block;   min-inline-size: 28px;   padding: 1px 8px;   border-radius: 999px;   background: var(--sunken);   color: var(--text-2);   font-weight: 700;   text-align: center;   font-variant-numeric: tabular-nums; }
+.tippspiel-bonus-page .badge { display: inline-block;   min-inline-size: 28px;   padding: 1px 8px;   border-radius: 999px;   background: var(--tippspiel-sunken);   color: var(--tippspiel-text-2);   font-weight: 700;   text-align: center;   font-variant-numeric: tabular-nums; }
 .tippspiel-bonus-page .badge--hit { background: #dcfce7;   color: #166534; }
 :root[data-theme=dark] .tippspiel-bonus-page .badge--hit { background: #14341f;   color: #4ade80; }
 .tippspiel-all-time th:nth-child(1), .tippspiel-all-time td:nth-child(1) { inline-size: 70px; }
@@ -164,9 +164,9 @@
 .tippspiel-highest { margin-block-end: 28px; }
 .tippspiel-highest h3 { margin-block: 0 12px;   font-size: 20px; }
 .tippspiel-highest ul { display: flex;   flex-wrap: wrap;   gap: 12px;   margin: 0;   padding: 0;   list-style: none; }
-.tippspiel-highest li { display: grid;   grid-template-columns: auto 1fr;   align-items: baseline;   gap: 0 10px;   min-inline-size: 260px;   padding: 16px 22px;   background: var(--gold-soft);   border: 1px solid var(--gold);   border-radius: 18px; }
-.tippspiel-highest__points { font: 700 44px/1 var(--font-head); }
-.tippspiel-highest__label { font-weight: 600;   color: var(--text-2); }
+.tippspiel-highest li { display: grid;   grid-template-columns: auto 1fr;   align-items: baseline;   gap: 0 10px;   min-inline-size: 260px;   padding: 16px 22px;   background: var(--tippspiel-gold-soft);   border: 1px solid var(--tippspiel-gold);   border-radius: 18px; }
+.tippspiel-highest__points { font: 700 44px/1 var(--tippspiel-font-head); }
+.tippspiel-highest__label { font-weight: 600;   color: var(--tippspiel-text-2); }
 .tippspiel-highest__who { grid-column: 1/-1;   margin-block-start: 6px;   font-weight: 600; }
 .tippspiel-matchday-page { display: grid;   gap: 28px;   align-items: start; }
 @media (min-width: 1000px) {
@@ -179,27 +179,27 @@
 .tippspiel-matchday-page .place--1 .place__n { color: #c28a00; }
 .tippspiel-matchday-page .place--2 .place__n { color: #8b94a1; }
 .tippspiel-matchday-page .place--3 .place__n { color: #b0703a; }
-.tippspiel-matchday-page tr.own > * { background-color: var(--sunken); }
-.tippspiel-matchday-page tr.own > :nth-child(2) { box-shadow: inset 3px 0 0 var(--primary); }
+.tippspiel-matchday-page tr.own > * { background-color: var(--tippspiel-sunken); }
+.tippspiel-matchday-page tr.own > :nth-child(2) { box-shadow: inset 3px 0 0 var(--tippspiel-primary); }
 .tippspiel-matchday-page tr.own > th:first-child { box-shadow: none; }
 .tippspiel-matchday-page td.wins { position: relative;   inline-size: 40%;   text-align: start !important; }
-.tippspiel-matchday-page .wins__bar { position: absolute;   inset-block: 6px;   inset-inline-start: 7px;   inline-size: calc((100% - 14px) * var(--w));   background: var(--primary-soft);   border-radius: 4px; }
+.tippspiel-matchday-page .wins__bar { position: absolute;   inset-block: 6px;   inset-inline-start: 7px;   inline-size: calc((100% - 14px) * var(--w));   background: var(--tippspiel-primary-soft);   border-radius: 4px; }
 .tippspiel-matchday-page .wins strong { position: relative;   padding-inline-start: 8px; }
 .tippspiel-matchday-page .tippspiel-matchday-winners td:nth-child(2), .tippspiel-matchday-page .tippspiel-matchday-wins th[scope=row] { text-align: start; }
 .tippspiel-winners { display: grid;   gap: 16px;   margin-block-start: 8px;   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.tippspiel-winners__season { padding: 18px 20px;   background: var(--surface);   border: 1px solid var(--line);   border-radius: 18px; }
+.tippspiel-winners__season { padding: 18px 20px;   background: var(--tippspiel-surface);   border: 1px solid var(--tippspiel-line);   border-radius: 18px; }
 .tippspiel-winners h3 { margin-block: 0 10px;   font-size: 18px; }
 .tippspiel-winners ol { display: grid;   margin: 0;   padding: 0;   list-style: none; }
 .tippspiel-winners li { display: grid;   grid-template-columns: 2em 1fr auto;   gap: 8px;   align-items: baseline;   padding: 7px 0; }
-.tippspiel-winners li + li { border-block-start: 1px solid var(--line); }
-.tippspiel-winners li.own { background: var(--sunken);   margin-inline: -8px;   padding-inline: 8px;   border-radius: var(--radius-s); }
+.tippspiel-winners li + li { border-block-start: 1px solid var(--tippspiel-line); }
+.tippspiel-winners li.own { background: var(--tippspiel-sunken);   margin-inline: -8px;   padding-inline: 8px;   border-radius: var(--tippspiel-radius-s); }
 .tippspiel-winners li.own .tippspiel-winners__name { font-weight: 700; }
 .tippspiel-winners .place__n { font-weight: 700; }
 .tippspiel-winners .place--1 .place__n { color: #c28a00; }
 .tippspiel-winners .place--2 .place__n { color: #8b94a1; }
 .tippspiel-winners .place--3 .place__n { color: #b0703a; }
 .tippspiel-winners__name { font-weight: 600; }
-.tippspiel-winners__points { font-variant-numeric: tabular-nums;   color: var(--text-2); }
+.tippspiel-winners__points { font-variant-numeric: tabular-nums;   color: var(--tippspiel-text-2); }
 .tippspiel-table, .tippspiel-schedule { inline-size: 100%; }
 .tippspiel-table th:nth-child(n+3), .tippspiel-table td:nth-child(n+3) { text-align: end;   font-variant-numeric: tabular-nums; }
 .tippspiel-table th:nth-child(1), .tippspiel-table td:nth-child(1) { inline-size: 110px;   white-space: nowrap;   font-weight: 700; }
@@ -209,8 +209,8 @@
 .tippspiel-table tr.zone--ecl { --zone: #65a30d; }
 .tippspiel-table tr.zone--rel { --zone: #ea580c; }
 .tippspiel-table tr.zone--down { --zone: #dc2626; }
-.tippspiel-table tr.live > * { background: var(--live-soft); }
-.tippspiel-zones { display: flex;   flex-wrap: wrap;   gap: 6px 20px;   margin: 12px 0 0;   padding: 0;   list-style: none;   font-size: 13px;   color: var(--text-2); }
+.tippspiel-table tr.live > * { background: var(--tippspiel-live-soft); }
+.tippspiel-zones { display: flex;   flex-wrap: wrap;   gap: 6px 20px;   margin: 12px 0 0;   padding: 0;   list-style: none;   font-size: 13px;   color: var(--tippspiel-text-2); }
 .tippspiel-zones li { display: inline-flex;   align-items: center;   gap: 6px;   white-space: nowrap; }
 .tippspiel-zones li::before { content: "";   inline-size: 12px;   block-size: 12px;   border-radius: 3px;   background: var(--zone); }
 .tippspiel-zones .zone--cl { --zone: #2563eb; }
@@ -220,11 +220,11 @@
 .tippspiel-zones .zone--down { --zone: #dc2626; }
 .tippspiel-schedule td { white-space: nowrap; }
 .tippspiel-schedule th:nth-child(1), .tippspiel-schedule td:nth-child(1) { inline-size: 90px;   font-variant-numeric: tabular-nums; }
-.tippspiel-schedule tr.day-row th { padding: 36px 7px 8px;   font: 700 13px/1.2 var(--font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--text-2);   border-block-end: 2px solid var(--line); }
+.tippspiel-schedule tr.day-row th { padding: 36px 7px 8px;   font: 700 13px/1.2 var(--tippspiel-font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--tippspiel-text-2);   border-block-end: 2px solid var(--tippspiel-line); }
 .tippspiel-schedule tr.day-row + tr > * { border-block-start: 0; }
 .tippspiel-schedule tbody tr.day-row:first-child th { padding-block-start: 8px; }
-.tippspiel-schedule tr.live strong, .tippspiel-schedule tr.live .tippspiel-live { color: var(--live); }
-.tippspiel-schedule td:last-child small:not(.tippspiel-live) { color: var(--text-2); }
+.tippspiel-schedule tr.live strong, .tippspiel-schedule tr.live .tippspiel-live { color: var(--tippspiel-live); }
+.tippspiel-schedule td:last-child small:not(.tippspiel-live) { color: var(--tippspiel-text-2); }
 .tippspiel-table td.form { text-align: end;   white-space: nowrap;   inline-size: 150px; }
 .tippspiel-table .form span { display: inline-grid;   place-items: center;   inline-size: 22px;   block-size: 22px;   margin-inline-start: 3px;   border-radius: 50%;   font-size: 11px;   font-weight: 700;   color: #fff; }
 .tippspiel-table .form__w { background: #16a34a; }
@@ -234,11 +234,11 @@
 .tippspiel-schedule .team { display: inline-flex;   align-items: center;   gap: 8px; }
 .tippspiel-schedule .team:first-child { inline-size: 250px;   justify-content: flex-end; }
 .tippspiel-schedule thead th:nth-child(2) { text-align: center; }
-.tippspiel-schedule .match__sep { color: var(--text-2);   font-weight: 400; }
+.tippspiel-schedule .match__sep { color: var(--tippspiel-text-2);   font-weight: 400; }
 .tippspiel-schedule .club-logo { margin: 0;   vertical-align: baseline; }
-.tippspiel-table .shift { margin-inline-start: 6px;   font-size: 12px;   font-weight: 600;   color: var(--text-3); }
+.tippspiel-table .shift { margin-inline-start: 6px;   font-size: 12px;   font-weight: 600;   color: var(--tippspiel-text-3); }
 .tippspiel-table .shift--up { color: #15803d; }
-.tippspiel-table .shift--down { color: var(--primary); }
+.tippspiel-table .shift--down { color: var(--tippspiel-primary); }
 :root[data-theme=dark] .tippspiel-table .shift--up { color: #4ade80; }
 @media (max-width: 799px) {
   .tippspiel-table th:last-child, .tippspiel-table td.form { display: none; }
@@ -247,9 +247,9 @@
 .tippspiel-members th, .tippspiel-members tbody td:not(:first-child) { text-align: start; }
 .tippspiel-members th:nth-last-child(-n+2), .tippspiel-members tbody td:not(:first-child):nth-last-child(-n+2) { text-align: end;   font-variant-numeric: tabular-nums; }
 .tippspiel-facts { display: grid;   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));   gap: 12px;   margin: 0 0 24px; }
-.tippspiel-facts > div { padding: 16px 20px;   background: var(--surface);   border: 1px solid var(--line);   border-radius: 18px; }
-.tippspiel-facts dt { font: 700 13px/1.2 var(--font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--text-2); }
-.tippspiel-facts dd { margin: 6px 0 0;   font: 700 32px/1.1 var(--font-head);   font-variant-numeric: tabular-nums; }
+.tippspiel-facts > div { padding: 16px 20px;   background: var(--tippspiel-surface);   border: 1px solid var(--tippspiel-line);   border-radius: 18px; }
+.tippspiel-facts dt { font: 700 13px/1.2 var(--tippspiel-font-head);   letter-spacing: 0.06em;   text-transform: uppercase;   color: var(--tippspiel-text-2); }
+.tippspiel-facts dd { margin: 6px 0 0;   font: 700 32px/1.1 var(--tippspiel-font-head);   font-variant-numeric: tabular-nums; }
 .tippspiel-prizes, .tippspiel-prizes-matchday { inline-size: 100%;   max-inline-size: 640px; }
 .tippspiel-prizes th, .tippspiel-prizes tbody td:not(:first-child), .tippspiel-prizes-matchday th, .tippspiel-prizes-matchday tbody td:not(:first-child) { text-align: start; }
 .tippspiel-prizes th:last-child, .tippspiel-prizes tbody td:last-child, .tippspiel-prizes-matchday th:last-child, .tippspiel-prizes-matchday tbody td:last-child { text-align: end;   font-variant-numeric: tabular-nums; }
@@ -257,8 +257,8 @@
 .tippspiel-prizes .place--1 .place__n, .tippspiel-prizes-matchday .place--1 .place__n { color: #c28a00; }
 .tippspiel-prizes .place--2 .place__n, .tippspiel-prizes-matchday .place--2 .place__n { color: #8b94a1; }
 .tippspiel-prizes .place--3 .place__n, .tippspiel-prizes-matchday .place--3 .place__n { color: #b0703a; }
-.tippspiel-prizes tr.own > *, .tippspiel-prizes-matchday tr.own > * { background-color: var(--sunken); }
-.tippspiel-prizes tr.own > th, .tippspiel-prizes-matchday tr.own > th { box-shadow: inset 3px 0 0 var(--primary); }
+.tippspiel-prizes tr.own > *, .tippspiel-prizes-matchday tr.own > * { background-color: var(--tippspiel-sunken); }
+.tippspiel-prizes tr.own > th, .tippspiel-prizes-matchday tr.own > th { box-shadow: inset 3px 0 0 var(--tippspiel-primary); }
 .tippspiel-profile { display: grid;   gap: 28px;   align-items: start; }
 @media (min-width: 1000px) {
   .tippspiel-profile { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -266,23 +266,23 @@
 .tippspiel-profile h2 { margin-block: 0 12px;   font-size: 20px; }
 .tippspiel-profile__head { display: flex;   justify-content: space-between;   align-items: center;   gap: 12px;   margin-block-end: 12px; }
 .tippspiel-profile__head h2 { margin: 0; }
-.tippspiel-profile__data { padding: 20px 24px;   background: var(--surface);   border: 1px solid var(--line);   border-radius: 18px; }
+.tippspiel-profile__data { padding: 20px 24px;   background: var(--tippspiel-surface);   border: 1px solid var(--tippspiel-line);   border-radius: 18px; }
 .tippspiel-profile__list { display: grid;   margin: 0; }
 .tippspiel-profile__list > div { display: grid;   grid-template-columns: 11em 1fr;   gap: 12px;   padding: 10px 0; }
-.tippspiel-profile__list > div + div { border-block-start: 1px solid var(--line); }
-.tippspiel-profile__list dt { font-weight: 600;   color: var(--text-2); }
+.tippspiel-profile__list > div + div { border-block-start: 1px solid var(--tippspiel-line); }
+.tippspiel-profile__list dt { font-weight: 600;   color: var(--tippspiel-text-2); }
 .tippspiel-profile__list dd { margin: 0;   overflow-wrap: anywhere; }
-.tippspiel-profile .flag { display: inline-block;   padding: 1px 10px;   border-radius: 999px;   font-size: 13px;   font-weight: 700;   background: var(--sunken);   color: var(--text-2); }
+.tippspiel-profile .flag { display: inline-block;   padding: 1px 10px;   border-radius: 999px;   font-size: 13px;   font-weight: 700;   background: var(--tippspiel-sunken);   color: var(--tippspiel-text-2); }
 .tippspiel-profile .flag--on { background: #dcfce7;   color: #166534; }
 .tippspiel-profile .tippspiel-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tippspiel-profile .tippspiel-facts dd { font-size: 28px; }
 .tippspiel-profile .tippspiel-member-stats { inline-size: 100%; }
 .tippspiel-profile .tippspiel-member-stats td { text-align: end;   font-variant-numeric: tabular-nums;   font-weight: 700; }
 :root[data-theme=dark] .tippspiel-profile .flag--on { background: #14341f;   color: #4ade80; }
-.tippspiel-button { display: inline-flex;   align-items: center;   min-block-size: 40px;   padding: 0 16px;   border-radius: var(--radius-m);   border: 1px solid var(--line);   background: var(--surface);   color: var(--primary-2);   font-weight: 700;   text-decoration: none;   white-space: nowrap; }
-.tippspiel-button:hover { border-color: var(--primary); }
-.tippspiel-button--primary { background: var(--primary);   border-color: var(--primary);   color: #fff; }
-.tippspiel-button--primary:hover { background: var(--primary-2);   border-color: var(--primary-2); }
+.tippspiel-button { display: inline-flex;   align-items: center;   min-block-size: 40px;   padding: 0 16px;   border-radius: var(--tippspiel-radius-m);   border: 1px solid var(--tippspiel-line);   background: var(--tippspiel-surface);   color: var(--tippspiel-primary-2);   font-weight: 700;   text-decoration: none;   white-space: nowrap; }
+.tippspiel-button:hover { border-color: var(--tippspiel-primary); }
+.tippspiel-button--primary { background: var(--tippspiel-primary);   border-color: var(--tippspiel-primary);   color: #fff; }
+.tippspiel-button--primary:hover { background: var(--tippspiel-primary-2);   border-color: var(--tippspiel-primary-2); }
 @media (max-width: 599px) {
   .content-tippspiel-matchday-ranking .tippspiel-scroll { overflow-x: auto;     margin-inline: -16px; }
   .content-tippspiel-matchday-ranking .tippspiel-ranking { font-size: 12px; }
@@ -292,14 +292,14 @@
   .content-tippspiel-matchday-ranking .tippspiel-ranking thead th:last-child { font-size: 10px; }
   .content-tippspiel-matchday-ranking .tippspiel-ranking .club-logo { margin: 0; }
   .content-tippspiel-matchday-ranking .tippspiel-ranking sup { display: block;     margin: 0;     font-size: 11px;     line-height: 1.2; }
-  .content-tippspiel-matchday-ranking .tippspiel-ranking tr > :nth-child(2) { position: sticky;     inset-inline-start: 0;     z-index: 1;     background: var(--surface);     max-inline-size: 96px;     overflow: hidden;     text-overflow: ellipsis;     white-space: nowrap;     padding-inline-start: 16px; }
-  .content-tippspiel-matchday-ranking .tippspiel-ranking tr > :last-child { position: sticky;     inset-inline-end: 0;     z-index: 1;     background: var(--surface);     box-shadow: inset 1px 0 0 var(--line); }
+  .content-tippspiel-matchday-ranking .tippspiel-ranking tr > :nth-child(2) { position: sticky;     inset-inline-start: 0;     z-index: 1;     background: var(--tippspiel-surface);     max-inline-size: 96px;     overflow: hidden;     text-overflow: ellipsis;     white-space: nowrap;     padding-inline-start: 16px; }
+  .content-tippspiel-matchday-ranking .tippspiel-ranking tr > :last-child { position: sticky;     inset-inline-end: 0;     z-index: 1;     background: var(--tippspiel-surface);     box-shadow: inset 1px 0 0 var(--tippspiel-line); }
   .tippspiel-table th:nth-child(n+4):nth-child(-n+6), .tippspiel-table td:nth-child(n+4):nth-child(-n+6), .tippspiel-table .shift { display: none; }
   .tippspiel-table th:nth-child(1), .tippspiel-table td:nth-child(1) { inline-size: 44px; }
   .tippspiel-schedule thead { display: none; }
   .tippspiel-schedule tbody, .tippspiel-schedule tr { display: block; }
   .tippspiel-schedule tr.day-row th { display: block;     inline-size: auto;     padding-inline: 0; }
-  .tippspiel-schedule tr:not(.day-row) { display: grid;     grid-template-columns: 44px 1fr auto;     align-items: center;     column-gap: 8px;     padding-block: 8px;     border-block-end: 1px solid var(--line); }
+  .tippspiel-schedule tr:not(.day-row) { display: grid;     grid-template-columns: 44px 1fr auto;     align-items: center;     column-gap: 8px;     padding-block: 8px;     border-block-end: 1px solid var(--tippspiel-line); }
   .tippspiel-schedule tr:not(.day-row) > * { padding: 2px 0;     border: 0; }
   .tippspiel-schedule tr:not(.day-row) > td:last-child { text-align: end; }
   .tippspiel-schedule tr:not(.day-row) > td:first-child { inline-size: auto; }
@@ -319,7 +319,7 @@
   .tippspiel-predictions__main { overflow-x: visible; }
   .tippspiel-predictions thead { display: none; }
   .tippspiel-predictions table, .tippspiel-predictions tbody { display: block; }
-  .tippspiel-predictions tbody tr:not(.day-row) { display: grid;     grid-template-columns: 1fr auto 1fr;     align-items: center;     column-gap: 8px;     padding: 10px 4px;     border-block-end: 1px solid var(--line); }
+  .tippspiel-predictions tbody tr:not(.day-row) { display: grid;     grid-template-columns: 1fr auto 1fr;     align-items: center;     column-gap: 8px;     padding: 10px 4px;     border-block-end: 1px solid var(--tippspiel-line); }
   .tippspiel-predictions tbody tr:not(.day-row) > * { padding: 2px 0;     border: 0; }
   .tippspiel-predictions tr.day-row { display: block; }
   .tippspiel-predictions th[scope=row], .tippspiel-predictions .match { display: contents; }
@@ -330,11 +330,11 @@
   .tippspiel-predictions .team { margin-block-start: 6px; }
   .tippspiel-predictions .match__sep, .tippspiel-predictions .club-trends { display: none; }
   .tippspiel-predictions td.tip { grid-row: 2;     grid-column: 2;     justify-self: center;     text-align: center;     margin-block-start: 6px;     font-weight: 700; }
-  .tippspiel-predictions td.time { grid-row: 1;     grid-column: 1;     font-size: 13px;     color: var(--text-2); }
-  .tippspiel-predictions td.res { grid-row: 1;     grid-column: 2;     justify-self: center;     text-align: center;     font-size: 13px;     color: var(--text-2); }
+  .tippspiel-predictions td.time { grid-row: 1;     grid-column: 1;     font-size: 13px;     color: var(--tippspiel-text-2); }
+  .tippspiel-predictions td.res { grid-row: 1;     grid-column: 2;     justify-self: center;     text-align: center;     font-size: 13px;     color: var(--tippspiel-text-2); }
   .tippspiel-predictions td.pts { grid-row: 1;     grid-column: 3;     text-align: end;     font-size: 13px; }
   .tippspiel-predictions td.res:not(:empty)::before { content: "Ergebnis "; }
-  .tippspiel-predictions td.pts:not(:empty)::after { content: " Pkt";     font-weight: 400;     color: var(--text-2); }
+  .tippspiel-predictions td.pts:not(:empty)::after { content: " Pkt";     font-weight: 400;     color: var(--tippspiel-text-2); }
   .tippspiel-predictions td:empty { display: none; }
   .tippspiel-predictions td.tip .tippspiel-error { display: block;     grid-column: 1/-1;     font-size: 12px;     font-weight: 400; }
 }
@@ -372,24 +372,24 @@
 @media (max-width: 599px) {
   .tippspiel-highest li { flex: 1 1 100%; }
 }
-:root[data-theme=dark] .tippspiel-matchday-page .wins__bar { background: color-mix(in srgb, var(--primary) 50%, transparent); }
+:root[data-theme=dark] .tippspiel-matchday-page .wins__bar { background: color-mix(in srgb, var(--tippspiel-primary) 50%, transparent); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) .tippspiel-ranking--season .trend-up { color: #4ade80; }
   :root:not([data-theme=light]) .tippspiel-bonus-page .badge--hit { background: #14341f;   color: #4ade80; }
   :root:not([data-theme=light]) .tippspiel-table .shift--up { color: #4ade80; }
   :root:not([data-theme=light]) .tippspiel-profile .flag--on { background: #14341f;   color: #4ade80; }
-  :root:not([data-theme=light]) .tippspiel-matchday-page .wins__bar { background: color-mix(in srgb, var(--primary) 50%, transparent); }
+  :root:not([data-theme=light]) .tippspiel-matchday-page .wins__bar { background: color-mix(in srgb, var(--tippspiel-primary) 50%, transparent); }
 }
 
 /* Grundlegende Bedienelemente der Tippspiel-Formulare (ein eigenes Theme gestaltet sie über seine Formular-Regeln) */
 :where(.tippspiel-predictions, .tippspiel-bonus, .tippspiel-status) :where(input[type=number], input[type=text], select) {
-  min-block-size: 40px; padding: 0 10px; border: 2px solid var(--line); border-radius: var(--radius-m);
-  background: var(--surface); color: var(--text); font: inherit;
+  min-block-size: 40px; padding: 0 10px; border: 2px solid var(--tippspiel-line); border-radius: var(--tippspiel-radius-m);
+  background: var(--tippspiel-surface); color: var(--tippspiel-text); font: inherit;
 }
 :where(.tippspiel-predictions, .tippspiel-bonus) input[type=number] { inline-size: 3.5em; text-align: center; }
-:where(.tippspiel-predictions, .tippspiel-bonus) :where(input, select):focus-visible { outline: none; border-color: var(--primary); }
+:where(.tippspiel-predictions, .tippspiel-bonus) :where(input, select):focus-visible { outline: none; border-color: var(--tippspiel-primary); }
 :where(.tippspiel-predictions, .tippspiel-bonus) button[type=submit], .tippspiel-status__button {
-  min-block-size: 44px; padding: 0 20px; border: 0; border-radius: var(--radius-m);
-  background: var(--primary); color: var(--primary-ink); font: inherit; font-weight: 700; cursor: pointer;
+  min-block-size: 44px; padding: 0 20px; border: 0; border-radius: var(--tippspiel-radius-m);
+  background: var(--tippspiel-primary); color: var(--tippspiel-primary-ink); font: inherit; font-weight: 700; cursor: pointer;
 }
 .invisible { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
