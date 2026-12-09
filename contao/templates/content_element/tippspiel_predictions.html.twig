@@ -50,9 +50,9 @@
                         {% set last_time = '' %}
                     {% endif %}
                     <tr class="{{ f.open ? 'open' : 'closed' }}{{ time != last_time ? ' time-start' : '' }}">
-                        <td>{% if time != last_time %}<time datetime="{{ f.kickoff|date('c') }}">{{ time }}</time>{% endif %}</td>
+                        <td class="time">{% if time != last_time %}<time datetime="{{ f.kickoff|date('c') }}">{{ time }}</time>{% endif %}</td>
                         <th scope="row">
-                            <span class="match"><span class="team">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ f.homeName }}</span><span class="match__sep" aria-hidden="true">&ndash;</span><span class="team">{% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ f.awayName }}</span></span>
+                            <span class="match"><span class="team">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}<span class="name">{{ f.homeName }}</span><span class="abbr" aria-hidden="true">{{ f.homeAbbr }}</span></span><span class="match__sep" aria-hidden="true">&ndash;</span><span class="team">{% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}<span class="name">{{ f.awayName }}</span><span class="abbr" aria-hidden="true">{{ f.awayAbbr }}</span></span></span>
                             {% if f.homeTrend or f.awayTrend %}
                                 <div class="club-trends">
                                     {% if f.homeTrend %}<span class="club-trend">{{ f.homeName }}: {{ ('tippspiel.trend_' ~ f.homeTrend.key)|trans([f.homeTrend.count]) }}</span>{% endif %}
@@ -60,7 +60,7 @@
                                 </div>
                             {% endif %}
                         </th>
-                        <td>
+                        <td class="tip">
                             {% if f.open %}
                                 <input type="number" min="0" max="99" inputmode="numeric" name="tip[{{ f.id }}][home]" value="{{ rejected[f.id] is defined ? posted[f.id].home|default('') : f.tipHome }}" aria-label="{{ 'tippspiel.goals_of'|trans([f.homeName]) }}">
                                 :
@@ -72,8 +72,8 @@
                                 <span aria-label="{{ 'tippspiel.no_tip'|trans }}">&ndash;</span>
                             {% endif %}
                         </td>
-                        {% if show_result %}<td>{% if f.scoreHome is not null %}{{ f.scoreHome }}:{{ f.scoreAway }}{% if f.isLive %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>{% endif %}
-                        {% if show_points %}<td{% if f.exact %} class="exact"{% endif %}>{% if f.points is not null %}<strong>{{ f.points }}</strong>{% if f.isLive %} <small class="tippspiel-live">*</small>{% endif %}{% endif %}</td>{% endif %}
+                        {% if show_result %}<td class="res">{% if f.scoreHome is not null %}{{ f.scoreHome }}:{{ f.scoreAway }}{% if f.isLive %} <small class="tippspiel-live">{{ 'tippspiel.live'|trans }}</small>{% endif %}{% elseif not f.open %}{{ 'tippspiel.closed'|trans }}{% endif %}</td>{% endif %}
+                        {% if show_points %}<td class="pts{% if f.exact %} exact{% endif %}">{% if f.points is not null %}<strong>{{ f.points }}</strong>{% if f.isLive %} <small class="tippspiel-live">*</small>{% endif %}{% endif %}</td>{% endif %}
                     </tr>
                     {% set last_day = day %}
                     {% set last_time = time %}
