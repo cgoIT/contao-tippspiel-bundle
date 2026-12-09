@@ -57,21 +57,26 @@ class DashboardController extends AbstractBackendController
 
         if ($selected > 0) {
             $s = static fn (string $table): array => ['do' => 'tippspiel_season', 'table' => $table, 'id' => $selected];
+            $action = fn (string $route): string => $this->router->generate($route, ['id' => $selected, 'rt' => $rt]);
 
-            $sections[] = ['title' => $t('season'), 'items' => [
+            $sections[] = ['title' => $t('group_play'), 'items' => [
                 $card('fixtures', 'children.svg', $backend($s('tl_tippspiel_fixture'))),
-                $card('clubs', 'group.svg', $backend($s('tl_tippspiel_season_club'))),
-                $card('squad', 'member.svg', $backend($s('tl_tippspiel_squad'))),
+                $card('import', 'sync.svg', $action('cgoit_tippspiel_import_season'), 'import_confirm'),
+            ]];
+            $sections[] = ['title' => $t('group_mail'), 'items' => [
+                $card('ranking_mail', 'resend.svg', $action('cgoit_tippspiel_send_ranking_mail'), 'ranking_mail_confirm'),
+                $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing'])),
+            ]];
+            $sections[] = ['title' => $t('group_bonus'), 'items' => [
                 $card('bonus', 'featured.svg', $backend($s('tl_tippspiel_bonus_question'))),
                 $card('stakes', 'chart.svg', $backend($s('tl_tippspiel_stake'))),
                 $card('prizes', 'tablewizard.svg', $backend($s('tl_tippspiel_prize'))),
+            ]];
+            $sections[] = ['title' => $t('group_setup'), 'items' => [
+                $card('clubs', 'group.svg', $backend($s('tl_tippspiel_season_club'))),
+                $card('squad', 'member.svg', $backend($s('tl_tippspiel_squad'))),
                 $card('adjustments', 'edit.svg', $backend($s('tl_tippspiel_adjustment'))),
                 $card('edit', 'header.svg', $backend(['do' => 'tippspiel_season', 'act' => 'edit', 'id' => $selected])),
-            ],
-                // Aktionen verändern Daten und fragen vorher nach
-                'actions' => [
-                $card('import', 'sync.svg', $this->router->generate('cgoit_tippspiel_import_season', ['id' => $selected, 'rt' => $rt]), 'import_confirm'),
-                $card('ranking_mail', 'resend.svg', $this->router->generate('cgoit_tippspiel_send_ranking_mail', ['id' => $selected, 'rt' => $rt]), 'ranking_mail_confirm'),
             ]];
         }
 
@@ -79,10 +84,11 @@ class DashboardController extends AbstractBackendController
             $card('all_seasons', 'folderC.svg', $backend(['do' => 'tippspiel_season'])),
             $card('all_clubs', 'group.svg', $backend(['do' => 'tippspiel_club'])),
             $card('all_players', 'member.svg', $backend(['do' => 'tippspiel_player'])),
-            $card('mailings', 'resend.svg', $backend(['do' => 'tippspiel_mailing'])),
         ]];
 
         $hints = [];
+        $synced = $selected > 0 ? $this->db->fetchAssociative('SELECT lastSyncAt, lastSquadAt FROM tl_tippspiel_season WHERE id = ?', [$selected]) : false;
+        $when = static fn (mixed $ts): string => (int) $ts > 0 ? date('d.m.Y H:i', (int) $ts) : '–';
 
         if ($selected > 0) {
             $hints[] = ['label' => $t('hint_scorers'), 'url' => $backend(['do' => 'tippspiel_player', 'unlinked' => 1]), 'count' => (int) $this->db->fetchOne(
@@ -101,6 +107,10 @@ class DashboardController extends AbstractBackendController
             'selected' => $selected,
             'sections' => $sections,
             'hints' => $hints,
+            'syncs' => false === $synced ? [] : [
+                ['label' => $t('last_sync'), 'when' => $when($synced['lastSyncAt'])],
+                ['label' => $t('last_squad'), 'when' => $when($synced['lastSquadAt'])],
+            ],
         ]);
     }
 }

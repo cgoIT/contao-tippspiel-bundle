@@ -77,6 +77,8 @@ class SeasonImporter
             $this->assignClubs($seasonId, $clubIds, $report);
             $this->importFixtures($seasonId, $sourceFixtures, $clubIds, $report);
 
+            $this->connection->update('tl_tippspiel_season', ['lastSyncAt' => time()], ['id' => $seasonId]);
+
             $dryRun ? $this->connection->rollBack() : $this->connection->commit();
         } catch (\Throwable $e) {
             $this->connection->rollBack();

@@ -40,7 +40,7 @@ class SeasonImporterTest extends TestCase
         $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
 
         foreach ([
-            'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY AUTOINCREMENT, leagueShortcut TEXT, yearStart INTEGER, active INTEGER)',
+            'CREATE TABLE tl_tippspiel_season (id INTEGER PRIMARY KEY AUTOINCREMENT, leagueShortcut TEXT, yearStart INTEGER, active INTEGER, lastSyncAt INTEGER DEFAULT 0)',
             'CREATE TABLE tl_tippspiel_club (id INTEGER PRIMARY KEY AUTOINCREMENT, tstamp INTEGER, name TEXT, shortName TEXT, abbreviation TEXT DEFAULT "", logoUrl TEXT, logo TEXT DEFAULT "", externalId INTEGER)',
             'CREATE TABLE tl_tippspiel_season_club (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, club INTEGER)',
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, halftimeHome INTEGER, halftimeAway INTEGER, finalHome INTEGER, finalAway INTEGER, externalId INTEGER, manual INTEGER DEFAULT 0, sourceResult TEXT DEFAULT \'\')',

@@ -33,6 +33,17 @@ class DashboardMenuListener
 
     public function __invoke(MenuEvent $event): void
     {
+        // In den Listen und Masken des Tippspiels führt der erste Brotkrumen-Eintrag zurück zur Übersicht
+        if ('breadcrumbMenu' === $event->getTree()->getName()) {
+            if (str_starts_with((string) $this->requestStack->getCurrentRequest()?->query->get('do'), 'tippspiel_')) {
+                $crumb = $event->getFactory()->createItem('tippspiel_dashboard')->setLabel('MOD.tippspiel_dashboard.0')->setExtra('translation_domain', 'contao_modules')->setExtra('has_siblings', false)->setUri($this->router->generate('cgoit_tippspiel_dashboard'));
+                $event->getTree()->addChild($crumb);
+                (new MenuManipulator())->moveToFirstPosition($crumb);
+            }
+
+            return;
+        }
+
         $category = 'mainMenu' === $event->getTree()->getName() ? $event->getTree()->getChild('tippspiel') : null;
 
         if (null === $category) {

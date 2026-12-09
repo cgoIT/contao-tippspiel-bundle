@@ -98,6 +98,9 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
         'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
+        // Zeitpunkte des letzten Spielplan-Abgleichs und Kader-Imports (nur für die Übersicht im Backend)
+        'lastSyncAt' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
+        'lastSquadAt' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
         'title' => [
             'inputType' => 'text',
             'search' => true,

@@ -26,6 +26,11 @@
                         <li class="{{ hint.count > 0 ? 'warn' : 'ok' }}"><a href="{{ hint.url }}"><strong>{{ hint.count }}</strong> {{ hint.label }}</a></li>
                     {% endfor %}
                 </ul>
+                {% if syncs|default %}
+                    <ul class="tippspiel-dashboard__hints tippspiel-dashboard__syncs">
+                        {% for sync in syncs %}<li>{{ sync.label }}: <strong>{{ sync.when }}</strong></li>{% endfor %}
+                    </ul>
+                {% endif %}
             </section>
 
             {% for section in sections %}

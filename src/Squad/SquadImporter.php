@@ -110,6 +110,7 @@ class SquadImporter
         });
 
         $this->refreshClubs();
+        $this->db->update('tl_tippspiel_season', ['lastSquadAt' => $now], ['id' => $seasonId]);
 
         return [
             'players' => \count($rows),
