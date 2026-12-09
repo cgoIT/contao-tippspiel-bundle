@@ -104,14 +104,16 @@ class SquadImporterTest extends TestCase
         $this->db->insert('tl_tippspiel_bonus_prediction', ['question' => 1, 'player' => 'vor1 nach0_1']);
         $this->db->insert('tl_tippspiel_bonus_solution', ['pid' => 1, 'player' => 'Unbekannter']);
         $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => 'V. Nach0_2', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 777]);
+        $this->db->insert('tl_tippspiel_goal', ['pid' => 1, 'scorer' => ' Nach0_3, Vor3', 'ownGoal' => 0, 'scoringSide' => 'home', 'scorerExternalId' => 778]);
 
         $result = $this->importer($this->wikitext())->import(1);
 
         $this->assertSame(1, $result['answers']);
-        $this->assertSame(1, $result['goals']);
+        $this->assertSame(2, $result['goals']);
         $this->assertSame('Vor1 Nach0_1', $this->db->fetchOne('SELECT player FROM tl_tippspiel_bonus_prediction'));
         $this->assertSame(0, (int) $this->db->fetchOne('SELECT playerId FROM tl_tippspiel_bonus_solution'));
         $this->assertSame('Vor2 Nach0_2', $this->db->fetchOne('SELECT name FROM tl_tippspiel_player WHERE externalId = 777'));
+        $this->assertSame('Vor3 Nach0_3', $this->db->fetchOne('SELECT name FROM tl_tippspiel_player WHERE externalId = 778'));
     }
 
     public function testDisabledImportDoesNothingAndTooSmallPageKeepsSquad(): void

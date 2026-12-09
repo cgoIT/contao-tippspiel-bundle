@@ -32,6 +32,11 @@ class PlayerLookup
     {
         $name = trim($name);
 
+        // Schreibweise „Nachname, Vorname“ der Datenquelle
+        if (1 === preg_match('/^([^,]+),\s*([^,]+)$/u', $name, $m)) {
+            $name = trim($m[2]).' '.trim($m[1]);
+        }
+
         if ('' === $name) {
             return 0;
         }
