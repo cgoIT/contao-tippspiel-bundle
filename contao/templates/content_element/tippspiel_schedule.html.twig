@@ -28,7 +28,7 @@
                 {% endif %}
                 <tr{% if f.isLive %} class="live"{% endif %}>
                     <td><time datetime="{{ f.kickoff|date('c') }}">{{ f.kickoff|date('H:i') }}</time></td>
-                    <th scope="row"><span class="match"><span class="team">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ f.homeName }}</span><span class="match__sep">&ndash;</span><span class="team">{% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ f.awayName }}</span></span></th>
+                    <th scope="row"><span class="match"><span class="team">{% if f.homeLogo %}<img class="club-logo" src="/{{ f.homeLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}<span class="name">{{ f.homeName }}</span><span class="abbr" aria-hidden="true">{{ f.homeShort ?: f.homeName }}</span></span><span class="match__sep">&ndash;</span><span class="team">{% if f.awayLogo %}<img class="club-logo" src="/{{ f.awayLogo }}" alt="" width="20" height="20" loading="lazy">{% endif %}<span class="name">{{ f.awayName }}</span><span class="abbr" aria-hidden="true">{{ f.awayShort ?: f.awayName }}</span></span></span></th>
                     <td>
                         {% if f.isFinished or f.isLive %}
                             <strong>{{ f.finalHome }}:{{ f.finalAway }}</strong>

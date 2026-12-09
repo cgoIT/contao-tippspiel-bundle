@@ -111,7 +111,7 @@ class LeagueService
     public function schedule(int $seasonId, int $matchday): array
     {
         $fixtures = $this->db->fetchAllAssociative(
-            'SELECT f.id, f.kickoff, f.status, f.halftimeHome, f.halftimeAway, f.finalHome, f.finalAway, h.name AS homeName, a.name AS awayName, COALESCE(NULLIF(h.abbreviation, \'\'), h.shortName) AS homeAbbr, h.logo AS homeLogo, COALESCE(NULLIF(a.abbreviation, \'\'), a.shortName) AS awayAbbr, a.logo AS awayLogo
+            'SELECT f.id, f.kickoff, f.status, f.halftimeHome, f.halftimeAway, f.finalHome, f.finalAway, h.name AS homeName, a.name AS awayName, COALESCE(NULLIF(h.abbreviation, \'\'), h.shortName) AS homeAbbr, h.logo AS homeLogo, COALESCE(NULLIF(a.abbreviation, \'\'), a.shortName) AS awayAbbr, h.shortName AS homeShort, a.shortName AS awayShort, a.logo AS awayLogo
              FROM tl_tippspiel_fixture f
              JOIN tl_tippspiel_club h ON h.id = f.homeClub
              JOIN tl_tippspiel_club a ON a.id = f.awayClub
