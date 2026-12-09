@@ -1,0 +1,50 @@
+{% trans_default_domain 'contao_tippspiel_dashboard' %}
+{% extends '@Contao/be_main.html.twig' %}
+
+{% block main %}
+    <main id="main" aria-labelledby="main_headline">
+        <div class="content-top">
+            <h1 id="main_headline">{{ headline }}</h1>
+        </div>
+
+        <div class="tippspiel-dashboard">
+            {% if seasons is not empty %}
+                <form method="get" class="tippspiel-dashboard__season">
+                    <label for="tippspiel-season">{{ 'tippspiel_dashboard.season_select'|trans }}</label>
+                    <select id="tippspiel-season" name="season" class="tl_select" onchange="this.form.submit()">
+                        {% for id, name in seasons %}
+                            <option value="{{ id }}"{{ id == selected ? ' selected' }}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </form>
+            {% endif %}
+
+            <section class="tippspiel-dashboard__box">
+                <h2>{{ 'tippspiel_dashboard.hints'|trans }}</h2>
+                <ul class="tippspiel-dashboard__hints">
+                    {% for hint in hints %}
+                        <li class="{{ hint.count > 0 ? 'warn' : 'ok' }}"><a href="{{ hint.url }}"><strong>{{ hint.count }}</strong> {{ hint.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            {% for section in sections %}
+                <section class="tippspiel-dashboard__box">
+                    <h2>{{ section.title }}</h2>
+                    <ul>
+                        {% for item in section.items %}
+                            <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    {% if section.actions|default %}
+                        <p class="tippspiel-dashboard__actions">
+                            {% for action in section.actions %}
+                                <a class="tl_submit" href="{{ action.url }}" onclick="return confirm({{ action.confirm|json_encode|e('html_attr') }})">{{ action.label }}</a>
+                            {% endfor %}
+                        </p>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+    </main>
+{% endblock %}
