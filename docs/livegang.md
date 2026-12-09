@@ -16,6 +16,8 @@ Ziel: Das neue System läuft zuerst parallel zum Altsystem, nur für den Betreib
 3. Alle E-Mails gehen an Mailpit, nie an echte Adressen (Mailer-DSN, Prüfung durch eine Testregistrierung).
 4. `contao:migrate`, `cache:clear`, Messenger-Worker und Cron für den Spielplan-Sync (OpenLigaDB) einrichten.
 5. Inkrementelles Deltaskript: überträgt wiederholt nur Änderungen des Altsystems in das neue (Tipps und Bonustipps, ggf. neue Mitglieder und Einsätze). Spielergebnisse und Spielplan kommen weiter von OpenLigaDB. Danach Ergebnisse (Tipppunkte, Ranglisten) mit dem Altsystem abgleichen.
+   - Lokal liegt es als `docs/import-lokal/delta.sh` und `delta.sql` (nicht eingecheckt). Es holt die neueste Nachtsicherung des Altsystems (`.sql.gz`), lädt sie in ein temporäres Schema `altbestand`, gleicht nur an (nichts wird gelöscht) und entfernt das Schema wieder. Der Lauf meldet neue und geänderte Mitglieder, Tipps und Bonustipps.
+   - Auf dem Server im MariaDB-Container: `BACKUP_DIR=<Verzeichnis> DB=<Schema> ./delta.sh`. Beim finalen Umschalten ist vorher ein frischer Dump nötig, die Nachtsicherung ist bis zu 24 Stunden alt.
 
 ## Phase C – Umschalten am Saisonende
 1. Letztes Delta einspielen, Abgleich, Altsystem offline.
