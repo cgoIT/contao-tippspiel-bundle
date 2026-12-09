@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['name'] = ['Name', 'Vollständiger Vereinsname.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['shortName'] = ['Kurzname', 'Kurzform für enge Darstellungen.'];
+$GLOBALS['TL_LANG']['tl_tippspiel_club']['displayName'] = ['Anzeigename kurz', 'Name für Tabelle und Spielplan auf dem Handy (zum Beispiel Hamburg). Wird beim Import nie überschrieben; leer verwendet den Kurznamen.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['abbreviation'] = ['Kürzel', 'Offizielles Kürzel (zum Beispiel FCB), für enge Spalten. Bleibt leer bis zum Import; von Hand eingetragene Kürzel werden nicht überschrieben.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['logo'] = ['Logo-Datei', 'Lokale Kopie des Logos (wird beim Import aus der Logo-Adresse geladen). Leeren oder Datei löschen lädt es beim nächsten Import neu.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_club']['logoUrl'] = ['Logo-Adresse', 'Adresse des Vereinslogos.'];

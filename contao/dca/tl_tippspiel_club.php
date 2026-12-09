@@ -38,7 +38,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_club'] = [
         'operations' => ['edit', 'delete', 'show'],
     ],
     'palettes' => [
-        'default' => '{club_legend},name,shortName,abbreviation,logoUrl,logo;{source_legend},externalId',
+        'default' => '{club_legend},name,shortName,displayName,abbreviation,logoUrl,logo;{source_legend},externalId',
     ],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
@@ -53,6 +53,11 @@ $GLOBALS['TL_DCA']['tl_tippspiel_club'] = [
             'inputType' => 'text',
             'eval' => ['maxlength' => 64, 'tl_class' => 'w50'],
             'sql' => ['type' => 'string', 'length' => 64, 'default' => ''],
+        ],
+        'displayName' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 32, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'string', 'length' => 32, 'default' => ''],
         ],
         'abbreviation' => [
             'inputType' => 'text',

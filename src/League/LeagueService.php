@@ -53,7 +53,7 @@ class LeagueService
         $clubs = array_map('intval', $this->db->fetchFirstColumn('SELECT club FROM tl_tippspiel_season_club WHERE pid = ?', [$seasonId]));
 
         $names = $this->db->fetchAllKeyValue('SELECT id, name FROM tl_tippspiel_club');
-        $logos = $this->db->fetchAllAssociativeIndexed("SELECT id, COALESCE(NULLIF(abbreviation, ''), shortName) AS abbr, shortName, logo FROM tl_tippspiel_club");
+        $logos = $this->db->fetchAllAssociativeIndexed("SELECT id, COALESCE(NULLIF(abbreviation, ''), shortName) AS abbr, COALESCE(NULLIF(displayName, ''), shortName) AS shortName, logo FROM tl_tippspiel_club");
 
         $results = [];
         $liveClubs = [];
@@ -111,7 +111,7 @@ class LeagueService
     public function schedule(int $seasonId, int $matchday): array
     {
         $fixtures = $this->db->fetchAllAssociative(
-            'SELECT f.id, f.kickoff, f.status, f.halftimeHome, f.halftimeAway, f.finalHome, f.finalAway, h.name AS homeName, a.name AS awayName, COALESCE(NULLIF(h.abbreviation, \'\'), h.shortName) AS homeAbbr, h.logo AS homeLogo, COALESCE(NULLIF(a.abbreviation, \'\'), a.shortName) AS awayAbbr, h.shortName AS homeShort, a.shortName AS awayShort, a.logo AS awayLogo
+            'SELECT f.id, f.kickoff, f.status, f.halftimeHome, f.halftimeAway, f.finalHome, f.finalAway, h.name AS homeName, a.name AS awayName, COALESCE(NULLIF(h.abbreviation, \'\'), h.shortName) AS homeAbbr, h.logo AS homeLogo, COALESCE(NULLIF(a.abbreviation, \'\'), a.shortName) AS awayAbbr, COALESCE(NULLIF(h.displayName, \'\'), h.shortName) AS homeShort, COALESCE(NULLIF(a.displayName, \'\'), a.shortName) AS awayShort, a.logo AS awayLogo
              FROM tl_tippspiel_fixture f
              JOIN tl_tippspiel_club h ON h.id = f.homeClub
              JOIN tl_tippspiel_club a ON a.id = f.awayClub
