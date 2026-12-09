@@ -571,7 +571,7 @@ Reihenfolge = Abarbeitungsreihenfolge.
 - [x] **P1.1 Datenmodell + Backend** — Entitäten, Migrationen, DCAs für Saison, Verein, Spiel,
       Regelwerk; Spiele von Hand anlegbar und korrigierbar
 - [x] **P1.2 Punkteengine** — `Scoring/` mit Unit-Tests aus 5
-- [x] **P1.3 Datenimport** (siehe 8.2; als reproduzierbares Skript in `docs/import-lokal/` umgesetzt, nicht als Symfony-Command; Passwort-Start gehört zu P2.3) — früh, damit ab hier mit echten Daten entwickelt wird;
+- [x] **P1.3 Datenimport** (siehe 8.2; als reproduzierbares Skript in `setup/import-lokal/` umgesetzt, nicht als Symfony-Command; Passwort-Start gehört zu P2.3) — früh, damit ab hier mit echten Daten entwickelt wird;
       setzt den Spielplan-Import aus P1.9 voraus (Vereine und Spiele kommen aus der Datenquelle)
 - [x] **P1.4 Regressionstest** (8.1) — Stufe 1 (Referenzergebnisse) Abweichung 0 über 17 Saisons; Stufe 2 (Quellergebnisse) nur dort abweichend, wo sich Ergebnisse unterscheiden; Ranglistenplätze folgen mit P1.6/P1.7; Bonusfragen mit 5a
 - [x] **P1.5 Tippabgabe** — Inhaltselement, an `tl_member` gebunden; Abgabeschluss serverseitig
@@ -623,9 +623,9 @@ Reihenfolge = Abarbeitungsreihenfolge.
 
 - [ ] **P4.1 Livegang-Plan** (zuletzt, nach P1.10) — **Die Dev-Installation wird komplett auf den Server kopiert** (Datenbank und Dateien); Seiten, Artikel, Module, Layout, Theme, Benachrichtigungen und Texte kommen damit mit und werden **nicht** neu angelegt (die SQL-Skripte unter `setup/` der Installation sind nur Nachweis). Die Altdaten werden vorher **lokal, einmalig zu einem Stichtag** übernommen:
       1. Produktive Datenbank des Altsystems zum Stichtag in die lokale Altsystem-Kopie (ddev) einspielen.
-      2. `docs/import-lokal/run.sh` lokal ausführen: lädt den Altbestand ins Staging-Schema `altbestand`, **entfernt zuerst alles Übernommene** aus der Installation (`reset.sql`: Tipps, Bonusfragen mit Staffeln, Lösungen und Antworten, Einsätze, Mail-Protokoll, Meister, Mitglieder des Altbestands), legt Saisons an, gleicht Spielpläne ab und übernimmt Mitglieder, Tipps, Bonusdaten und Einsätze erneut. Wiederholbar bis zum Stichtag der Übergabe.
+      2. `setup/import-lokal/run.sh` lokal ausführen: lädt den Altbestand ins Staging-Schema `altbestand`, **entfernt zuerst alles Übernommene** aus der Installation (`reset.sql`: Tipps, Bonusfragen mit Staffeln, Lösungen und Antworten, Einsätze, Mail-Protokoll, Meister, Mitglieder des Altbestands), legt Saisons an, gleicht Spielpläne ab und übernimmt Mitglieder, Tipps, Bonusdaten und Einsätze erneut. Wiederholbar bis zum Stichtag der Übergabe.
       3. Probelauf mit Regressionsvergleich (P1.4) und Bericht des Imports prüfen; Mitglieder ohne Altbestand (Testmitglieder) entfernen.
-      4. `DROP_ALTBESTAND=1 docs/import-lokal/run.sh` bzw. das Schema `altbestand` löschen, dann Datenbank (ohne Altdaten-Schema) und Dateien (`files/`, `public/`, Theme-Build) auf den Server kopieren.
+      4. `DROP_ALTBESTAND=1 setup/import-lokal/run.sh` bzw. das Schema `altbestand` löschen, dann Datenbank (ohne Altdaten-Schema) und Dateien (`files/`, `public/`, Theme-Build) auf den Server kopieren.
       Auf dem Server nach dem Kopieren: `.env` und Einstellungen (Domain, Datenbank, Mail-Absender), Cache leeren, Messenger-Worker und Cron einrichten, SPF/DKIM, Testdaten der Entwicklung (Simulationen, Testtipps) vorher entfernt. Umschalten: Tippsperre bzw. Wartungsfenster zwischen letztem Altimport und Freigabe, Passwort-Start der Mitglieder (unbrauchbares Passwort, Zurücksetzen per Mail), Rückfallplan (Altsystem bleibt bis zur Freigabe unverändert erreichbar). Nicht geprüft: ob `import.sql` und das Reset bei neuen Mitgliedern im neuen System zwischen zwei Läufen alles Gewünschte behalten.
 
 ### Phase 3 — Historie
