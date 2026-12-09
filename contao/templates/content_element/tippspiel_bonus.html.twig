@@ -51,10 +51,10 @@
                         {% endif %}
                         {% if a %}<small class="tippspiel-bonus__meta">{{ 'tippspiel.bonus_submitted_at'|trans([a.at_label, a.worth]) }}</small>{% endif %}
                     {% endfor %}
+                    {% if squad and squad_source_url and q.type != 'club' %}<p class="tippspiel-bonus__source"><small>{{ 'tippspiel.bonus_squad_source'|trans(['<a href="' ~ squad_source_url ~ '" rel="noopener">Wikipedia</a>'])|raw }}</small></p>{% endif %}
                 </fieldset>
             {% endfor %}
             {% if squad %}{% add 'tippspiel_bonus_player' to body %}<script src="{{ asset('bundles/cgoittippspiel/bonus-player.js') }}" defer></script>{% endadd %}{% endif %}
-            {% if squad and squad_source_url %}<p class="tippspiel-bonus__source"><small>{{ 'tippspiel.bonus_squad_source'|trans(['<a href="' ~ squad_source_url ~ '" rel="noopener">Wikipedia</a>'])|raw }}</small></p>{% endif %}
             <datalist id="tippspiel-players">{% for p in players %}<option value="{{ p }}">{% endfor %}</datalist>
             <p class="tippspiel-bonus__note">{{ 'tippspiel.bonus_change_note'|trans }}</p>
             <button type="submit">{{ 'tippspiel.submit'|trans }}</button>

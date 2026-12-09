@@ -130,7 +130,7 @@ $GLOBALS['TL_LANG']['tippspiel'] = [
     'bonus_pick_club' => 'Verein wählen',
     'bonus_pick_player' => 'Spieler wählen',
     'bonus_pick_club_first' => 'Zuerst einen Verein wählen',
-    'bonus_squad_source' => 'Kader: %s, CC BY-SA 4.0',
+    'bonus_squad_source' => 'Kader: %s, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="noopener">CC BY-SA 4.0</a>, Daten angepasst',
     'bonus_answer_n' => 'Antwort %d',
     'bonus_overall' => 'Gesamtwertung',
     'bonus_ranking' => 'Bonus-Rangliste',
