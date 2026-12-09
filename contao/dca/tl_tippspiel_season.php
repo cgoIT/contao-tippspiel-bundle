@@ -63,6 +63,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_season'] = [
             'children' => ['href' => 'table=tl_tippspiel_fixture', 'icon' => 'children.svg', 'primary' => true],
             'clubs' => ['href' => 'table=tl_tippspiel_season_club', 'icon' => 'group.svg', 'primary' => true],
             'bonus' => ['href' => 'table=tl_tippspiel_bonus_question', 'icon' => 'featured.svg', 'primary' => true],
+            'squad' => ['href' => 'table=tl_tippspiel_squad', 'icon' => 'member.svg'],
             'prizes' => ['href' => 'table=tl_tippspiel_prize', 'icon' => 'tablewizard.svg'],
             'stakes' => ['href' => 'table=tl_tippspiel_stake', 'icon' => 'chart.svg'],
             'adjustments' => ['href' => 'table=tl_tippspiel_adjustment', 'icon' => 'edit.svg'],

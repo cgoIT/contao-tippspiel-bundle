@@ -131,7 +131,7 @@ class SquadImporter
             return [(int) $id, false];
         }
 
-        $this->db->insert('tl_tippspiel_player', ['tstamp' => $now, 'firstname' => $player->firstname, 'lastname' => $player->lastname, 'name' => $player->name(), 'birthdate' => $player->birthdate, 'identity' => $identity]);
+        $this->db->insert('tl_tippspiel_player', ['tstamp' => $now, 'firstname' => $player->firstname, 'lastname' => $player->lastname, 'name' => $player->name(), 'birthdate' => '' === $player->birthdate ? null : (new \DateTimeImmutable($player->birthdate.' 12:00:00', new \DateTimeZone('UTC')))->getTimestamp(), 'identity' => $identity]);
 
         return [(int) $this->db->lastInsertId(), true];
     }

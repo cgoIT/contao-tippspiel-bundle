@@ -34,7 +34,11 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
             'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
             'panelLayout' => 'sort,search,limit',
         ],
-        'label' => ['fields' => ['name', 'birthdate'], 'showColumns' => true],
+        'label' => ['fields' => ['name', 'birthdate', 'currentClub', 'externalId'], 'showColumns' => true],
+        'global_operations' => [
+            'unlinked' => ['icon' => 'filter.svg', 'primary' => true],
+            'all',
+        ],
         'operations' => ['edit', 'delete', 'show'],
     ],
     'palettes' => [
@@ -62,12 +66,15 @@ $GLOBALS['TL_DCA']['tl_tippspiel_player'] = [
             'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
-        // JJJJ-MM-TT, leer wenn unbekannt
+        // Zeitstempel (mittags UTC), leer wenn unbekannt; die Anzeige folgt dem Datumsformat der Einstellungen
         'birthdate' => [
             'inputType' => 'text',
-            'eval' => ['maxlength' => 10, 'tl_class' => 'w50'],
-            'sql' => ['type' => 'string', 'length' => 10, 'default' => ''],
+            'eval' => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'save_callback' => [static fn ($v) => '' === $v ? null : $v],
+            'sql' => ['type' => 'integer', 'notnull' => false],
         ],
+        // Spalte der Liste (Vereine je Saison), keine Datenbankspalte
+        'currentClub' => ['eval' => ['doNotShow' => true]],
         // Name plus Geburtsdatum in normalisierter Form; erkennt denselben Spieler in späteren Saisons wieder
         'identity' => ['sql' => ['type' => 'string', 'length' => 255, 'default' => '']],
         // Kennung des Spielers bei der Spieldatenquelle (Torschützen-ID), 0 = noch nicht zugeordnet

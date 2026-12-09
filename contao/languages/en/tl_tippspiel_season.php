@@ -83,3 +83,4 @@ $GLOBALS['TL_LANG']['tl_tippspiel_season']['prizes'] = ['Prizes per place', 'Pri
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['moneyInvalid'] = 'Please enter an amount such as 12.50.';
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['squadSource'] = ['Squad source (Wikipedia)', 'Title or address of the Wikipedia page with this season\'s squads, for example "Kader der deutschen Fußball-Bundesliga 2026/27". Empty: no squad import for this season. The data is licensed under CC BY-SA 4.0; the source is credited in the frontend.'];
 $GLOBALS['TL_LANG']['tl_tippspiel_season']['squad_legend'] = 'Player squads';
+$GLOBALS['TL_LANG']['tl_tippspiel_season']['squad'] = ['Player squad', 'Squad of season ID %s'];

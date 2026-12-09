@@ -11,12 +11,14 @@ declare(strict_types=1);
  * @license    LGPL-3.0-or-later
  */
 
+use Contao\DataContainer;
 use Contao\DC_Table;
 
 // Kader eines Vereins in einer Saison; wird ausschließlich vom Kader-Import gepflegt.
 $GLOBALS['TL_DCA']['tl_tippspiel_squad'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
+        'ptable' => 'tl_tippspiel_season',
         'closed' => true,
         'notEditable' => true,
         'notDeletable' => true,
@@ -30,10 +32,18 @@ $GLOBALS['TL_DCA']['tl_tippspiel_squad'] = [
         ],
     ],
     'list' => [
-        'sorting' => ['mode' => 1, 'fields' => ['club']],
-        'label' => ['fields' => ['player', 'club', 'number', 'position']],
+        'sorting' => [
+            'mode' => DataContainer::MODE_PARENT,
+            // Nach Vereinsname und Rückennummer; Contao sortiert sonst nur nach der gespeicherten ID
+            'fields' => ['(SELECT name FROM tl_tippspiel_club WHERE tl_tippspiel_club.id = tl_tippspiel_squad.club)', 'number'],
+            'headerFields' => ['title', 'leagueShortcut'],
+            'disableGrouping' => true,
+            'panelLayout' => 'filter;limit',
+        ],
+        'label' => ['fields' => ['club', 'number', 'player', 'position'], 'format' => '%s &nbsp; Nr. %s &nbsp; <strong>%s</strong> &nbsp; %s'],
+        'operations' => ['show'],
     ],
-    'palettes' => ['default' => 'pid,club,player,number,position'],
+    'palettes' => ['default' => 'club,player,number,position'],
     'fields' => [
         'id' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true]],
         'tstamp' => ['sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]],
@@ -43,6 +53,7 @@ $GLOBALS['TL_DCA']['tl_tippspiel_squad'] = [
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
         ],
         'club' => [
+            'filter' => true,
             'foreignKey' => 'tl_tippspiel_club.name',
             'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
