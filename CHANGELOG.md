@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/cgoIT/contao-tippspiel-bundle/compare/v0.9.0...v0.9.1) (2026-12-10)
+
+
+### Miscellaneous Chores
+
+* version in composer.json ergänzt ([99c9736](https://github.com/cgoIT/contao-tippspiel-bundle/commit/99c97369f2e491bfdf89c2bfccb77a5ff66cfdf3))
+
 ## 0.9.0 (2026-12-09)
 
 
