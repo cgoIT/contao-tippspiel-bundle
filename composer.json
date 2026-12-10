@@ -3,7 +3,7 @@
   "description": "Football prediction game for Contao: predictions, rankings, tables, scoring, bonus questions and stake management",
   "license": "LGPL-3.0-or-later",
   "type": "contao-bundle",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "authors": [
     {
       "name": "Carsten Götzinger",
