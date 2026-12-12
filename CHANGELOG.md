@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.0](https://github.com/cgoIT/contao-tippspiel-bundle/compare/v0.9.0...v0.10.0) (2026-12-12)
+
+
+### Features
+
+* tippübersicht zeigt auch tipper ohne tipp ([68e177b](https://github.com/cgoIT/contao-tippspiel-bundle/commit/68e177b160bfdd9290cf3009501b76a91631b865))
+
+
+### Miscellaneous Chores
+
+* version in composer.json ergänzt ([99c9736](https://github.com/cgoIT/contao-tippspiel-bundle/commit/99c97369f2e491bfdf89c2bfccb77a5ff66cfdf3))
+
 ## 0.9.0 (2026-12-09)
 
 
