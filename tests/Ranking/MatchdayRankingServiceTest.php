@@ -54,7 +54,7 @@ final class MatchdayRankingServiceTest extends TestCase
             'CREATE TABLE tl_tippspiel_fixture (id INTEGER PRIMARY KEY, pid INTEGER, matchday INTEGER, kickoff INTEGER, homeClub INTEGER, awayClub INTEGER, status TEXT, finalHome INTEGER, finalAway INTEGER)',
             'CREATE TABLE tl_tippspiel_prediction (id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER, fixture INTEGER, goalsHome INTEGER, goalsAway INTEGER)',
             'CREATE TABLE tl_tippspiel_goal (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, minute INTEGER, scoreHome INTEGER, scoreAway INTEGER)',
-            'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT)',
+            'CREATE TABLE tl_member (id INTEGER PRIMARY KEY, username TEXT, disable INTEGER DEFAULT 0, tippspielPending INTEGER DEFAULT 0)',
         ] as $sql) {
             $this->db->executeStatement($sql);
         }
@@ -115,6 +115,27 @@ final class MatchdayRankingServiceTest extends TestCase
         $this->assertTrue($rows[7]['cells'][11]['exact']);
         $this->assertFalse($rows[8]['cells'][11]['exact']);
         $this->assertSame(12, $rows[7]['cells'][10]['points']);
+    }
+
+    public function testShowsTippersWithoutAnyTipOnlyWhenRequested(): void
+    {
+        $this->db->insert('tl_member', ['id' => 3, 'username' => 'dora']);
+        $this->db->insert('tl_member', ['id' => 4, 'username' => 'gesperrt', 'disable' => 1]);
+        $this->db->insert('tl_member', ['id' => 5, 'username' => 'wartend', 'tippspielPending' => 1]);
+
+        $season = ['active' => 1] + $this->season;
+
+        $this->assertSame([7, 8, 9], array_column($this->service()->build($season, 1, 8)['rows'], 'member'));
+
+        $rows = array_column($this->service()->build($season, 1, 8, false, true)['rows'], null, 'member');
+
+        $this->assertSame([7, 8, 3, 9], array_keys($rows));
+        $this->assertSame(['dora', 0, null], [$rows[3]['name'], $rows[3]['points'], $rows[3]['place']]);
+        $this->assertFalse($rows[3]['cells'][10]['hasTip']);
+
+        // vergangene Saison: nur wer in ihr getippt hat
+        $past = $this->service()->build(['active' => 0] + $this->season, 1, 8, false, true);
+        $this->assertSame([7, 8, 9], array_column($past['rows'], 'member'));
     }
 
     public function testDefaultMatchday(): void

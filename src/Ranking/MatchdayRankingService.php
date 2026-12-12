@@ -48,7 +48,7 @@ class MatchdayRankingService
      *
      * @return array{fixtures: list<array<string, mixed>>, rows: list<array<string, mixed>>}
      */
-    public function build(array $season, int $matchday, int $viewerId, bool $withLive = false): array
+    public function build(array $season, int $matchday, int $viewerId, bool $withLive = false, bool $everyone = false): array
     {
         $window = new PredictionWindow((int) $season['closingLeadMinutes']);
         $now = $this->clock->now();
@@ -102,7 +102,15 @@ class MatchdayRankingService
             $names[$member] = (string) ($tip['username'] ?? '') ?: DeletedMember::NAME;
         }
 
-        $scored = $this->scorer->score($results, $predictions, SeasonRules::scoring($season), SeasonRules::matchdayBonus($season));
+        $others = [];
+
+        foreach ($everyone ? $this->participants($season) : [] as $participant) {
+            $member = (int) $participant['id'];
+            $others[] = $member;
+            $names[$member] ??= (string) $participant['username'];
+        }
+
+        $scored = $this->scorer->score($results, $predictions, SeasonRules::scoring($season), SeasonRules::matchdayBonus($season), $others);
         $ranked = [];
 
         foreach ($this->builder->build(array_values(array_filter($scored['stats'], static fn (RankingStats $s): bool => $s->tips > 0))) as $row) {
@@ -145,5 +153,30 @@ class MatchdayRankingService
         usort($rows, static fn (array $a, array $b): int => [$a['position'], $a['member']] <=> [$b['position'], $b['member']]);
 
         return ['fixtures' => $fixtures, 'rows' => $rows];
+    }
+
+    /**
+     * Laufende Saison: alle freigeschalteten Mitglieder; vergangene: wer in der Saison getippt hat.
+     *
+     * @param array<string, mixed> $season
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function participants(array $season): array
+    {
+        if (empty($season['active'])) {
+            return $this->db->fetchAllAssociative(
+                'SELECT DISTINCT m.id, m.username FROM tl_member m
+                 JOIN tl_tippspiel_prediction p ON p.member = m.id
+                 JOIN tl_tippspiel_fixture f ON f.id = p.fixture
+                 WHERE f.pid = ?',
+                [(int) $season['id']],
+            );
+        }
+
+        return $this->db->fetchAllAssociative(
+            "SELECT id, username FROM tl_member
+             WHERE (disable = '' OR disable = '0' OR disable IS NULL) AND (tippspielPending = '' OR tippspielPending = '0' OR tippspielPending IS NULL)",
+        );
     }
 }

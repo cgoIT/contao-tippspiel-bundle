@@ -56,7 +56,7 @@ class TippspielMatchdayRankingController extends AbstractContentElementControlle
         }
 
         $index = array_search($matchday, $matchdays, true);
-        $data = $this->ranking->build($season, $matchday, (int) $user->id, true);
+        $data = $this->ranking->build($season, $matchday, (int) $user->id, true, true);
 
         $template->set('matchday', $matchday);
         $template->set('previous', false !== $index && isset($matchdays[$index - 1]) ? $matchdays[$index - 1] : null);

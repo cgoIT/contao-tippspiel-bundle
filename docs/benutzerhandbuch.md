@@ -55,7 +55,7 @@ Gut zu wissen:
 
 ![Tippübersicht](images/tippuebersicht.jpg)
 
-Unter **Tippen › Tippübersicht** siehst du, wie **alle** Tipper getippt haben. Jede Spalte ist ein Spiel mit dem Endergebnis, jede Zeile ein Tipper.
+Unter **Tippen › Tippübersicht** siehst du, wie **alle** Tipper getippt haben. Jede Spalte ist ein Spiel mit dem Endergebnis, jede Zeile ein Tipper. Wer ein Spiel nicht getippt hat, hat dort einen Strich, auch wenn er am ganzen Spieltag nichts getippt hat.
 
 - Kleine Zahl neben dem Tipp: die Punkte für dieses Spiel.
 - Gelb hervorgehobene Felder sind **exakt richtige Tipps**, rot hinterlegte Felder bringen Punkte.
