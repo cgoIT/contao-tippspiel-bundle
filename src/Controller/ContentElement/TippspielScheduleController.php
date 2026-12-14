@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Spielplan eines Spieltags mit Ergebnissen; zeigt zunächst den Spieltag mit dem nächsten Anstoß.
+ * Spielplan eines Spieltags mit Ergebnissen; zeigt nach einem Spieltag diesen noch bis zum Ende des Folgetags.
  */
 #[AsContentElement(category: 'tippspiel')]
 class TippspielScheduleController extends AbstractContentElementController
@@ -46,7 +46,7 @@ class TippspielScheduleController extends AbstractContentElementController
         $matchday = $request->query->getInt('matchday');
 
         if (!\in_array($matchday, $matchdays, true)) {
-            $matchday = $this->predictions->currentMatchday((int) $season['id']);
+            $matchday = $this->predictions->scheduleMatchday((int) $season['id']);
         }
 
         $index = array_search($matchday, $matchdays, true);

@@ -77,9 +77,9 @@ final class MatchdayRankingServiceTest extends TestCase
         }
     }
 
-    private function service(): MatchdayRankingService
+    private function service(MockClock|null $clock = null): MatchdayRankingService
     {
-        return new MatchdayRankingService($this->db, new MockClock('@'.self::KICKOFF), new LiveScoreProvider($this->db));
+        return new MatchdayRankingService($this->db, $clock ?? new MockClock('@'.self::KICKOFF), new LiveScoreProvider($this->db));
     }
 
     public function testRanksByPointsAndHidesOpenForeignTips(): void
@@ -142,5 +142,13 @@ final class MatchdayRankingServiceTest extends TestCase
     {
         $this->assertSame(1, $this->service()->defaultMatchday(1));
         $this->assertSame(1, $this->service()->defaultMatchday(99));
+
+        // der nächste Spieltag erscheint ab 0 Uhr des Tages mit dem ersten Anstoß
+        $day = new \DateTimeImmutable(date('Y-m-d', self::KICKOFF));
+        $this->db->insert('tl_tippspiel_fixture', ['id' => 20, 'pid' => 1, 'matchday' => 2, 'kickoff' => $day->modify('+7 days 20:30')->getTimestamp(), 'homeClub' => 1, 'awayClub' => 2, 'status' => 'scheduled']);
+
+        foreach (['+6 days 23:59' => 1, '+7 days 00:00' => 2] as $time => $matchday) {
+            $this->assertSame($matchday, $this->service(new MockClock($day->modify($time)))->defaultMatchday(1), $time);
+        }
     }
 }

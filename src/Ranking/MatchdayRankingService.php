@@ -34,11 +34,12 @@ class MatchdayRankingService
     }
 
     /**
-     * Der letzte Spieltag mit einem beendeten Spiel, sonst der erste.
+     * Der höchste Spieltag, dessen erstes Spiel heute oder früher angestoßen wird, sonst der erste.
      */
     public function defaultMatchday(int $seasonId): int
     {
-        $matchday = $this->db->fetchOne("SELECT MAX(matchday) FROM tl_tippspiel_fixture WHERE pid = ? AND status = 'finished'", [$seasonId]);
+        $endOfToday = $this->clock->now()->setTimezone(new \DateTimeZone(date_default_timezone_get()))->setTime(23, 59, 59);
+        $matchday = $this->db->fetchOne('SELECT MAX(matchday) FROM tl_tippspiel_fixture WHERE pid = ? AND kickoff <= ?', [$seasonId, $endOfToday->getTimestamp()]);
 
         return false === $matchday || null === $matchday ? 1 : (int) $matchday;
     }

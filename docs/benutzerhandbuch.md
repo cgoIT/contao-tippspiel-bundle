@@ -55,7 +55,7 @@ Gut zu wissen:
 
 ![Tippübersicht](images/tippuebersicht.jpg)
 
-Unter **Tippen › Tippübersicht** siehst du, wie **alle** Tipper getippt haben. Jede Spalte ist ein Spiel mit dem Endergebnis, jede Zeile ein Tipper. Wer ein Spiel nicht getippt hat, hat dort einen Strich, auch wenn er am ganzen Spieltag nichts getippt hat.
+Unter **Tippen › Tippübersicht** siehst du, wie **alle** Tipper getippt haben. Jede Spalte ist ein Spiel mit dem Endergebnis, jede Zeile ein Tipper. Wer ein Spiel nicht getippt hat, hat dort einen Strich, auch wenn er am ganzen Spieltag nichts getippt hat. Ein neuer Spieltag erscheint hier ab 0 Uhr des Tages, an dem sein erstes Spiel angepfiffen wird.
 
 - Kleine Zahl neben dem Tipp: die Punkte für dieses Spiel.
 - Gelb hervorgehobene Felder sind **exakt richtige Tipps**, rot hinterlegte Felder bringen Punkte.
@@ -125,7 +125,7 @@ Unter **Liga** findest du die echte Bundesliga, nicht das Tippspiel.
 ![Tabelle](images/tabelle.jpg)
 
 - **Tabelle:** berechnet aus den Ergebnissen, mit Platzveränderung, Torverhältnis und den letzten fünf Spielen (S = Sieg, U = Unentschieden, N = Niederlage). Wie auf der Rangliste kannst du mit dem Pfeil frühere Spieltage ansehen.
-- **Spielplan:** alle Spiele eines Spieltags mit Anstoßzeit und Ergebnis.
+- **Spielplan:** alle Spiele eines Spieltags mit Anstoßzeit und Ergebnis. Nach einem Spieltag bleibt dieser noch bis zum Ende des folgenden Tages stehen, damit man die Ergebnisse in Ruhe ansehen kann.
 
 ![Spielplan](images/spielplan.jpg)
 

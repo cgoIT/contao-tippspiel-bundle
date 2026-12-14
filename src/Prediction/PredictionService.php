@@ -61,6 +61,28 @@ class PredictionService
     }
 
     /**
+     * Spielplan: der zuletzt gespielte Spieltag bleibt bis zum Ende des Folgetags stehen, außer heute steht schon ein Anstoß an.
+     */
+    public function scheduleMatchday(int $seasonId): int
+    {
+        // Zeitzone erst hier lesen: Contao setzt sie nach dem Erzeugen der Uhr
+        $now = $this->clock->now()->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+        $today = $now->setTime(0, 0);
+
+        $next = $this->db->fetchOne('SELECT MIN(kickoff) FROM tl_tippspiel_fixture WHERE pid = ? AND kickoff > ?', [$seasonId, $now->getTimestamp()]);
+
+        if (null === $next || (int) $next >= $today->modify('+1 day')->getTimestamp()) {
+            $recent = $this->db->fetchOne('SELECT matchday FROM tl_tippspiel_fixture WHERE pid = ? AND kickoff >= ? AND kickoff <= ? ORDER BY kickoff DESC LIMIT 1', [$seasonId, $today->modify('-1 day')->getTimestamp(), $now->getTimestamp()]);
+
+            if (false !== $recent) {
+                return (int) $recent;
+            }
+        }
+
+        return $this->currentMatchday($seasonId);
+    }
+
+    /**
      * @param array<string, mixed> $season
      *
      * @return list<array<string, mixed>>

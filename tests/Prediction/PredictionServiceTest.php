@@ -178,6 +178,29 @@ final class PredictionServiceTest extends TestCase
         $this->assertSame([1], $this->service()->matchdays(1));
     }
 
+    public function testScheduleMatchdayStaysUntilEndOfTheFollowingDay(): void
+    {
+        $this->db->insert('tl_tippspiel_fixture', ['id' => 30, 'pid' => 1, 'matchday' => 2, 'kickoff' => $this->at('+7 days 18:00'), 'homeClub' => 1, 'awayClub' => 2, 'status' => 'scheduled']);
+
+        foreach (['-1 day 12:00' => 1, '12:00' => 1, '+1 day 23:59' => 1, '+2 days 00:00' => 2] as $time => $matchday) {
+            $this->clock->modify('@'.$this->at($time));
+            $this->assertSame($matchday, $this->service()->scheduleMatchday(1), $time);
+        }
+
+        // steht heute schon der nächste Spieltag an, hat er Vorrang
+        $this->db->update('tl_tippspiel_fixture', ['kickoff' => $this->at('+1 day 18:00')], ['id' => 30]);
+        $this->clock->modify('@'.$this->at('+1 day 00:00'));
+        $this->assertSame(2, $this->service()->scheduleMatchday(1));
+    }
+
+    /**
+     * Zeitpunkt relativ zum Tag des ersten Anstoßes, in der eingestellten Zeitzone.
+     */
+    private function at(string $modifier): int
+    {
+        return new \DateTimeImmutable(date('Y-m-d', self::KICKOFF))->modify($modifier)->getTimestamp();
+    }
+
     public function testSeasonFallsBackToActive(): void
     {
         $this->assertSame(1, (int) $this->service()->season()['id']);
