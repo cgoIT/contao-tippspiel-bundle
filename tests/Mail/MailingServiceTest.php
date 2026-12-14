@@ -50,7 +50,7 @@ final class MailingServiceTest extends TestCase
     {
         $tokens = [];
 
-        $notifications = $this->createMock(NotificationCenter::class);
+        $notifications = $this->createStub(NotificationCenter::class);
         $notifications
             ->method('sendNotification')
             ->willReturnCallback(
@@ -89,7 +89,7 @@ final class MailingServiceTest extends TestCase
 
         $bodies = [];
 
-        $notifications = $this->createMock(NotificationCenter::class);
+        $notifications = $this->createStub(NotificationCenter::class);
         $notifications
             ->method('sendNotification')
             ->willReturnCallback(

@@ -84,7 +84,7 @@ final class MailServiceTest extends TestCase
 
         $tokens = [];
 
-        $mailer = $this->createMock(NotificationCenter::class);
+        $mailer = $this->createStub(NotificationCenter::class);
         $mailer
             ->method('sendNotification')
             ->willReturnCallback(
@@ -136,7 +136,7 @@ final class MailServiceTest extends TestCase
 
     public function testFailedDeliveryIsRetried(): void
     {
-        $mailer = $this->createMock(NotificationCenter::class);
+        $mailer = $this->createStub(NotificationCenter::class);
         $mailer
             ->method('sendNotification')
             ->willThrowException(new \RuntimeException('smtp'))
@@ -152,7 +152,7 @@ final class MailServiceTest extends TestCase
     {
         $this->db->update('tl_tippspiel_fixture', ['status' => 'finished', 'finalHome' => 1, 'finalAway' => 0], ['id' => 11]);
 
-        $rankings = $this->createMock(SeasonRankingService::class);
+        $rankings = $this->createStub(SeasonRankingService::class);
         $rankings
             ->method('build')
             ->willReturn([
@@ -165,7 +165,7 @@ final class MailServiceTest extends TestCase
             ])
         ;
 
-        $matchdays = $this->createMock(MatchdayRankingService::class);
+        $matchdays = $this->createStub(MatchdayRankingService::class);
         $matchdays
             ->method('build')
             ->willReturn([
