@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/cgoIT/contao-tippspiel-bundle/compare/v0.10.0...v0.11.0) (2026-12-14)
+
+
+### Features
+
+* spielplan bleibt nach dem spieltag stehen, tippübersicht wechselt am spieltag um 0 uhr ([929f7f8](https://github.com/cgoIT/contao-tippspiel-bundle/commit/929f7f8ccf23e4a0f6f433abedd197cb9f57b331))
+
 ## [0.10.0](https://github.com/cgoIT/contao-tippspiel-bundle/compare/v0.9.0...v0.10.0) (2026-12-12)
 
 
