@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/cgoIT/contao-tippspiel-bundle/compare/v0.11.0...v0.12.0) (2026-12-15)
+
+
+### Features
+
+* ranglisten-mail mit kopfzeile, hervorgehobener eigener zeile und platzwechsel ([6824d25](https://github.com/cgoIT/contao-tippspiel-bundle/commit/6824d25b7d78cf4e4b52405261d44a138943556c))
+
 ## [0.11.0](https://github.com/cgoIT/contao-tippspiel-bundle/compare/v0.10.0...v0.11.0) (2026-12-14)
 
 
