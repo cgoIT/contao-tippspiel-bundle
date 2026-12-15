@@ -238,8 +238,8 @@ class MailService
             $ownDay[$row['member']] = $row;
         }
 
-        [$seasonText, $seasonHtml] = $this->table(array_map(static fn (array $r): array => [$r['place'], $r['name'], $r['points']], $result['rows']), $settings->rankingPlaces);
-        [$dayText, $dayHtml] = $this->table(array_map(static fn (array $r): array => [$r['place'], $r['name'], $r['points']], array_filter($day['rows'], static fn (array $r): bool => null !== $r['place'])), $settings->rankingPlaces);
+        [$seasonText, $seasonHtml] = $this->table(array_map(static fn (array $r): array => [$r['place'], $r['name'], $r['points'], $r['member'], $r['previousPlace']], $result['rows']), $settings->rankingPlaces, true);
+        [$dayText, $dayHtml] = $this->table(array_map(static fn (array $r): array => [$r['place'], $r['name'], $r['points'], $r['member']], array_filter($day['rows'], static fn (array $r): bool => null !== $r['place'])), $settings->rankingPlaces);
 
         $sent = 0;
 
@@ -268,9 +268,9 @@ class MailService
                     'matchday_place' => (string) ($ownDay[(int) $member['id']]['place'] ?? '–'),
                     'season_trend' => null === $before || $before === $row['place'] ? 'unverändert' : ($before > $row['place'] ? 'aufgestiegen von Platz ' : 'abgestiegen von Platz ').$before,
                     'ranking_top' => $seasonText,
-                    'ranking_top_html' => $seasonHtml,
+                    'ranking_top_html' => $seasonHtml((int) $member['id']),
                     'matchday_top' => $dayText,
-                    'matchday_top_html' => $dayHtml,
+                    'matchday_top_html' => $dayHtml((int) $member['id']),
                 ],
             );
         }
@@ -279,13 +279,14 @@ class MailService
     }
 
     /**
-     * @param iterable<array{0: int, 1: string, 2: int}> $rows Platz, Name, Punkte
+     * @param iterable<array{0: int, 1: string, 2: int, 3: int, 4?: int|null}> $rows Platz, Name, Punkte, Mitglied und bei $trend der Vorplatz
      *
-     * @return array{0: string, 1: string} Text und HTML-Tabelle der ersten $limit Plätze
+     * @return array{0: string, 1: \Closure(int): string} Text und Funktion, die die HTML-Tabelle der ersten $limit Plätze mit der Zeile des Mitglieds hervorgehoben liefert
      */
-    private function table(iterable $rows, int $limit): array
+    private function table(iterable $rows, int $limit, bool $trend = false): array
     {
-        $text = $html = '';
+        $text = '';
+        $list = [];
 
         foreach ($rows as $row) {
             if (0 === $limit--) {
@@ -293,10 +294,38 @@ class MailService
             }
 
             $text .= \sprintf("%d. %s (%d Punkte)\n", $row[0], $row[1], $row[2]);
-            $html .= \sprintf('<tr><td style="padding:2px 12px 2px 0">%d.</td><td style="padding:2px 12px 2px 0">%s</td><td style="padding:2px 0;text-align:right">%d</td></tr>', $row[0], htmlspecialchars($row[1]), $row[2]);
+            $list[] = $row;
         }
 
-        return [$text, '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">'.$html.'</table>'];
+        $html = static function (int $memberId) use ($list, $trend): string {
+            $head = 'padding:6px 10px;font-size:12px;font-weight:normal;color:#777;border-bottom:2px solid #c8102e';
+            $out = \sprintf('<tr><th align="left" width="52" style="%1$s">Platz</th><th align="left" style="%1$s">Tipper</th>%2$s<th align="right" width="64" style="%1$s">Punkte</th></tr>', $head, $trend ? \sprintf('<th align="center" width="56" style="%s"></th>', $head) : '');
+
+            foreach ($list as $row) {
+                $cell = 'padding:7px 10px;border-bottom:1px solid #e8e8e8';
+                $change = '–';
+
+                if ($trend && isset($row[4]) && $row[4] !== $row[0]) {
+                    $change = $row[4] > $row[0] ? \sprintf('<span style="color:#1a7f37">▲ %d</span>', $row[4] - $row[0]) : \sprintf('<span style="color:#c8102e">▼ %d</span>', $row[0] - $row[4]);
+                }
+
+                $out .= \sprintf(
+                    '<tr%s><td style="%s">%d.</td><td style="%s">%s</td>%s<td align="right" style="%s;font-weight:bold">%d</td></tr>',
+                    $row[3] === $memberId ? ' style="background:#fdecef;font-weight:bold"' : '',
+                    $cell,
+                    $row[0],
+                    $cell,
+                    htmlspecialchars($row[1]),
+                    $trend ? \sprintf('<td align="center" style="%s;font-size:12px;color:#999;white-space:nowrap">%s</td>', $cell, $change) : '',
+                    $cell,
+                    $row[2],
+                );
+            }
+
+            return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px">'.$out.'</table>';
+        };
+
+        return [$text, $html];
     }
 
     /**

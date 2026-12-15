@@ -202,6 +202,14 @@ final class MailServiceTest extends TestCase
         $this->assertSame('aufgestiegen von Platz 2', $tokens['u1']['season_trend']);
         $this->assertSame('unverändert', $tokens['u5']['season_trend']);
         $this->assertStringContainsString('1. u5 (3 Punkte)', (string) $tokens['u1']['matchday_top']);
+
+        // Kopfzeile, genau eine hervorgehobene Zeile (die eigene) und Platzwechsel nur in der Saisontabelle
+        $this->assertStringContainsString('Punkte</th>', (string) $tokens['u1']['ranking_top_html']);
+        $this->assertSame(1, substr_count((string) $tokens['u1']['matchday_top_html'], 'background:#fdecef'));
+        $this->assertMatchesRegularExpression('/background:#fdecef[^>]*><td[^>]*>1\.<\/td><td[^>]*>u1</', (string) $tokens['u1']['ranking_top_html']);
+        $this->assertMatchesRegularExpression('/background:#fdecef[^>]*><td[^>]*>2\.<\/td><td[^>]*>u5</', (string) $tokens['u5']['ranking_top_html']);
+        $this->assertStringContainsString('▲ 1', (string) $tokens['u1']['ranking_top_html']);
+        $this->assertStringNotContainsString('▲', (string) $tokens['u1']['matchday_top_html']);
     }
 
     private function settings(): MailSettings
